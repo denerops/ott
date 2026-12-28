@@ -2,6 +2,57 @@
   "alertas": [
     {
       "acao_policial": null,
+      "bairro": "São Francisco Xavier",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T17:08:59.622+00:00",
+      "endereco": null,
+      "evento": "28/12/26 14:08",
+      "fonte": "OTT360",
+      "id": 236806,
+      "lat": null,
+      "lng": null,
+      "mais_info": "Incêndio loja de material ortopédico. Rua Ana Neri, Rocha.\n\nReferência: Via fechada para trabalho dos bombeiros.",
+      "postid": "post-1798477739622",
+      "tipo": "Incêndio",
+      "tipo_codigo": "5",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
+      "bairro": "Santa Cruz",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T17:03:36.004+00:00",
+      "endereco": null,
+      "evento": "28/12/26 14:03",
+      "fonte": "OTT360",
+      "id": 236805,
+      "lat": null,
+      "lng": null,
+      "mais_info": "Manifestação em santa cruz pela falta de água\n\nReferência: Estação do BRT de Santa Cruz centro de Santa Cruz",
+      "postid": "post-1798477416004",
+      "tipo": "Manifestação",
+      "tipo_codigo": "3",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
+      "bairro": "Jacarepaguá",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T17:03:00.826+00:00",
+      "endereco": null,
+      "evento": "28/12/26 14:03",
+      "fonte": "OTT360",
+      "id": 236804,
+      "lat": null,
+      "lng": null,
+      "mais_info": "Muitos homens armados no local, troca de tiro.\n\nReferência: Viaduto da colônia",
+      "postid": "post-1798477380826",
+      "tipo": "Tiroteio",
+      "tipo_codigo": "0",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
       "bairro": "Jacarepaguá",
       "cidade": "Rio de Janeiro",
       "data": "2026-12-28T16:43:33.304+00:00",
@@ -427,5 +478,5 @@
     }
   ],
   "fonte": "OTT360 via area_report.php (API do app)",
-  "gerado_em": "2026-12-28T17:01:14.542853+00:00"
+  "gerado_em": "2026-12-28T17:13:45.655465342+00:00"
 }
