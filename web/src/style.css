@@ -1,8 +1,8 @@
 /* Radar RJ · interface de mapa com superfícies de vidro em camadas. */
 :root {
   color-scheme: light;
-  --surface: rgba(250, 252, 255, 0.82);
-  --surface-strong: rgba(251, 253, 255, 0.94);
+  --surface: rgba(250, 252, 255, 0.68);
+  --surface-strong: rgba(251, 253, 255, 0.85);
   --surface-well: rgba(42, 61, 86, 0.045);
   --surface-row: rgba(255, 255, 255, 0.50);
   --stroke: rgba(27, 42, 63, 0.10);
@@ -20,15 +20,16 @@
   --fogo-bg: rgba(223, 77, 71, 0.10);
   --fogo-text: #a63835;
   --live: #18966b;
-  --glass: blur(22px) saturate(185%) brightness(1.05);
-  --sheen: rgba(255, 255, 255, 0.22);
-  --rim-hi: rgba(255, 255, 255, 0.75);
-  --rim-mid: rgba(255, 255, 255, 0.22);
-  --rim-lo: rgba(255, 255, 255, 0.05);
-  --chrom-a: rgba(125, 211, 252, 0.20);
-  --chrom-b: rgba(249, 168, 212, 0.16);
-  --shadow: 0 10px 34px rgba(31, 48, 71, 0.16), 0 2px 8px rgba(31, 48, 71, 0.08);
-  --shadow-menu: 0 18px 48px rgba(23, 37, 57, 0.20), 0 3px 10px rgba(23, 37, 57, 0.10);
+  --glass: blur(14px) saturate(195%) brightness(1.07);
+  --sheen: rgba(255, 255, 255, 0.30);
+  --spec: rgba(255, 255, 255, 0.55);
+  --rim-hi: rgba(255, 255, 255, 0.90);
+  --rim-mid: rgba(255, 255, 255, 0.40);
+  --rim-lo: rgba(255, 255, 255, 0.08);
+  --chrom-a: rgba(125, 211, 252, 0.35);
+  --chrom-b: rgba(249, 168, 212, 0.28);
+  --shadow: 0 6px 24px rgba(31, 48, 71, 0.12), 0 1px 5px rgba(31, 48, 71, 0.06);
+  --shadow-menu: 0 14px 40px rgba(23, 37, 57, 0.18), 0 2px 8px rgba(23, 37, 57, 0.08);
   --panel-width: 356px;
   --kit-bar: #171a1f;
   --chip-ativa-bg: #171a1f;
@@ -37,8 +38,8 @@
 
 body.mapa-escuro {
   color-scheme: dark;
-  --surface: rgba(17, 25, 37, 0.78);
-  --surface-strong: rgba(19, 28, 41, 0.94);
+  --surface: rgba(17, 25, 37, 0.62);
+  --surface-strong: rgba(19, 28, 41, 0.80);
   --surface-well: rgba(255, 255, 255, 0.055);
   --surface-row: rgba(255, 255, 255, 0.045);
   --stroke: rgba(228, 237, 249, 0.10);
@@ -56,14 +57,15 @@ body.mapa-escuro {
   --fogo-bg: rgba(255, 111, 105, 0.15);
   --fogo-text: #ffaaa5;
   --live: #4bdb9e;
-  --sheen: rgba(255, 255, 255, 0.09);
-  --rim-hi: rgba(255, 255, 255, 0.28);
-  --rim-mid: rgba(255, 255, 255, 0.12);
-  --rim-lo: rgba(255, 255, 255, 0.03);
-  --chrom-a: rgba(125, 211, 252, 0.12);
-  --chrom-b: rgba(249, 168, 212, 0.10);
-  --shadow: 0 12px 38px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-menu: 0 20px 52px rgba(0, 0, 0, 0.48), 0 3px 10px rgba(0, 0, 0, 0.30);
+  --sheen: rgba(255, 255, 255, 0.14);
+  --spec: rgba(255, 255, 255, 0.20);
+  --rim-hi: rgba(255, 255, 255, 0.50);
+  --rim-mid: rgba(255, 255, 255, 0.22);
+  --rim-lo: rgba(255, 255, 255, 0.05);
+  --chrom-a: rgba(125, 211, 252, 0.22);
+  --chrom-b: rgba(249, 168, 212, 0.18);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.32), 0 1px 5px rgba(0, 0, 0, 0.18);
+  --shadow-menu: 0 16px 44px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.22);
   --kit-bar: #0c1016;
   --chip-ativa-bg: #eef2f8;
   --chip-ativa-txt: #171a1f;
@@ -98,8 +100,8 @@ button:focus-visible, input:focus-visible, .item:focus-visible {
    suportado no backdrop-filter, vale o blur da linha anterior). */
 .item, .busca-pill, .menu-select, .legenda-pop, .periodo-custom,
 .leaflet-popup-content-wrapper {
-  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.04);
-  backdrop-filter: blur(18px) saturate(180%) brightness(1.04) url(#lg-displace);
+  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.06);
+  backdrop-filter: blur(14px) saturate(190%) brightness(1.06) url(#lg-displace);
 }
 .lg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* Rim fresnel + franja cromatica (como as camadas do shader): anel em
@@ -113,13 +115,25 @@ button:focus-visible, input:focus-visible, .item:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.5px;
+  padding: 2px;
   pointer-events: none;
   background: linear-gradient(135deg, var(--rim-hi), var(--rim-mid) 30%, var(--chrom-a) 48%, var(--rim-lo) 62%, var(--chrom-b) 82%, var(--rim-mid));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
+}
+/* Brilho especular no canto superior esquerdo (luz do shader). */
+.item::before, .pill-select::before, .menu-select::before, .fab::before,
+.fab-icone::before, .grupo-zoom::before, .legenda-pop::before,
+.periodo-custom::before, .busca-pill::before, .alternar-painel::before,
+.atualizado::before, .leaflet-popup-content-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 62% at 16% -8%, var(--spec), transparent 55%);
 }
 
 /* Mapa */
@@ -350,7 +364,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
   gap: 10px;
   overflow: auto;
   margin: 0;
-  padding: 1px 2px 7px 1px;
+  padding: 2px 4px 16px;
   list-style: none;
   overscroll-behavior: contain;
   scrollbar-color: var(--stroke-strong) transparent;
