@@ -9,6 +9,7 @@ const base = import.meta.env.BASE_URL;
 const ehMobile = () => window.matchMedia("(max-width: 860px)").matches;
 
 const iconeBusca = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>`;
+const iconeX = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>`;
 const iconeLocate = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>`;
 const iconeRecentrar = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
 const iconeChevron = `<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>`;
@@ -70,16 +71,20 @@ app.innerHTML = `
     <label>Até <input type="date" id="data-ate"></label>
   </div>
 
+  <div class="busca-float">
+    <label class="busca-pill">
+      ${iconeBusca}
+      <input id="busca" type="search" placeholder="Pesquisar bairro, tipo…" aria-label="Pesquisar">
+      <button type="button" class="busca-limpar" id="busca-limpar" aria-label="Limpar busca">${iconeX}</button>
+    </label>
+  </div>
+
   <aside class="painel${ehMobile() ? " recolhido" : ""}" id="painel" aria-label="Alertas recentes">
     <h1 class="visually-hidden">Radar RJ — alertas recentes no Rio de Janeiro</h1>
     <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
       <i class="puxador"></i><span id="peek">carregando…</span>${iconeSobe}
     </button>
     <div class="painel-corpo">
-      <label class="busca-pill">
-        ${iconeBusca}
-        <input id="busca" type="search" placeholder="Pesquisar bairro, tipo…" aria-label="Pesquisar">
-      </label>
       <p id="atualizado" class="atualizado"><i></i>Sincronizando dados…</p>
       <ol id="lista" class="lista" aria-live="polite"><li class="item">Carregando alertas…</li></ol>
       <div id="vazio" class="vazio" hidden><span class="vazio-icon">${iconeBusca}</span><strong>Nenhuma ocorrência por aqui</strong><span>Ajuste os filtros ou o período para ver mais resultados.</span></div>
@@ -253,7 +258,7 @@ function enquadrar(): void {
   const limites = L.latLngBounds(pontos).pad(0.04);
   mapa.fitBounds(limites, {
     animate: false,
-    paddingTopLeft: ehMobile() ? [16, 70] : [400, 76],
+    paddingTopLeft: ehMobile() ? [16, 116] : [400, 84],
     paddingBottomRight: ehMobile() ? [16, 84] : [24, 90],
   });
   if (mapa.getZoom() < 11) mapa.setZoom(11, { animate: false });
@@ -411,6 +416,9 @@ function atualizarRotulosChips(): void {
     movel && filtroFonte === "FogoCruzado" ? "Fogo Cruzado" : `Fonte: ${rotuloFonte}`;
   document.querySelector<HTMLElement>("#chip-tipo-rotulo")!.textContent =
     filtroTipo === "todos" ? "Tipo: todos" : movel ? filtroTipo : `Tipo: ${filtroTipo}`;
+  document.querySelector("#chip-periodo")?.classList.toggle("chip-ativa", periodo !== "hoje");
+  document.querySelector("#chip-fonte")?.classList.toggle("chip-ativa", filtroFonte !== "todos");
+  document.querySelector("#chip-tipo")?.classList.toggle("chip-ativa", filtroTipo !== "todos");
 }
 
 document.querySelectorAll<HTMLButtonElement>("#menu-periodo button").forEach((b) => {
@@ -503,7 +511,18 @@ function alternarPainel(recolher?: boolean): void {
 document.querySelector<HTMLButtonElement>("#alternar-painel")!.addEventListener("click", () => alternarPainel());
 if (ehMobile()) alternarPainel(true);
 
-document.querySelector<HTMLInputElement>("#busca")!.addEventListener("input", renderizar);
+const inputBusca = document.querySelector<HTMLInputElement>("#busca")!;
+const pillBusca = inputBusca.closest<HTMLElement>(".busca-pill")!;
+inputBusca.addEventListener("input", () => {
+  pillBusca.classList.toggle("tem-texto", inputBusca.value !== "");
+  renderizar();
+});
+document.querySelector<HTMLButtonElement>("#busca-limpar")!.addEventListener("click", () => {
+  inputBusca.value = "";
+  pillBusca.classList.remove("tem-texto");
+  renderizar();
+  inputBusca.focus();
+});
 
 document.querySelector<HTMLButtonElement>("#zoom-in")!.addEventListener("click", () => mapa.zoomIn());
 document.querySelector<HTMLButtonElement>("#zoom-out")!.addEventListener("click", () => mapa.zoomOut());
