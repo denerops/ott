@@ -73,10 +73,25 @@ body:not(.mapa-escuro) .leaflet-control-attribution a { color: #5f6368 !importan
 .pop-detalhe { margin-top: 6px; }
 .leaflet-tooltip { background: var(--painel); border: 1px solid var(--painel-borda); color: var(--texto); border-radius: 9px; box-shadow: var(--sombra); font-size: 12px; }
 .leaflet-tooltip-top:before { border-top-color: var(--painel-borda); }
-.pin svg { display: block; }
-.pin-fogo { filter: drop-shadow(0 2px 6px rgba(234, 67, 53, .55)) drop-shadow(0 1px 2px rgba(0,0,0,.45)); transition: transform .15s ease; }
-.pin-ott { filter: drop-shadow(0 2px 6px rgba(245, 165, 10, .5)) drop-shadow(0 1px 2px rgba(0,0,0,.45)); transition: transform .15s ease; }
-.pin:hover { transform: translateY(-2px); }
+/* marcadores: circulo colorido por categoria com icone branco */
+.pin.leaflet-div-icon { background: transparent; border: 0; }
+.marcador {
+  position: relative; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--cor); border: 2px solid #fff; color: #fff;
+  display: grid; place-items: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .38), 0 0 0 3px color-mix(in srgb, var(--cor) 22%, transparent);
+  transition: transform .15s ease;
+}
+.marc-icone { width: 18px; height: 18px; }
+.marcador.aprox::after {
+  content: ""; position: absolute; inset: -7px;
+  border: 2px dashed var(--cor); border-radius: 50%; opacity: .8;
+}
+.leaflet-marker-icon:hover .marcador { transform: scale(1.15); }
+.cat { width: 22px; height: 22px; border-radius: 50%; background: var(--cor); display: inline-grid; place-items: center; color: #fff; flex: none; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.65); }
+.cat-icone { width: 13px; height: 13px; }
+.leg-icone { width: 20px; height: 20px; border-radius: 50%; background: var(--cor); display: inline-grid; place-items: center; color: #fff; flex: none; }
+.leg-icone svg { width: 12px; height: 12px; }
 
 /* ---------- painel flutuante de vidro (sidebar) ---------- */
 .painel {
@@ -188,8 +203,7 @@ body:not(.mapa-escuro) .ao-vivo { color: #d93025; }
 .legenda { background: var(--painel); border: 1px solid var(--painel-borda); border-radius: 12px; padding: 9px 12px; font-size: 11.5px; color: var(--suave); display: flex; flex-direction: column; gap: 5px; box-shadow: var(--sombra); }
 .legenda span { display: inline-flex; align-items: center; gap: 7px; }
 .legenda i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px rgba(0,0,0,.35); }
-.legenda .ponto-ott { background: #f5a50a; }
-.legenda .ponto-fogo { background: #ea4335; }
+.legenda .nota-aprox { border-top: 1px solid var(--item-borda); padding-top: 5px; margin-top: 2px; }
 
 /* ---------- mobile: sheet de vidro flutuante ---------- */
 @media (max-width: 760px) {

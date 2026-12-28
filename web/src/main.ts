@@ -89,10 +89,7 @@ app.innerHTML = `
   </aside>
 
   <div class="controles">
-    <div class="legenda" aria-hidden="true">
-      <span><i class="ponto-fogo"></i>Fogo Cruzado (coordenadas precisas)</span>
-      <span><i class="ponto-ott"></i>OTT (centro aproximado do bairro)</span>
-    </div>
+    <div class="legenda" id="legenda" aria-label="Legenda dos símbolos"></div>
     <button class="fab btn-tema" id="btn-tema" title="Alternar entre mapa escuro e claro">Claro</button>
     <button class="fab" id="btn-locate" title="Ir para minha localização" aria-label="Ir para minha localização">${iconeLocate}</button>
     <button class="fab" id="btn-recentrar" title="Enquadrar ocorrências visíveis" aria-label="Enquadrar ocorrências">${iconeRecentrar}</button>
@@ -102,15 +99,21 @@ app.innerHTML = `
     </div>
   </div>`;
 
-// ---------- mapa desenhado (OSM): escuro = tiles invertidos via CSS; claro = tiles naturais ----------
+// ---------- mapa desenhado LIMPO (Esri Light Gray: sem icones de pico/POI) ----------
+// Escuro = mesmo canvas invertido via CSS (cartografia escura limpa).
 document.body.classList.add("mapa-escuro");
 let escuro = true;
-const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, maxZoom: 19 }).setView([-22.9, -43.2], 10);
+const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, maxZoom: 18 }).setView([-22.9, -43.2], 10);
 mapa.attributionControl.setPrefix(false);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  maxZoom: 19,
-}).addTo(mapa);
+L.layerGroup([
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+    maxZoom: 18,
+  }),
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 18,
+  }),
+]).addTo(mapa);
 const camadaFogo = L.layerGroup().addTo(mapa);
 const camadaOtt = L.layerGroup().addTo(mapa);
 
@@ -118,16 +121,42 @@ interface MarcadorInfo { item: Alerta; marcador: any; grupo: any }
 const marcadoresFogo = new Map<string, MarcadorInfo>();
 const marcadoresOtt = new Map<string, MarcadorInfo>();
 
-function pinSvg(cor: string, aproximado: boolean): string {
-  if (aproximado) {
-    return `<svg width="26" height="34" viewBox="0 0 28 36"><path d="M14 1C7.4 1 2 6.4 2 13c0 8.5 12 21 12 21s12-12.5 12-21C26 6.4 20.6 1 14 1z" fill="#ffffff" stroke="${cor}" stroke-width="2.4"/><circle cx="14" cy="13" r="4.6" fill="${cor}"/></svg>`;
-  }
-  return `<svg width="28" height="36" viewBox="0 0 28 36"><path d="M14 1C7.4 1 2 6.4 2 13c0 8.5 12 21 12 21s12-12.5 12-21C26 6.4 20.6 1 14 1z" fill="${cor}" stroke="#ffffff" stroke-width="1.4"/><circle cx="14" cy="13" r="5.2" fill="#ffffff"/></svg>`;
+// ---------- simbolo por tipo de ocorrencia ----------
+// Cor + icone (traco branco) por categoria; anel tracejado = centro aproximado (OTT).
+interface Categoria { rotulo: string; cor: string; traco: string }
+const TRACO = {
+  mira: `<circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>`,
+  escudo: `<path d="M12 21s7-3.2 7-8.5V5.2L12 2.5 5 5.2v7.3C5 17.8 12 21 12 21Z"/><path d="m9 11.5 2.2 2.2L15.5 9"/>`,
+  mascara: `<path d="M3.5 10.5C5.6 7.3 8.4 5.8 12 5.8s6.4 1.5 8.5 4.7c-.6 3-2.1 4.7-4 4.7-1.6 0-2.6-.6-4.5-.6s-2.9.6-4.5.6c-1.9 0-3.4-1.7-4-4.7Z"/><circle cx="8.6" cy="11.4" r=".6" fill="currentColor"/><circle cx="15.4" cy="11.4" r=".6" fill="currentColor"/>`,
+  megafone: `<path d="m3.5 10.5 16.5-4.8v11.6L3.5 12.5"/><path d="M20 6.5a4 4 0 0 1 0 7"/><path d="M7 13.5v3.2a2.3 2.3 0 0 0 4.6.5"/>`,
+  chama: `<path d="M12 21.5c3.9 0 6.5-2.6 6.5-6.1 0-2.8-1.8-5.1-3.3-6.9C14 7.1 13.3 5.4 13.2 2.7 10.5 4.7 8 7.6 8 10.8c-.9-.6-1.6-1.5-2.1-2.7C5.7 10 5.5 13.7 5.5 15.4c0 3.5 2.6 6.1 6.5 6.1Z"/>`,
+  carro: `<path d="M4.5 16.5v2h2v-2M15.5 16.5v2h2v-2M6.5 18.5h9"/><path d="M3.5 16.5 5 10.3c.2-.9 1-1.5 1.9-1.5h.4l1.9-3h5.1c.6 0 1.2.3 1.5.8l2.3 3.6c.1.2.2.4.3.6l1.1 5.7"/><path d="M5.2 13.5h13.6"/>`,
+  gota: `<path d="M12 21.5a6.8 6.8 0 0 0 6.8-6.8c0-1.9-.9-3.7-2.8-5.2C14.2 8 12.9 5.6 12 2.8c-.9 2.8-2.2 5.2-4 6.7-1.9 1.5-2.8 3.3-2.8 5.2A6.8 6.8 0 0 0 12 21.5Z"/>`,
+  lua: `<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/>`,
+  info: `<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>`,
+  ajuda: `<circle cx="12" cy="12" r="9"/><path d="M9.4 9.2A2.7 2.7 0 0 1 12 7.5c1.5 0 2.7 1.1 2.7 2.4 0 1.8-2.3 2.1-2.7 3.4"/><circle cx="12" cy="16.8" r=".7" fill="currentColor"/>`,
+};
+function categoriaDoTipo(tipo: string | null): Categoria {
+  const t = (tipo || "").toLowerCase();
+  if (/inc[eê]ndio/.test(t)) return { rotulo: "Incêndio", cor: "#e8590c", traco: TRACO.chama };
+  if (/alagamento|enchente/.test(t)) return { rotulo: "Alagamento", cor: "#0288d1", traco: TRACO.gota };
+  if (/manifesta/.test(t)) return { rotulo: "Manifestação", cor: "#00897b", traco: TRACO.megafone };
+  if (/policial|policia|persegui/.test(t)) return { rotulo: "Ação policial", cor: "#1a73e8", traco: TRACO.escudo };
+  if (/assalto|arrast|roubo|furto/.test(t)) return { rotulo: "Roubo / assalto", cor: "#795548", traco: TRACO.mascara };
+  if (/toque de recolher/.test(t)) return { rotulo: "Toque de recolher", cor: "#546e7a", traco: TRACO.lua };
+  if (/contram[aã]o|carros|tr[aâ]nsito|acidente/.test(t)) return { rotulo: "Trânsito", cor: "#616161", traco: TRACO.carro };
+  if (/tiroteio|disparo|tiros|disputa|briga|homic/.test(t)) return { rotulo: "Tiroteio / disparos", cor: "#d93025", traco: TRACO.mira };
+  if (/utilidade|comercial/.test(t)) return { rotulo: "Utilidade pública", cor: "#80868b", traco: TRACO.info };
+  return { rotulo: "Não identificado", cor: "#80868b", traco: TRACO.ajuda };
+}
+function iconeCategoria(cat: Categoria, classe: string): string {
+  return `<svg class="${classe}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cat.traco}</svg>`;
 }
 
 function criarPin(item: Alerta, aproximado: boolean): any {
-  const cor = aproximado ? "#e37400" : "#ea4335";
-  const icone = L.divIcon({ className: `pin ${aproximado ? "pin-ott" : "pin-fogo"}`, html: pinSvg(cor, aproximado), iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -32], tooltipAnchor: [0, -30] });
+  const cat = categoriaDoTipo(item.tipo);
+  const html = `<div class="marcador${aproximado ? " aprox" : ""}" style="--cor:${cat.cor}">${iconeCategoria(cat, "marc-icone")}</div>`;
+  const icone = L.divIcon({ className: "pin", html, iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -18], tooltipAnchor: [0, -16] });
   const local = escapeHtml([item.bairro, item.cidade, item.uf].filter(Boolean).join(" — "));
   const badge = `<span class="badge ${aproximado ? "ott" : "fogo"}">${aproximado ? "OTT" : "Fogo Cruzado"}</span>`;
   return L.marker([item.lat!, item.lng!], { icon: icone, title: `${item.tipo || ""} — ${item.bairro || ""}` })
@@ -251,6 +280,7 @@ function renderizar(): void {
     <li class="item${i.lat != null ? " com-geo" : ""}" tabindex="0" data-chave="${escapeHtml(chaveItem(i))}"
         data-lat="${i.lat ?? ""}" data-lng="${i.lng ?? ""}">
       <div class="meta">
+        <span class="cat" style="--cor:${categoriaDoTipo(i.tipo).cor}">${iconeCategoria(categoriaDoTipo(i.tipo), "cat-icone")}</span>
         <span class="badge ${i.fonte === "FogoCruzado" ? "fogo" : "ott"}">${i.fonte === "FogoCruzado" ? "Fogo Cruzado" : "OTT"}</span>
         <span class="tipo">${escapeHtml(i.tipo || "Não identificado")}</span>
         <span class="quando" title="${fmtData(i.data)}">${rel(i.data)}</span>
@@ -307,6 +337,7 @@ async function carregar(enquadrarInicio = false): Promise<void> {
     marcadoresOtt.set(chaveItem(o), { item: o, marcador: criarPin(o, true), grupo: camadaOtt });
   }
   montarMenuTipos();
+  montarLegenda();
   aplicarVisibilidadeMarcadores();
   if (enquadrarInicio) enquadrar();
   renderizar();
@@ -395,6 +426,21 @@ document.querySelectorAll<HTMLButtonElement>("#menu-fonte button").forEach((b) =
   };
   de.addEventListener("change", aoMudar);
   ate.addEventListener("change", aoMudar);
+}
+
+function montarLegenda(): void {
+  const contagem = new Map<string, { cat: Categoria; n: number }>();
+  for (const i of itens) {
+    const cat = categoriaDoTipo(i.tipo);
+    const atual = contagem.get(cat.rotulo);
+    if (atual) atual.n += 1;
+    else contagem.set(cat.rotulo, { cat, n: 1 });
+  }
+  const ordenadas = [...contagem.values()].sort((a, b) => b.n - a.n);
+  document.querySelector<HTMLElement>("#legenda")!.innerHTML =
+    ordenadas.map(({ cat }) =>
+      `<span><i class="leg-icone" style="--cor:${cat.cor}">${iconeCategoria(cat, "")}</i>${cat.rotulo}</span>`).join("") +
+    `<span class="nota-aprox">Anel tracejado = centro aproximado do bairro (OTT)</span>`;
 }
 
 function montarMenuTipos(): void {
