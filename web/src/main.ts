@@ -46,7 +46,7 @@ app.innerHTML = `
   <div class="controles">
     <div class="legenda" aria-hidden="true">
       <span><i class="ponto-fogo"></i>Fogo Cruzado (com coordenadas)</span>
-      <span><i class="ponto-ott"></i>OTT (só na lista, por bairro)</span>
+      <span><i class="ponto-ott"></i>OTT (centro aproximado do bairro)</span>
     </div>
     <button class="botao-flutuante rotulo" id="btn-tema" title="Alternar mapa claro/escuro">Mapa claro</button>
     <button class="botao-flutuante" id="btn-locate" title="Ir para minha localização" aria-label="Ir para minha localização">${iconeLocate}</button>
@@ -65,11 +65,17 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
 }).addTo(mapa);
 const camada = L.layerGroup().addTo(mapa);
+const camadaOtt = L.layerGroup().addTo(mapa);
 const marcadores = new Map<string, any>();
+const marcadoresOtt = new Map<string, any>();
 let temaEscuro = true;
 
 function enquadrar(): void {
-  const pontos = [...marcadores.values()].map((m) => m.getLatLng());
+  const visivel = (fonte: string) => filtroFonte === "todos" || filtroFonte === fonte;
+  const pontos = [
+    ...(visivel("FogoCruzado") ? marcadores.values() : []),
+    ...(visivel("OTT360") ? marcadoresOtt.values() : []),
+  ].map((m) => m.getLatLng());
   if (!pontos.length) return;
   const limites = L.latLngBounds(pontos).pad(0.04);
   mapa.fitBounds(limites, {
@@ -109,7 +115,19 @@ function chaveItem(i: Alerta): string {
   return String(i.postid ?? i.id ?? `${i.data}|${i.bairro}|${i.tipo}`);
 }
 
+function aplicarFiltroCamadas(): void {
+  const mostra = (fonte: string, grupo: any) => {
+    const quer = filtroFonte === "todos" || filtroFonte === fonte;
+    const tem = mapa.hasLayer(grupo);
+    if (quer && !tem) grupo.addTo(mapa);
+    if (!quer && tem) mapa.removeLayer(grupo);
+  };
+  mostra("FogoCruzado", camada);
+  mostra("OTT360", camadaOtt);
+}
+
 function renderizar(): void {
+  aplicarFiltroCamadas();
   const busca = (document.querySelector<HTMLInputElement>("#busca")!.value || "").trim().toLowerCase();
   const visiveis = itens.filter((i) =>
     (filtroFonte === "todos" || i.fonte === filtroFonte) &&
@@ -124,7 +142,7 @@ function renderizar(): void {
         <span class="tipo">${escapeHtml(i.tipo || "Não identificado")}</span>
         <span class="quando" title="${fmtData(i.data)}">${rel(i.data)}</span>
       </div>
-      <div class="local">${escapeHtml([i.bairro, i.cidade, i.uf].filter(Boolean).join(" — "))}</div>
+      <div class="local">${escapeHtml([i.bairro, i.cidade, i.uf].filter(Boolean).join(" — "))}${i.geo_aproximada ? " · centro aproximado" : ""}</div>
       ${i.mais_info ? `<div class="detalhe">${escapeHtml(i.mais_info).slice(0, 260)}</div>` : ""}
       ${i.endereco ? `<div class="detalhe">${escapeHtml(i.endereco)}</div>` : ""}
     </li>`).join("");
@@ -134,7 +152,7 @@ function renderizar(): void {
       const lat = parseFloat(el.dataset.lat || "0");
       const lng = parseFloat(el.dataset.lng || "0");
       mapa.flyTo([lat, lng], Math.max(mapa.getZoom(), 13));
-      const marcador = marcadores.get(el.dataset.chave || "");
+      const marcador = marcadores.get(el.dataset.chave || "") ?? marcadoresOtt.get(el.dataset.chave || "");
       if (marcador) setTimeout(() => marcador.openPopup(), 450);
       document.querySelectorAll(".item.selecionado").forEach((x) => x.classList.remove("selecionado"));
       el.classList.add("selecionado");
@@ -173,7 +191,9 @@ async function carregar(enquadrarInicio = false): Promise<void> {
   definirConta("#conta-todos", itens.length);
 
   camada.clearLayers();
+  camadaOtt.clearLayers();
   marcadores.clear();
+  marcadoresOtt.clear();
   for (const o of fogo.ocorrencias) {
     if (o.lat == null || o.lng == null) continue;
     const marcador = L.circleMarker([o.lat, o.lng], {
@@ -183,6 +203,17 @@ async function carregar(enquadrarInicio = false): Promise<void> {
       .bindPopup(`<strong>${escapeHtml(o.tipo || "Não identificado")}</strong><br>${escapeHtml([o.bairro, o.cidade, o.uf].filter(Boolean).join(" — "))}<br>${o.endereco ? escapeHtml(o.endereco) + "<br>" : ""}${fmtData(o.data)} · ${rel(o.data)}`)
       .addTo(camada);
     marcadores.set(chaveItem(o), marcador);
+  }
+  // OTT: centroide aproximado do bairro (geo_aproximada) — pino laranja tracejado
+  for (const o of ott.alertas) {
+    if (o.lat == null || o.lng == null) continue;
+    const marcador = L.circleMarker([o.lat, o.lng], {
+      radius: 6, weight: 2, dashArray: "3 3", color: "#fff", fillColor: "#f5a50a", fillOpacity: .8,
+    })
+      .bindTooltip(`<strong>OTT · ${escapeHtml(o.tipo || "")}</strong><br>${escapeHtml(o.bairro || "")} (centro aproximado)`, { direction: "top", offset: [0, -8] })
+      .bindPopup(`<strong>OTT · ${escapeHtml(o.tipo || "Não identificado")}</strong><br>${escapeHtml([o.bairro, o.cidade, o.uf].filter(Boolean).join(" — "))} (centro aproximado)<br>${fmtData(o.data)} · ${rel(o.data)}${o.mais_info ? "<br>" + escapeHtml(o.mais_info).slice(0, 220) : ""}`)
+      .addTo(camadaOtt);
+    marcadoresOtt.set(chaveItem(o), marcador);
   }
   if (enquadrarInicio) enquadrar();
   renderizar();
@@ -205,6 +236,7 @@ document.querySelectorAll<HTMLButtonElement>(".filtros button").forEach((b) => {
     b.classList.add("ativo");
     filtroFonte = b.dataset.fonte || "todos";
     renderizar();
+    enquadrar();
   });
 });
 document.querySelector<HTMLInputElement>("#busca")!.addEventListener("input", renderizar);

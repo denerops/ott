@@ -1,0 +1,231 @@
+{
+  "gerado_em": "2026-12-28T17:37:19.597Z",
+  "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM).",
+  "bairros": {
+    "rio de janeiro|del castilho": {
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|barra olimpica": {
+      "lat": -22.963303112383223,
+      "lng": -43.38301425026245,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|inhauma": {
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|santa teresa": {
+      "lat": -22.92694665016564,
+      "lng": -43.19707048416139,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|deodoro": {
+      "lat": -22.8505389,
+      "lng": -43.3800135,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|madureira": {
+      "lat": -22.86285092,
+      "lng": -43.32736504288331,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|engenho de dentro": {
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|penha circular": {
+      "lat": -22.8226253,
+      "lng": -43.27368751,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|bras de pina": {
+      "lat": -22.835,
+      "lng": -43.300278,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|cascadura": {
+      "lat": -22.882604312725476,
+      "lng": -43.33787463016671,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|acari": {
+      "lat": -22.82529478,
+      "lng": -43.34453914,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|realengo": {
+      "lat": -22.86244519,
+      "lng": -43.42516286,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|cidade de deus": {
+      "lat": -22.9465337,
+      "lng": -43.3697151,
+      "fonte": "fogo-centroide"
+    },
+    "duque de caxias|imbarie": {
+      "lat": -22.633353433435705,
+      "lng": -43.26103430950199,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|taquara": {
+      "lat": -22.9229954,
+      "lng": -43.3742313,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|bangu": {
+      "lat": -22.872247661317765,
+      "lng": -43.47332033194769,
+      "fonte": "fogo-centroide"
+    },
+    "japeri|centro de japeri": {
+      "lat": -22.64346694615855,
+      "lng": -43.63258527143305,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|mare": {
+      "lat": -22.868292,
+      "lng": -43.2376563,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|curicica": {
+      "lat": -22.95105015,
+      "lng": -43.39378358,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|vicente de carvalho": {
+      "lat": -22.8627778,
+      "lng": -43.3152778,
+      "fonte": "fogo-centroide"
+    },
+    "marica|inoa": {
+      "lat": -22.90442030326384,
+      "lng": -42.92674264268722,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|leme": {
+      "lat": -22.960443,
+      "lng": -43.16815060750853,
+      "fonte": "fogo-centroide"
+    },
+    "belford roxo|redentor": {
+      "lat": -22.75999187274115,
+      "lng": -43.36437285916901,
+      "fonte": "fogo-centroide"
+    },
+    "duque de caxias|gramacho": {
+      "lat": -22.7523096,
+      "lng": -43.2739077,
+      "fonte": "fogo-centroide"
+    },
+    "nilopolis|cabral": {
+      "lat": -22.8218951,
+      "lng": -43.4181607,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|costa barros": {
+      "lat": -22.8213538,
+      "lng": -43.366417,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|cavalcanti": {
+      "lat": -22.86902669,
+      "lng": -43.31696145,
+      "fonte": "fogo-centroide"
+    },
+    "japeri|guandu": {
+      "lat": -22.685739679174677,
+      "lng": -43.63457797580493,
+      "fonte": "fogo-centroide"
+    },
+    "duque de caxias|santa cruz da serra": {
+      "lat": -22.64437658848786,
+      "lng": -43.27378513465577,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|cordovil": {
+      "lat": -22.82650326,
+      "lng": -43.29951507,
+      "fonte": "fogo-centroide"
+    },
+    "itaguai|brisa mar": {
+      "lat": -22.883551415347565,
+      "lng": -43.818262905081816,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|praca seca": {
+      "lat": -22.900063719826846,
+      "lng": -43.3538983674591,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|tanque": {
+      "lat": -22.9142357,
+      "lng": -43.3625,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|pavuna": {
+      "lat": -22.8112771,
+      "lng": -43.36253320000001,
+      "fonte": "fogo-centroide"
+    },
+    "nova iguacu|nova era": {
+      "lat": -22.768008921160522,
+      "lng": -43.505573908003996,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|tijuca": {
+      "lat": -22.920650801853952,
+      "lng": -43.217110047885136,
+      "fonte": "fogo-centroide"
+    },
+    "rio de janeiro|sao francisco xavier": {
+      "lat": -22.9047617,
+      "lng": -43.2440314,
+      "fonte": "nominatim"
+    },
+    "rio de janeiro|santa cruz": {
+      "lat": -22.9176248,
+      "lng": -43.6834907,
+      "fonte": "nominatim"
+    },
+    "rio de janeiro|jacarepagua": {
+      "lat": -22.9531726,
+      "lng": -43.3715825,
+      "fonte": "nominatim"
+    },
+    "belford roxo|glaucia": {
+      "lat": -22.7562895,
+      "lng": -43.3503187,
+      "fonte": "nominatim"
+    },
+    "rio de janeiro|imperial de sao cristovao": {
+      "lat": -22.899318,
+      "lng": -43.2219346,
+      "fonte": "nominatim"
+    },
+    "rio de janeiro|benfica": {
+      "lat": -22.8922965,
+      "lng": -43.240341,
+      "fonte": "nominatim"
+    },
+    "rio de janeiro|cosmos": {
+      "lat": -22.9078051,
+      "lng": -43.6144915,
+      "fonte": "nominatim"
+    },
+    "rio de janeiro|cachambi": {
+      "lat": -22.8897728,
+      "lng": -43.2743347,
+      "fonte": "nominatim"
+    },
+    "rio de janeiro|lins de vasconcelos": {
+      "lat": -22.9140512,
+      "lng": -43.2843528,
+      "fonte": "nominatim"
+    }
+  }
+}

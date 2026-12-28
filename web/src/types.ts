@@ -16,6 +16,7 @@ export interface Alerta {
   evento: string | null;
   mais_info: string | null;
   acao_policial: boolean | null;
+  geo_aproximada: boolean | null;
 }
 
 export interface Resumo {
