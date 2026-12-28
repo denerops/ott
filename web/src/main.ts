@@ -25,6 +25,7 @@ function itemMenu(attr: string, valor: string, rotulo: string, ativo: boolean, c
 
 app.innerHTML = `
   <section id="mapa" aria-label="Mapa de ocorrências"></section>
+  <div class="vinheta" aria-hidden="true"></div>
 
   <div class="barra-busca">
     <label class="busca-pill">
@@ -92,7 +93,7 @@ app.innerHTML = `
       <span><i class="ponto-fogo"></i>Fogo Cruzado (coordenadas precisas)</span>
       <span><i class="ponto-ott"></i>OTT (centro aproximado do bairro)</span>
     </div>
-    <button class="fab btn-tema" id="btn-tema" title="Alternar tema escuro/claro do mapa">Escuro</button>
+    <button class="fab btn-tema" id="btn-tema" title="Alternar entre mapa vivo (satélite) e claro">Claro</button>
     <button class="fab" id="btn-locate" title="Ir para minha localização" aria-label="Ir para minha localização">${iconeLocate}</button>
     <button class="fab" id="btn-recentrar" title="Enquadrar ocorrências visíveis" aria-label="Enquadrar ocorrências">${iconeRecentrar}</button>
     <div class="grupo-zoom">
@@ -101,18 +102,25 @@ app.innerHTML = `
     </div>
   </div>`;
 
-// ---------- mapa claro minimalista (Esri Light Gray Canvas, sem chave) ----------
-// Modo escuro = filtro CSS invertendo o tile pane (canvas claro -> cinza escuro).
+// ---------- mapa: padrao "vivo" (satelite + vidro escuro) x claro (canvas + vidro branco) ----------
+document.body.classList.add("mapa-escuro");
+let escuro = true;
 const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, maxZoom: 18 }).setView([-22.9, -43.2], 10);
 mapa.attributionControl.setPrefix(false);
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-  attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+const baseViva = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+  attribution: 'Imagery &copy; Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, GIS User Community',
   maxZoom: 18,
-}).addTo(mapa);
-// camada de rotulos da Esri por cima da base (nomes de ruas/bairros/cidades)
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-  maxZoom: 18,
-}).addTo(mapa);
+});
+const baseClara = L.layerGroup([
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+    maxZoom: 18,
+  }),
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 18,
+  }),
+]);
+baseViva.addTo(mapa);
 const camadaFogo = L.layerGroup().addTo(mapa);
 const camadaOtt = L.layerGroup().addTo(mapa);
 
@@ -438,11 +446,12 @@ document.querySelector<HTMLInputElement>("#busca")!.addEventListener("input", re
 document.querySelector<HTMLButtonElement>("#zoom-in")!.addEventListener("click", () => mapa.zoomIn());
 document.querySelector<HTMLButtonElement>("#zoom-out")!.addEventListener("click", () => mapa.zoomOut());
 document.querySelector<HTMLButtonElement>("#btn-recentrar")!.addEventListener("click", enquadrar);
-let escuro = false;
 document.querySelector<HTMLButtonElement>("#btn-tema")!.addEventListener("click", (e) => {
   escuro = !escuro;
   document.body.classList.toggle("mapa-escuro", escuro);
-  (e.currentTarget as HTMLButtonElement).textContent = escuro ? "Claro" : "Escuro";
+  if (escuro) { mapa.removeLayer(baseClara); baseViva.addTo(mapa); }
+  else { mapa.removeLayer(baseViva); baseClara.addTo(mapa); }
+  (e.currentTarget as HTMLButtonElement).textContent = escuro ? "Claro" : "Vivo";
 });
 document.querySelector<HTMLButtonElement>("#btn-locate")!.addEventListener("click", () => {
   navigator.geolocation?.getCurrentPosition(
