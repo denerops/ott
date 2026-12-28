@@ -2,6 +2,24 @@
   "alertas": [
     {
       "acao_policial": null,
+      "bairro": "Recreio dos Bandeirantes",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T20:22:34.118+00:00",
+      "endereco": null,
+      "evento": "28/12/26 17:22",
+      "fonte": "OTT360",
+      "geo_aproximada": null,
+      "id": 236852,
+      "lat": null,
+      "lng": null,
+      "mais_info": "Muita troca de tiro e correria na esquina da Rua do Arquiteto com Rua Clementina de Jesus.\n\nReferência: Perto academia SKYFIT",
+      "postid": "post-1798489354118",
+      "tipo": "Tiroteio",
+      "tipo_codigo": "0",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
       "bairro": "Engenho de Dentro",
       "cidade": "Rio de Janeiro",
       "data": "2026-12-28T19:43:01.346+00:00",
@@ -668,5 +686,5 @@
     }
   ],
   "fonte": "OTT360 via area_report.php (API do app)",
-  "gerado_em": "2026-12-28T20:19:41.184534975+00:00"
+  "gerado_em": "2026-12-28T20:31:31.999582543+00:00"
 }

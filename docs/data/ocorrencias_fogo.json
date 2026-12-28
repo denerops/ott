@@ -1,6 +1,6 @@
 {
   "fonte": "Fogo Cruzado (api-service.fogocruzado.org.br)",
-  "gerado_em": "2026-12-28T20:19:41.185331133+00:00",
+  "gerado_em": "2026-12-28T20:31:32.000597880+00:00",
   "ocorrencias": [
     {
       "acao_policial": false,
@@ -17,6 +17,24 @@
       "mais_info": null,
       "postid": null,
       "tipo": "Disputa",
+      "tipo_codigo": null,
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": true,
+      "bairro": "DEODORO",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T09:00:00.000Z",
+      "endereco": "Favela do Muquiço - Deodoro, Rio de Janeiro - RJ, 21670-220, Brasil",
+      "evento": null,
+      "fonte": "FogoCruzado",
+      "geo_aproximada": null,
+      "id": "c0fb7979-6074-4ae3-b74f-7227f963452d",
+      "lat": -22.8505389,
+      "lng": -43.3800135,
+      "mais_info": null,
+      "postid": null,
+      "tipo": "Ação policial",
       "tipo_codigo": null,
       "uf": "RJ"
     },
