@@ -1,6 +1,6 @@
 {
   "fonte": "Fogo Cruzado (api-service.fogocruzado.org.br)",
-  "gerado_em": "2026-12-28T22:23:36.586303684+00:00",
+  "gerado_em": "2026-12-28T22:31:32.677649079+00:00",
   "ocorrencias": [
     {
       "acao_policial": false,
@@ -161,6 +161,24 @@
       "mais_info": null,
       "postid": null,
       "tipo": "Disputa",
+      "tipo_codigo": null,
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": false,
+      "bairro": "JACUTINGA",
+      "cidade": "Mesquita",
+      "data": "2026-12-27T20:00:00.000Z",
+      "endereco": "Jacutinga, Mesquita - RJ, Brasil",
+      "evento": null,
+      "fonte": "FogoCruzado",
+      "geo_aproximada": null,
+      "id": "fb7dfbb2-8100-45bb-8172-82249d4e2a0d",
+      "lat": -22.7718503,
+      "lng": -43.4175078,
+      "mais_info": null,
+      "postid": null,
+      "tipo": "Homicidio/Tentativa",
       "tipo_codigo": null,
       "uf": "RJ"
     },

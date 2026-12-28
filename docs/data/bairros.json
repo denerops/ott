@@ -45,6 +45,11 @@
       "lat": -22.90442030326384,
       "lng": -42.92674264268722
     },
+    "mesquita|jacutinga": {
+      "fonte": "fogo-centroide",
+      "lat": -22.7718503,
+      "lng": -43.4175078
+    },
     "nilopolis|cabral": {
       "fonte": "fogo-centroide",
       "lat": -22.8218951,
@@ -197,7 +202,7 @@
     },
     "rio de janeiro|recreio dos bandeirantes": {
       "fonte": "fogo-centroide",
-      "lat": -23.025481621778834,
+      "lat": -23.02548162177883,
       "lng": -43.484056944774785
     },
     "rio de janeiro|santa cruz": {
@@ -236,6 +241,6 @@
       "lng": -43.3152778
     }
   },
-  "gerado_em": "2026-12-28T21:46:34.398287721+00:00",
+  "gerado_em": "2026-12-28T22:31:32.677556005+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }
