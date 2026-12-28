@@ -2,6 +2,24 @@
   "alertas": [
     {
       "acao_policial": null,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T18:23:28.159+00:00",
+      "endereco": null,
+      "evento": "28/12/26 15:23",
+      "fonte": "OTT360",
+      "geo_aproximada": true,
+      "id": 236840,
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "mais_info": "Rajada de vários tiros na Cardim, próximo a linha do trem, muito grito de desespero, meu Deus que terror tá isso aqui.\n\nReferência: Linha do trem em Cardim",
+      "postid": "post-1798482208159",
+      "tipo": "Tiroteio",
+      "tipo_codigo": "0",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
       "bairro": "São Francisco Xavier",
       "cidade": "Rio de Janeiro",
       "data": "2026-12-28T17:08:59.622+00:00",
@@ -506,5 +524,5 @@
     }
   ],
   "fonte": "OTT360 via area_report.php (API do app)",
-  "gerado_em": "2026-12-28T18:19:46.963952923+00:00"
+  "gerado_em": "2026-12-28T18:42:59.783245146+00:00"
 }
