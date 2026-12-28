@@ -2,6 +2,42 @@
   "alertas": [
     {
       "acao_policial": null,
+      "bairro": "Mangueira",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T22:12:54.598+00:00",
+      "endereco": null,
+      "evento": "28/12/26 19:12",
+      "fonte": "OTT360",
+      "geo_aproximada": null,
+      "id": 236861,
+      "lat": null,
+      "lng": null,
+      "mais_info": "Protesto por falta de Luz na Visconde de Niterói em frente a estação do Maracanã\n\nReferência: Estação Do Maracanã",
+      "postid": "post-1798495974598",
+      "tipo": "Manifestação",
+      "tipo_codigo": "3",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T22:03:29.196+00:00",
+      "endereco": null,
+      "evento": "28/12/26 19:03",
+      "fonte": "OTT360",
+      "geo_aproximada": true,
+      "id": 236860,
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "mais_info": "Toque de recolher geral 18:30\n\nReferência: Favela do guarda e redondezas",
+      "postid": "post-1798495409196",
+      "tipo": "Toque de recolher",
+      "tipo_codigo": "12",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
       "bairro": "Brás de Pina",
       "cidade": "Rio de Janeiro",
       "data": "2026-12-28T22:02:29.217+00:00",
@@ -776,5 +812,5 @@
     }
   ],
   "fonte": "OTT360 via area_report.php (API do app)",
-  "gerado_em": "2026-12-28T22:03:24.407239628+00:00"
+  "gerado_em": "2026-12-28T22:17:14.326641202+00:00"
 }
