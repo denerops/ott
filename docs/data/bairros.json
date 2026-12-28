@@ -52,7 +52,7 @@
     },
     "niteroi|itaipu": {
       "fonte": "fogo-centroide",
-      "lat": -22.970861152010862,
+      "lat": -22.970861152010865,
       "lng": -43.04586707250184
     },
     "nova iguacu|nova era": {
@@ -195,6 +195,11 @@
       "lat": -22.86244519,
       "lng": -43.42516286
     },
+    "rio de janeiro|recreio dos bandeirantes": {
+      "fonte": "fogo-centroide",
+      "lat": -23.025481621778834,
+      "lng": -43.484056944774785
+    },
     "rio de janeiro|santa cruz": {
       "fonte": "nominatim",
       "lat": -22.9176248,
@@ -231,6 +236,6 @@
       "lng": -43.3152778
     }
   },
-  "gerado_em": "2026-12-28T20:13:21.226621479+00:00",
+  "gerado_em": "2026-12-28T21:46:34.398287721+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }
