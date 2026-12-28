@@ -1,6 +1,6 @@
 {
   "fonte": "Fogo Cruzado (api-service.fogocruzado.org.br)",
-  "gerado_em": "2026-12-28T19:36:57.409248542+00:00",
+  "gerado_em": "2026-12-28T20:13:21.226869083+00:00",
   "ocorrencias": [
     {
       "acao_policial": false,
@@ -106,7 +106,7 @@
       "lng": -43.3800135,
       "mais_info": null,
       "postid": null,
-      "tipo": "Não identificado",
+      "tipo": "Disputa",
       "tipo_codigo": null,
       "uf": "RJ"
     },
@@ -143,6 +143,24 @@
       "mais_info": null,
       "postid": null,
       "tipo": "Disputa",
+      "tipo_codigo": null,
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": true,
+      "bairro": "ITAIPU",
+      "cidade": "Niterói",
+      "data": "2026-12-27T12:00:00.000Z",
+      "endereco": "Praia Itaipu - Itaipu, Niterói - RJ, 24340-005, Brasil",
+      "evento": null,
+      "fonte": "FogoCruzado",
+      "geo_aproximada": null,
+      "id": "d31a65e7-c7c9-494c-95af-40f3b9582f9c",
+      "lat": -22.970861152010862,
+      "lng": -43.04586707250184,
+      "mais_info": null,
+      "postid": null,
+      "tipo": "Ação policial",
       "tipo_codigo": null,
       "uf": "RJ"
     },
