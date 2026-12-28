@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 
@@ -34,7 +35,7 @@ function dadosCommitados(): Plugin {
         const nome = (req.url ?? "").split("?")[0].replace(/^\//, "");
         if (!nome || nome.includes("..")) { next(); return; }
         try {
-          const corpo = readFileSync(new URL(nome, `${origem}/`));
+          const corpo = readFileSync(resolve(origem, nome));
           res.setHeader("content-type", "application/json");
           res.end(corpo);
         } catch {

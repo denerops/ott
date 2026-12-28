@@ -6,7 +6,7 @@ declare const L: any;
 
 const app = document.querySelector<HTMLElement>("#app")!;
 const base = import.meta.env.BASE_URL;
-const ehMobile = () => window.matchMedia("(max-width: 760px)").matches;
+const ehMobile = () => window.matchMedia("(max-width: 860px)").matches;
 
 const iconeBusca = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>`;
 const iconeLocate = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>`;
@@ -27,9 +27,13 @@ function itemMenu(attr: string, valor: string, rotulo: string, ativo: boolean, c
 app.innerHTML = `
   <section id="mapa" aria-label="Mapa de ocorrências"></section>
 
-  <nav class="barra-chips" aria-label="Filtros">
+  <header class="map-toolbar" aria-label="Controles do mapa">
+    <div class="toolbar-head">
+      <div class="toolbar-loc"><span class="loc-mark">${iconeLocate}</span><span class="loc-copy"><strong>Rio de Janeiro</strong><small>Mapa de ocorrências</small></span></div>
+    </div>
+    <nav class="barra-chips" aria-label="Filtros">
     <div class="seletor" id="sel-periodo">
-      <button class="pill-select" id="chip-periodo" aria-haspopup="menu"><span class="chip-icone">${iconeRelogio}</span><span id="chip-periodo-rotulo">Hoje</span>${iconeChevron}</button>
+      <button class="pill-select" id="chip-periodo" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-periodo"><span class="chip-icone">${iconeRelogio}</span><span id="chip-periodo-rotulo">Hoje</span>${iconeChevron}</button>
       <div class="menu-select" id="menu-periodo" role="menu">
         ${itemMenu("periodo", "hoje", "Hoje", true)}
         ${itemMenu("periodo", "1h", "Última hora", false)}
@@ -43,7 +47,7 @@ app.innerHTML = `
       </div>
     </div>
     <div class="seletor" id="sel-fonte">
-      <button class="pill-select" id="chip-fonte" aria-haspopup="menu"><span class="chip-icone">${iconeCamadas}</span><span id="chip-fonte-rotulo">Fonte: tudo</span>${iconeChevron}</button>
+      <button class="pill-select" id="chip-fonte" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-fonte"><span class="chip-icone">${iconeCamadas}</span><span id="chip-fonte-rotulo">Fonte: tudo</span>${iconeChevron}</button>
       <div class="menu-select" id="menu-fonte" role="menu">
         ${itemMenu("fonte", "todos", "Tudo", true, "conta-todos")}
         ${itemMenu("fonte", "OTT360", "OTT (tempo real)", false, "conta-ott")}
@@ -51,17 +55,17 @@ app.innerHTML = `
       </div>
     </div>
     <div class="seletor" id="sel-tipo">
-      <button class="pill-select" id="chip-tipo" aria-haspopup="menu"><span class="chip-icone">${iconeFunil}</span><span id="chip-tipo-rotulo">Tipo: todos</span>${iconeChevron}</button>
+      <button class="pill-select" id="chip-tipo" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tipo"><span class="chip-icone">${iconeFunil}</span><span id="chip-tipo-rotulo">Tipo: todos</span>${iconeChevron}</button>
       <div class="menu-select" id="menu-tipo" role="menu">
         ${itemMenu("tipo", "todos", "Todos os tipos", true)}
       </div>
     </div>
-  </nav>
-
-  <div class="acoes-topo">
-    <button class="fab-icone" id="btn-tema" title="Mapa claro" aria-label="Alternar tema do mapa">${iconeSol}</button>
-    <button class="fab-icone" id="btn-legenda" title="Legenda dos símbolos" aria-label="Mostrar legenda" aria-expanded="false">?</button>
-  </div>
+    </nav>
+    <div class="acoes-topo">
+      <button class="fab-icone" id="btn-tema" title="Mapa escuro" aria-label="Alternar tema do mapa">${iconeLua}</button>
+      <button class="fab-icone botao-legenda" id="btn-legenda" title="Legenda dos símbolos" aria-label="Mostrar legenda" aria-expanded="false">?</button>
+    </div>
+  </header>
   <div class="legenda-pop" id="legenda" hidden aria-label="Legenda dos símbolos"></div>
 
   <div class="periodo-custom" id="periodo-custom">
@@ -70,6 +74,20 @@ app.innerHTML = `
   </div>
 
   <aside class="painel${ehMobile() ? " recolhido" : ""}" id="painel" aria-label="Alertas recentes">
+    <div class="painel-intro">
+      <div class="painel-identidade">
+        <span class="marca-radar">${iconeLocate}</span>
+        <span class="marca-copy"><strong>Radar RJ</strong><small>Central de monitoramento</small></span>
+        <span class="status-badge"><i></i>Ativo</span>
+      </div>
+      <h1>Alertas recentes</h1>
+      <p>Ocorrências reportadas no Rio de Janeiro</p>
+      <div class="resumo-cards" aria-label="Resumo de ocorrências no período">
+        <div class="resumo-card resumo-total"><span>NO PERÍODO</span><strong id="stat-total">—</strong><small>ocorrências</small></div>
+        <div class="resumo-card resumo-ott"><span>OTT360</span><strong id="stat-ott">—</strong><small>alertas</small></div>
+        <div class="resumo-card resumo-fogo"><span>FOGO CRUZADO</span><strong id="stat-fogo">—</strong><small>registros</small></div>
+      </div>
+    </div>
     <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
       <i class="puxador"></i><span id="peek">carregando…</span>${iconeSobe}
     </button>
@@ -78,9 +96,10 @@ app.innerHTML = `
         ${iconeBusca}
         <input id="busca" type="search" placeholder="Pesquisar bairro, tipo…" aria-label="Pesquisar">
       </label>
-      <p id="atualizado" class="atualizado">carregando dados…</p>
+      <div class="feed-cabecalho"><h2>Atividade recente</h2><span id="resultados" class="resultados">—</span></div>
+      <p id="atualizado" class="atualizado"><i></i>Sincronizando dados…</p>
       <ol id="lista" class="lista" aria-live="polite"><li class="item">Carregando alertas…</li></ol>
-      <p id="vazio" class="vazio" hidden>Nenhum item com estes filtros.</p>
+      <div id="vazio" class="vazio" hidden><span class="vazio-icon">${iconeBusca}</span><strong>Nenhuma ocorrência por aqui</strong><span>Ajuste os filtros ou o período para ver mais resultados.</span></div>
     </div>
   </aside>
 
@@ -94,9 +113,10 @@ app.innerHTML = `
   </div>`;
 
 // ---------- mapa desenhado LIMPO (Esri Light Gray: sem icones de pico/POI) ----------
-// Escuro = mesmo canvas invertido via CSS (cartografia escura limpa).
-document.body.classList.add("mapa-escuro");
-let escuro = true;
+// Tema claro por padrão, lembrando a escolha do usuário entre visitas.
+let escuro = false;
+try { escuro = localStorage.getItem("ott-tema") === "escuro"; } catch { /* contexto sem storage */ }
+document.body.classList.toggle("mapa-escuro", escuro);
 const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, maxZoom: 18 }).setView([-22.9, -43.2], 10);
 mapa.attributionControl.setPrefix(false);
 L.layerGroup([
@@ -250,8 +270,8 @@ function enquadrar(): void {
   const limites = L.latLngBounds(pontos).pad(0.04);
   mapa.fitBounds(limites, {
     animate: false,
-    paddingTopLeft: ehMobile() ? [16, 66] : [420, 24],
-    paddingBottomRight: ehMobile() ? [16, 112] : [24, 96],
+    paddingTopLeft: ehMobile() ? [16, 76] : [444, 90],
+    paddingBottomRight: ehMobile() ? [16, 84] : [24, 90],
   });
   if (mapa.getZoom() < 11) mapa.setZoom(11, { animate: false });
 }
@@ -267,6 +287,9 @@ function atualizarContadores(): void {
   definir("#conta-ott", ott);
   definir("#conta-fogo", fogo);
   definir("#conta-todos", noPeriodo.length);
+  document.querySelector<HTMLElement>("#stat-total")!.textContent = String(noPeriodo.length);
+  document.querySelector<HTMLElement>("#stat-ott")!.textContent = String(ott);
+  document.querySelector<HTMLElement>("#stat-fogo")!.textContent = String(fogo);
   document.querySelectorAll<HTMLElement>("[data-tipo-count]").forEach((el) => {
     const t = el.dataset.tipoCount || "todos";
     const n = t === "todos" ? noPeriodo.length : noPeriodo.filter((i) => (i.tipo || "Não identificado") === t).length;
@@ -276,7 +299,9 @@ function atualizarContadores(): void {
     : periodo === "1h" ? "alertas na última hora"
     : periodo === "tudo" ? "alertas no total" : "alertas no período";
   const recolhido = document.querySelector<HTMLElement>("#painel")?.classList.contains("recolhido");
-  document.querySelector<HTMLElement>("#peek")!.textContent = `${noPeriodo.length} ${rotulo}${recolhido ? " — toque para ver" : ""}`;
+  const qtd = noPeriodo.length;
+  const texto = `${qtd} ${qtd === 1 ? "alerta" : "alertas"} ${rotulo.replace("alertas ", "")}`;
+  document.querySelector<HTMLElement>("#peek")!.textContent = recolhido ? `${texto} · ver feed` : texto;
 }
 
 function renderizar(): void {
@@ -286,18 +311,19 @@ function renderizar(): void {
   const visiveis = itens.filter((i) => passaFiltros(i, busca));
 
   document.querySelector<HTMLElement>("#vazio")!.hidden = visiveis.length > 0;
+  document.querySelector<HTMLElement>("#resultados")!.textContent = `${visiveis.length} ${visiveis.length === 1 ? "resultado" : "resultados"}`;
   document.querySelector<HTMLElement>("#lista")!.innerHTML = visiveis.map((i) => `
     <li class="item${i.lat != null ? " com-geo" : ""}" tabindex="0" data-chave="${escapeHtml(chaveItem(i))}"
         data-lat="${i.lat ?? ""}" data-lng="${i.lng ?? ""}">
-      <div class="meta">
+      <div class="item-head">
         <span class="cat" style="--cor:${categoriaDoTipo(i.tipo).cor}">${iconeCategoria(categoriaDoTipo(i.tipo), "cat-icone")}</span>
-        <span class="badge ${i.fonte === "FogoCruzado" ? "fogo" : "ott"}">${i.fonte === "FogoCruzado" ? "Fogo Cruzado" : "OTT"}</span>
         <span class="tipo">${escapeHtml(i.tipo || "Não identificado")}</span>
         <span class="quando" title="${fmtData(i.data)}">${rel(i.data)}</span>
       </div>
-      <div class="local">${escapeHtml([i.bairro, i.cidade, i.uf].filter(Boolean).join(" — "))}${i.geo_aproximada ? " · centro aproximado" : ""}</div>
+      <div class="local"><i></i>${escapeHtml([i.bairro, i.cidade, i.uf].filter(Boolean).join(" · ") || "Local não informado")}</div>
       ${i.mais_info ? `<div class="detalhe">${escapeHtml(i.mais_info).slice(0, 260)}</div>` : ""}
       ${i.endereco ? `<div class="detalhe">${escapeHtml(i.endereco)}</div>` : ""}
+      <div class="item-rodape"><span class="badge ${i.fonte === "FogoCruzado" ? "fogo" : "ott"}">${i.fonte === "FogoCruzado" ? "Fogo Cruzado" : "OTT360"}</span>${i.geo_aproximada ? `<span class="geo-aprox">Localização aproximada</span>` : ""}</div>
     </li>`).join("");
 
   document.querySelectorAll<HTMLElement>(".item.com-geo").forEach((el) => {
@@ -326,8 +352,11 @@ async function carregar(enquadrarInicio = false): Promise<void> {
   itens = [...ott.alertas, ...fogo.ocorrencias]
     .sort((a, b) => String(b.data || "").localeCompare(String(a.data || "")));
 
-  document.querySelector<HTMLElement>("#atualizado")!.textContent =
-    "atualizado " + new Date(resumo.gerado_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const gerado = new Date(resumo.gerado_em);
+  const dataTxt = gerado.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  const horaTxt = gerado.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  document.querySelector<HTMLElement>("#atualizado")!.innerHTML =
+    `<i></i><span>Atualizado em ${dataTxt} às ${horaTxt}</span>`;
 
   camadaFogo.clearLayers();
   camadaOtt.clearLayers();
@@ -351,13 +380,17 @@ async function carregar(enquadrarInicio = false): Promise<void> {
 // ---------- menus select (balões) ----------
 function fecharMenus(exceto?: HTMLElement): void {
   document.querySelectorAll<HTMLElement>(".seletor.aberto").forEach((s) => {
-    if (s !== exceto) s.classList.remove("aberto");
+    if (s !== exceto) {
+      s.classList.remove("aberto");
+      s.querySelector<HTMLButtonElement>(".pill-select")?.setAttribute("aria-expanded", "false");
+    }
   });
 }
 function alternarMenu(seletor: HTMLElement): void {
   const abrir = !seletor.classList.contains("aberto");
   fecharMenus();
   seletor.classList.toggle("aberto", abrir);
+  seletor.querySelector<HTMLButtonElement>(".pill-select")?.setAttribute("aria-expanded", String(abrir));
 }
 function marcarAtivo(menu: HTMLElement, attr: string, valor: string): void {
   menu.querySelectorAll<HTMLButtonElement>(`button[data-${attr}]`).forEach((b) => {
@@ -451,9 +484,9 @@ function montarLegenda(): void {
   }
   const ordenadas = [...contagem.values()].sort((a, b) => b.n - a.n);
   document.querySelector<HTMLElement>("#legenda")!.innerHTML =
-    ordenadas.map(({ cat }) =>
+    `<strong class="legenda-titulo">Tipos de ocorrência</strong>` + ordenadas.map(({ cat }) =>
       `<span><i class="leg-icone" style="--cor:${cat.cor}">${iconeCategoria(cat, "")}</i>${cat.rotulo}</span>`).join("") +
-    `<span class="nota-aprox">Anel tracejado = centro aproximado do bairro (OTT)</span>`;
+    `<span class="nota-aprox"><i class="anel-aprox"></i>Centro aproximado do bairro (OTT)</span>`;
 }
 
 function montarMenuTipos(): void {
@@ -501,11 +534,14 @@ document.querySelector<HTMLButtonElement>("#btn-recentrar")!.addEventListener("c
   const sincronizarTema = () => {
     btnTema.innerHTML = escuro ? iconeSol : iconeLua;
     btnTema.title = escuro ? "Mapa claro" : "Mapa escuro";
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+      ?.setAttribute("content", escuro ? "#141c27" : "#e9eef3");
   };
   sincronizarTema();
   btnTema.addEventListener("click", () => {
     escuro = !escuro;
     document.body.classList.toggle("mapa-escuro", escuro);
+    try { localStorage.setItem("ott-tema", escuro ? "escuro" : "claro"); } catch { /* sem storage */ }
     sincronizarTema();
   });
   const btnLegenda = document.querySelector<HTMLButtonElement>("#btn-legenda")!;
@@ -514,18 +550,21 @@ document.querySelector<HTMLButtonElement>("#btn-recentrar")!.addEventListener("c
     const abrir = legenda.hidden;
     legenda.hidden = !abrir;
     btnLegenda.setAttribute("aria-expanded", String(abrir));
+    btnLegenda.setAttribute("aria-label", abrir ? "Ocultar legenda" : "Mostrar legenda");
   });
   document.addEventListener("click", (e) => {
     const alvo = e.target as HTMLElement;
     if (!legenda.hidden && !alvo.closest("#legenda") && !alvo.closest("#btn-legenda")) {
       legenda.hidden = true;
       btnLegenda.setAttribute("aria-expanded", "false");
+      btnLegenda.setAttribute("aria-label", "Mostrar legenda");
     }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !legenda.hidden) {
       legenda.hidden = true;
       btnLegenda.setAttribute("aria-expanded", "false");
+      btnLegenda.setAttribute("aria-label", "Mostrar legenda");
     }
   });
 }
@@ -543,7 +582,8 @@ if ("serviceWorker" in navigator) {
 
 atualizarRotulosChips();
 carregar(true).catch((e: unknown) => {
-  document.querySelector<HTMLElement>("#atualizado")!.textContent =
-    "erro ao carregar dados: " + (e instanceof Error ? e.message : String(e));
+  const atualizado = document.querySelector<HTMLElement>("#atualizado")!;
+  atualizado.classList.add("erro");
+  atualizado.textContent = "Não foi possível sincronizar os dados";
 });
 setInterval(() => { carregar().catch(() => {}); }, 60000);
