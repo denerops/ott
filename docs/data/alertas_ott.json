@@ -2,6 +2,60 @@
   "alertas": [
     {
       "acao_policial": null,
+      "bairro": "Cidade de Deus",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T18:47:25.590+00:00",
+      "endereco": null,
+      "evento": "28/12/26 15:47",
+      "fonte": "OTT360",
+      "geo_aproximada": true,
+      "id": 236844,
+      "lat": -22.9465337,
+      "lng": -43.3697151,
+      "mais_info": "Muito tiro na pista, principal da Cidade de Deus\n\nReferência: Edgar Werneck",
+      "postid": "post-1798483645590",
+      "tipo": "Tiroteio",
+      "tipo_codigo": "0",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
+      "bairro": "Freguesia (Jacarepaguá)",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T18:46:59.729+00:00",
+      "endereco": null,
+      "evento": "28/12/26 15:46",
+      "fonte": "OTT360",
+      "geo_aproximada": null,
+      "id": 236843,
+      "lat": null,
+      "lng": null,
+      "mais_info": "Vários tiros sendo disparados, barulho aparentemente vem da Rua Cunha Pedrosa ou dos AP's.\n\nReferência: APs da CDD",
+      "postid": "post-1798483619729",
+      "tipo": "Disparos ouvidos",
+      "tipo_codigo": "6",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
+      "bairro": "Freguesia (Jacarepaguá)",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T18:46:15.333+00:00",
+      "endereco": null,
+      "evento": "28/12/26 15:46",
+      "fonte": "OTT360",
+      "geo_aproximada": null,
+      "id": 236842,
+      "lat": null,
+      "lng": null,
+      "mais_info": "Ouvindo muitos tiros perto da upa CDD\n\nReferência: Cidade de Deus",
+      "postid": "post-1798483575333",
+      "tipo": "Tiroteio",
+      "tipo_codigo": "0",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
       "bairro": "Del Castilho",
       "cidade": "Rio de Janeiro",
       "data": "2026-12-28T18:23:28.159+00:00",
@@ -524,5 +578,5 @@
     }
   ],
   "fonte": "OTT360 via area_report.php (API do app)",
-  "gerado_em": "2026-12-28T18:50:03.990506346+00:00"
+  "gerado_em": "2026-12-28T19:06:15.694636940+00:00"
 }

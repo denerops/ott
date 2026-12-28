@@ -1,7 +1,25 @@
 {
   "fonte": "Fogo Cruzado (api-service.fogocruzado.org.br)",
-  "gerado_em": "2026-12-28T18:50:04.015315276+00:00",
+  "gerado_em": "2026-12-28T19:06:15.695511222+00:00",
   "ocorrencias": [
+    {
+      "acao_policial": false,
+      "bairro": "ENGENHO DE DENTRO",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T15:23:00.000Z",
+      "endereco": "Favela Fernão Cardim - Engenho de Dentro, Rio de Janeiro - RJ, 20771-020, Brasil",
+      "evento": null,
+      "fonte": "FogoCruzado",
+      "geo_aproximada": null,
+      "id": "405f3e21-2d0e-4319-bc2b-4942e409b7d5",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "mais_info": null,
+      "postid": null,
+      "tipo": "Disputa",
+      "tipo_codigo": null,
+      "uf": "RJ"
+    },
     {
       "acao_policial": false,
       "bairro": "DEL CASTILHO",
