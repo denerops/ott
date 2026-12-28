@@ -21,9 +21,14 @@
   --fogo-text: #a63835;
   --live: #18966b;
   --glass: blur(22px) saturate(185%) brightness(1.05);
-  --sheen: rgba(255, 255, 255, 0.30);
-  --shadow: 0 10px 34px rgba(31, 48, 71, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 1px rgba(255, 255, 255, 0.35), inset 1px 0 1px rgba(255, 255, 255, 0.22), inset -1px 0 1px rgba(255, 255, 255, 0.22);
-  --shadow-menu: 0 18px 48px rgba(23, 37, 57, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 1px rgba(255, 255, 255, 0.30), inset 1px 0 1px rgba(255, 255, 255, 0.20), inset -1px 0 1px rgba(255, 255, 255, 0.20);
+  --sheen: rgba(255, 255, 255, 0.22);
+  --rim-hi: rgba(255, 255, 255, 0.75);
+  --rim-mid: rgba(255, 255, 255, 0.22);
+  --rim-lo: rgba(255, 255, 255, 0.05);
+  --chrom-a: rgba(125, 211, 252, 0.20);
+  --chrom-b: rgba(249, 168, 212, 0.16);
+  --shadow: 0 10px 34px rgba(31, 48, 71, 0.16), 0 2px 8px rgba(31, 48, 71, 0.08);
+  --shadow-menu: 0 18px 48px rgba(23, 37, 57, 0.20), 0 3px 10px rgba(23, 37, 57, 0.10);
   --panel-width: 356px;
   --kit-bar: #171a1f;
   --chip-ativa-bg: #171a1f;
@@ -51,9 +56,14 @@ body.mapa-escuro {
   --fogo-bg: rgba(255, 111, 105, 0.15);
   --fogo-text: #ffaaa5;
   --live: #4bdb9e;
-  --sheen: rgba(255, 255, 255, 0.11);
-  --shadow: 0 12px 38px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 1px rgba(255, 255, 255, 0.10), inset 1px 0 1px rgba(255, 255, 255, 0.10), inset -1px 0 1px rgba(255, 255, 255, 0.10);
-  --shadow-menu: 0 20px 52px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 1px rgba(255, 255, 255, 0.10), inset 1px 0 1px rgba(255, 255, 255, 0.10), inset -1px 0 1px rgba(255, 255, 255, 0.10);
+  --sheen: rgba(255, 255, 255, 0.09);
+  --rim-hi: rgba(255, 255, 255, 0.28);
+  --rim-mid: rgba(255, 255, 255, 0.12);
+  --rim-lo: rgba(255, 255, 255, 0.03);
+  --chrom-a: rgba(125, 211, 252, 0.12);
+  --chrom-b: rgba(249, 168, 212, 0.10);
+  --shadow: 0 12px 38px rgba(0, 0, 0, 0.40), 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-menu: 0 20px 52px rgba(0, 0, 0, 0.48), 0 3px 10px rgba(0, 0, 0, 0.30);
   --kit-bar: #0c1016;
   --chip-ativa-bg: #eef2f8;
   --chip-ativa-txt: #171a1f;
@@ -84,6 +94,33 @@ button:focus-visible, input:focus-visible, .item:focus-visible {
   -webkit-backdrop-filter: var(--glass);
   backdrop-filter: var(--glass);
 }
+/* Refracao do fundo via deslocamento SVG (progressivo: onde url() nao e
+   suportado no backdrop-filter, vale o blur da linha anterior). */
+.item, .busca-pill, .menu-select, .legenda-pop, .periodo-custom,
+.leaflet-popup-content-wrapper {
+  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(18px) saturate(180%) brightness(1.04) url(#lg-displace);
+}
+.lg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Rim fresnel + franja cromatica (como as camadas do shader): anel em
+   gradiente mascarado, sem sombra interna. */
+.item::after, .pill-select::after, .menu-select::after, .fab::after,
+.fab-icone::after, .grupo-zoom::after, .legenda-pop::after,
+.periodo-custom::after, .busca-pill::after, .alternar-painel::after,
+.atualizado::after, .leaflet-popup-content-wrapper::after,
+.leaflet-tooltip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--rim-hi), var(--rim-mid) 30%, var(--chrom-a) 48%, var(--rim-lo) 62%, var(--chrom-b) 82%, var(--rim-mid));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
 
 /* Mapa */
 #mapa { position: fixed; inset: 0; z-index: 0; height: 100dvh; }
@@ -105,6 +142,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
 }
 .leaflet-control-attribution a { color: var(--muted) !important; }
 .leaflet-popup-content-wrapper {
+  position: relative;
   border: 0;
   border-radius: 17px;
   color: var(--text);
@@ -119,6 +157,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
 .pop-quando { margin-top: 9px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .pop-detalhe { margin-top: 8px; color: var(--text); }
 .leaflet-tooltip {
+  position: relative;
   border: 0;
   border-radius: 11px;
   padding: 7px 10px;
@@ -275,6 +314,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
   width: min(var(--panel-width), calc(100vw - 36px));
 }
 .busca-pill {
+  position: relative;
   display: flex;
   min-height: 46px;
   align-items: center;
@@ -298,7 +338,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
 .feed-cabecalho { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 10px; margin-top: 5px; }
 .feed-cabecalho h2 { margin: 0; color: var(--text); font-size: 13px; font-weight: 680; letter-spacing: -0.012em; }
 .resultados { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
-.atualizado { display: flex; width: fit-content; flex: none; align-items: center; gap: 7px; margin: 0; padding: 5px 11px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); color: var(--muted); font-size: 10.5px; }
+.atualizado { position: relative; display: flex; width: fit-content; flex: none; align-items: center; gap: 7px; margin: 0; padding: 5px 11px; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); color: var(--muted); font-size: 10.5px; }
 .atualizado i { width: 6px; height: 6px; }
 .atualizado.erro { color: var(--fogo-text); }
 .atualizado.erro i { display: none; }
@@ -317,6 +357,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
   scrollbar-width: thin;
 }
 .item {
+  position: relative;
   flex: none;
   padding: 13px 14px 12px;
   border: 0;
@@ -329,7 +370,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
 @keyframes item-entra { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .item.com-geo { cursor: pointer; }
 .item.com-geo:hover { transform: translateY(-1px); background: var(--surface-strong); }
-.item.selecionado { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent-strong), var(--shadow); }
+.item.selecionado { background: var(--accent-soft); box-shadow: var(--shadow), 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); }
 .item-head { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .tipo { min-width: 0; overflow: hidden; color: var(--text); font-size: 13px; font-weight: 650; letter-spacing: -0.012em; text-overflow: ellipsis; white-space: nowrap; }
 .quando { flex: none; margin-left: auto; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -382,6 +423,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
 .barra-chips { display: flex; min-width: 0; flex: 1; align-items: center; gap: 8px; }
 .seletor { position: relative; min-width: 0; flex: none; }
 .pill-select {
+  position: relative;
   display: inline-flex;
   height: 40px;
   align-items: center;
@@ -449,6 +491,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
 .menu-select button .conta { margin-left: auto; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
 .acoes-topo { display: flex; flex: none; align-items: center; gap: 8px; }
 .fab-icone, .fab {
+  position: relative;
   display: grid;
   width: 40px;
   height: 40px;
@@ -518,7 +561,7 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
 .controles { position: fixed; z-index: 1150; right: 18px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .fab { width: 43px; height: 43px; border-radius: 14px; color: var(--muted); background: var(--surface); box-shadow: var(--shadow); }
 .fab svg { width: 18px; height: 18px; }
-.grupo-zoom { display: flex; flex-direction: column; overflow: hidden; border: 0; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.grupo-zoom { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 0; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
 .grupo-zoom button { display: grid; width: 43px; height: 43px; place-items: center; border: 0; color: var(--text); background: transparent; cursor: pointer; font-size: 21px; line-height: 1; transition: background 140ms ease, color 140ms ease; }
 .grupo-zoom button + button { border-top: 1px solid var(--stroke); }
 .grupo-zoom button:hover { color: var(--accent); background: var(--surface-well); }
