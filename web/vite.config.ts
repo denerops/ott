@@ -14,7 +14,7 @@ function serviceWorker(): Plugin {
     generateBundle(_options, bundle) {
       const names = Object.keys(bundle).sort();
       const version = createHash("sha256").update(names.join("\n")).digest("hex").slice(0, 12);
-      const precache = ["./", ...names.filter((name) => name.startsWith("assets/")).map((name) => `./${name}`)];
+      const precache = ["./", "./manifest.webmanifest", "./icon.svg", "./icon-32.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", ...names.filter((name) => name.startsWith("assets/")).map((name) => `./${name}`)];
       const source = template
         .replace("__BUILD_VERSION__", version)
         .replace("__PRECACHE_URLS__", JSON.stringify(precache));
