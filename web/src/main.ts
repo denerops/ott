@@ -8,29 +8,44 @@ const app = document.querySelector<HTMLElement>("#app")!;
 const base = import.meta.env.BASE_URL;
 const ehMobile = () => window.matchMedia("(max-width: 760px)").matches;
 
-const iconeBusca = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>`;
-const iconeLocate = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>`;
-const iconeRecentrar = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
+const iconeBusca = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>`;
+const iconeLocate = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>`;
+const iconeRecentrar = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
 
 app.innerHTML = `
   <section id="mapa" aria-label="Mapa de ocorrências"></section>
 
   <aside class="painel${ehMobile() ? " recolhido" : ""}" id="painel" aria-label="Alertas recentes">
-    <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas"><i></i></button>
+    <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
+      <i class="puxador"></i><span id="peek">carregando…</span>
+    </button>
+    <div class="barra-busca">
+      <label class="busca-pill">
+        ${iconeBusca}
+        <input id="busca" type="search" placeholder="Pesquisar nesta área" aria-label="Pesquisar">
+      </label>
+    </div>
     <div class="painel-cab">
       <div class="titulo-linha">
-        <h1>Onde tem tiroteio? <span>RJ</span></h1>
+        <h1>Onde tem tiroteio? RJ</h1>
         <span class="ao-vivo"><i></i>ao vivo</span>
       </div>
-      <p class="sub">OTT360 em tempo real + Fogo Cruzado no mapa</p>
       <p id="atualizado" class="atualizado">carregando dados…</p>
     </div>
     <section id="stats" class="stats" aria-label="Resumo"></section>
-    <div class="busca">
-      ${iconeBusca}
-      <input id="busca" type="search" placeholder="Buscar bairro, cidade, tipo…" aria-label="Buscar">
+    <nav class="periodo" aria-label="Período">
+      <button data-periodo="hoje" class="ativo">Hoje</button>
+      <button data-periodo="24h">24h</button>
+      <button data-periodo="3d">3 dias</button>
+      <button data-periodo="7d">7 dias</button>
+      <button data-periodo="tudo">Tudo</button>
+      <button data-periodo="custom">Período</button>
+    </nav>
+    <div class="periodo-custom" id="periodo-custom">
+      <label>De <input type="date" id="data-de"></label>
+      <label>Até <input type="date" id="data-ate"></label>
     </div>
-    <nav class="filtros" aria-label="Filtros">
+    <nav class="filtros" aria-label="Fonte">
       <button data-fonte="todos" class="ativo">Todos <span class="conta" id="conta-todos"></span></button>
       <button data-fonte="OTT360">OTT <span class="conta" id="conta-ott"></span></button>
       <button data-fonte="FogoCruzado">Fogo Cruzado <span class="conta" id="conta-fogo"></span></button>
@@ -45,51 +60,57 @@ app.innerHTML = `
 
   <div class="controles">
     <div class="legenda" aria-hidden="true">
-      <span><i class="ponto-fogo"></i>Fogo Cruzado (com coordenadas)</span>
+      <span><i class="ponto-fogo"></i>Fogo Cruzado (coordenadas precisas)</span>
       <span><i class="ponto-ott"></i>OTT (centro aproximado do bairro)</span>
     </div>
-    <button class="botao-flutuante rotulo" id="btn-tema" title="Alternar mapa claro/escuro">Mapa claro</button>
-    <button class="botao-flutuante" id="btn-locate" title="Ir para minha localização" aria-label="Ir para minha localização">${iconeLocate}</button>
-    <button class="botao-flutuante" id="btn-recentrar" title="Enquadrar ocorrências" aria-label="Enquadrar ocorrências">${iconeRecentrar}</button>
-    <div class="grupo-controles">
+    <button class="fab btn-tema" id="btn-tema" title="Alternar tema escuro/claro do mapa">Escuro</button>
+    <button class="fab" id="btn-locate" title="Ir para minha localização" aria-label="Ir para minha localização">${iconeLocate}</button>
+    <button class="fab" id="btn-recentrar" title="Enquadrar ocorrências visíveis" aria-label="Enquadrar ocorrências">${iconeRecentrar}</button>
+    <div class="grupo-zoom">
       <button id="zoom-in" aria-label="Aproximar">+</button>
       <button id="zoom-out" aria-label="Afastar">−</button>
     </div>
   </div>`;
 
-// ---------- mapa (OSM; escuro via filtro CSS no tile pane, alternavel) ----------
+// ---------- mapa OSM claro (escuro = filtro invertido no tile pane) ----------
 const mapa = L.map("mapa", { zoomControl: false, attributionControl: true }).setView([-22.9, -43.2], 10);
 mapa.attributionControl.setPrefix(false);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   maxZoom: 19,
 }).addTo(mapa);
-const camada = L.layerGroup().addTo(mapa);
+const camadaFogo = L.layerGroup().addTo(mapa);
 const camadaOtt = L.layerGroup().addTo(mapa);
-const marcadores = new Map<string, any>();
-const marcadoresOtt = new Map<string, any>();
-let temaEscuro = true;
 
-function enquadrar(): void {
-  const visivel = (fonte: string) => filtroFonte === "todos" || filtroFonte === fonte;
-  const pontos = [
-    ...(visivel("FogoCruzado") ? marcadores.values() : []),
-    ...(visivel("OTT360") ? marcadoresOtt.values() : []),
-  ].map((m) => m.getLatLng());
-  if (!pontos.length) return;
-  const limites = L.latLngBounds(pontos).pad(0.04);
-  mapa.fitBounds(limites, {
-    animate: false,
-    paddingTopLeft: ehMobile() ? [24, 24] : [404, 24],
-    paddingBottomRight: [24, 24],
-  });
-  // focos distantes (ex.: Marica, Itaguai) nao devem esvaziar o enquadramento
-  if (mapa.getZoom() < 11) mapa.setZoom(11, { animate: false });
+interface MarcadorInfo { item: Alerta; marcador: any; grupo: any }
+const marcadoresFogo = new Map<string, MarcadorInfo>();
+const marcadoresOtt = new Map<string, MarcadorInfo>();
+
+function pinSvg(cor: string, aproximado: boolean): string {
+  if (aproximado) {
+    return `<svg width="26" height="34" viewBox="0 0 28 36"><path d="M14 1C7.4 1 2 6.4 2 13c0 8.5 12 21 12 21s12-12.5 12-21C26 6.4 20.6 1 14 1z" fill="#ffffff" stroke="${cor}" stroke-width="2.4"/><circle cx="14" cy="13" r="4.6" fill="${cor}"/></svg>`;
+  }
+  return `<svg width="28" height="36" viewBox="0 0 28 36"><path d="M14 1C7.4 1 2 6.4 2 13c0 8.5 12 21 12 21s12-12.5 12-21C26 6.4 20.6 1 14 1z" fill="${cor}" stroke="#ffffff" stroke-width="1.4"/><circle cx="14" cy="13" r="5.2" fill="#ffffff"/></svg>`;
+}
+
+function criarPin(item: Alerta, aproximado: boolean): any {
+  const cor = aproximado ? "#e37400" : "#ea4335";
+  const svg = pinSvg(cor, aproximado);
+  const icone = L.divIcon({ className: "pin", html: svg, iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -32], tooltipAnchor: [0, -30] });
+  const local = escapeHtml([item.bairro, item.cidade, item.uf].filter(Boolean).join(" — "));
+  const marcador = L.marker([item.lat!, item.lng!], { icon: icone, title: `${item.tipo || ""} — ${item.bairro || ""}` })
+    .bindTooltip(`<strong>${escapeHtml(item.tipo || "")}</strong><br>${local}${aproximado ? "<br>centro aproximado" : ""}`, { direction: "top", offset: [0, -8] })
+    .bindPopup(`<strong>${escapeHtml(item.tipo || "Não identificado")}</strong><br>${local}${aproximado ? " (centro aproximado)" : ""}<br>${fmtData(item.data)} · ${rel(item.data)}${item.endereco ? "<br>" + escapeHtml(item.endereco) : ""}${item.mais_info ? "<br>" + escapeHtml(item.mais_info).slice(0, 220) : ""}`);
+  return marcador;
 }
 
 // ---------- helpers ----------
 let itens: Alerta[] = [];
 let filtroFonte = "todos";
+type Periodo = "hoje" | "24h" | "3d" | "7d" | "tudo" | "custom";
+let periodo: Periodo = "hoje";
+let customDe = "";
+let customAte = "";
 
 function escapeHtml(s: string | null | undefined): string {
   return String(s ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -115,23 +136,74 @@ function chaveItem(i: Alerta): string {
   return String(i.postid ?? i.id ?? `${i.data}|${i.bairro}|${i.tipo}`);
 }
 
-function aplicarFiltroCamadas(): void {
-  const mostra = (fonte: string, grupo: any) => {
-    const quer = filtroFonte === "todos" || filtroFonte === fonte;
-    const tem = mapa.hasLayer(grupo);
-    if (quer && !tem) grupo.addTo(mapa);
-    if (!quer && tem) mapa.removeLayer(grupo);
-  };
-  mostra("FogoCruzado", camada);
-  mostra("OTT360", camadaOtt);
+function dentroDoPeriodo(iso: string | null): boolean {
+  if (periodo === "tudo") return true;
+  if (!iso) return false;
+  const t = new Date(iso).getTime();
+  const agora = Date.now();
+  switch (periodo) {
+    case "hoje": {
+      const d = new Date(iso); const n = new Date();
+      return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+    }
+    case "24h": return t >= agora - 864e5 && t <= agora + 300000;
+    case "3d": return t >= agora - 3 * 864e5 && t <= agora + 300000;
+    case "7d": return t >= agora - 7 * 864e5 && t <= agora + 300000;
+    case "custom": {
+      if (customDe && t < new Date(`${customDe}T00:00:00`).getTime()) return false;
+      if (customAte && t > new Date(`${customAte}T23:59:59`).getTime()) return false;
+      return true;
+    }
+  }
+}
+
+function passaFiltros(i: Alerta, busca: string): boolean {
+  return (filtroFonte === "todos" || i.fonte === filtroFonte) &&
+    dentroDoPeriodo(i.data) &&
+    (!busca || [i.tipo, i.bairro, i.cidade, i.mais_info, i.endereco].filter(Boolean).join(" ").toLowerCase().includes(busca));
+}
+
+function aplicarVisibilidadeMarcadores(): void {
+  for (const { item, marcador, grupo } of [...marcadoresFogo.values(), ...marcadoresOtt.values()]) {
+    const visivel = passaFiltros(item, "");
+    const tem = grupo.hasLayer(marcador);
+    if (visivel && !tem) marcador.addTo(grupo);
+    if (!visivel && tem) grupo.removeLayer(marcador);
+  }
+}
+
+function enquadrar(): void {
+  const pontos: any[] = [];
+  for (const { item, marcador } of [...marcadoresFogo.values(), ...marcadoresOtt.values()]) {
+    if (passaFiltros(item, "")) pontos.push(marcador.getLatLng());
+  }
+  if (!pontos.length) return;
+  const limites = L.latLngBounds(pontos).pad(0.04);
+  mapa.fitBounds(limites, {
+    animate: false,
+    paddingTopLeft: ehMobile() ? [24, 24] : [404, 24],
+    paddingBottomRight: [24, 96],
+  });
+  if (mapa.getZoom() < 11) mapa.setZoom(11, { animate: false });
+}
+
+function atualizarContadores(): void {
+  const noPeriodo = itens.filter((i) => dentroDoPeriodo(i.data));
+  const ott = noPeriodo.filter((i) => i.fonte === "OTT360").length;
+  const fogo = noPeriodo.filter((i) => i.fonte === "FogoCruzado").length;
+  const definir = (id: string, n: number) => { document.querySelector<HTMLElement>(id)!.textContent = n ? `(${n})` : ""; };
+  definir("#conta-ott", ott);
+  definir("#conta-fogo", fogo);
+  definir("#conta-todos", noPeriodo.length);
+  const rotulo = periodo === "hoje" ? "alertas hoje" : periodo === "tudo" ? "alertas no total" : "alertas no período";
+  document.querySelector<HTMLElement>("#peek")!.textContent = `${noPeriodo.length} ${rotulo} — toque para ver`;
 }
 
 function renderizar(): void {
-  aplicarFiltroCamadas();
+  aplicarVisibilidadeMarcadores();
+  atualizarContadores();
   const busca = (document.querySelector<HTMLInputElement>("#busca")!.value || "").trim().toLowerCase();
-  const visiveis = itens.filter((i) =>
-    (filtroFonte === "todos" || i.fonte === filtroFonte) &&
-    (!busca || [i.tipo, i.bairro, i.cidade, i.mais_info, i.endereco].filter(Boolean).join(" ").toLowerCase().includes(busca)));
+  const visiveis = itens.filter((i) => passaFiltros(i, busca));
 
   document.querySelector<HTMLElement>("#vazio")!.hidden = visiveis.length > 0;
   document.querySelector<HTMLElement>("#lista")!.innerHTML = visiveis.map((i) => `
@@ -152,8 +224,8 @@ function renderizar(): void {
       const lat = parseFloat(el.dataset.lat || "0");
       const lng = parseFloat(el.dataset.lng || "0");
       mapa.flyTo([lat, lng], Math.max(mapa.getZoom(), 13));
-      const marcador = marcadores.get(el.dataset.chave || "") ?? marcadoresOtt.get(el.dataset.chave || "");
-      if (marcador) setTimeout(() => marcador.openPopup(), 450);
+      const info = marcadoresFogo.get(el.dataset.chave || "") ?? marcadoresOtt.get(el.dataset.chave || "");
+      if (info) setTimeout(() => info.marcador.openPopup(), 450);
       document.querySelectorAll(".item.selecionado").forEach((x) => x.classList.remove("selecionado"));
       el.classList.add("selecionado");
       if (ehMobile()) alternarPainel(true);
@@ -175,46 +247,23 @@ async function carregar(enquadrarInicio = false): Promise<void> {
 
   document.querySelector<HTMLElement>("#atualizado")!.textContent =
     "dados de " + new Date(resumo.gerado_em).toLocaleString("pt-BR") + " · atualiza sozinho";
-  const stats: Array<[string, number | null]> = [
-    ["OTT semana (RJ)", resumo.ott_semana],
-    ["OTT mês", resumo.ott_mes],
-    ["OTT ano", resumo.ott_ano],
-    [`Fogo Cruzado (${resumo.fogo_periodo_dias}d)`, resumo.fogo_ocorrencias],
-  ];
-  document.querySelector<HTMLElement>("#stats")!.innerHTML = stats
-    .map(([k, val]) => `<span class="chip">${k}: <strong>${val ?? "—"}</strong></span>`).join("");
-  const definirConta = (id: string, n: number) => {
-    document.querySelector<HTMLElement>(id)!.textContent = n ? `(${n})` : "";
-  };
-  definirConta("#conta-ott", ott.alertas.length);
-  definirConta("#conta-fogo", fogo.ocorrencias.length);
-  definirConta("#conta-todos", itens.length);
+  document.querySelector<HTMLElement>("#stats")!.innerHTML =
+    `OTT <strong>${resumo.ott_semana ?? "—"}</strong> esta semana · <strong>${resumo.ott_mes ?? "—"}</strong> este mês · ` +
+    `<strong>${resumo.ott_ano ?? "—"}</strong> este ano &nbsp;·&nbsp; Fogo Cruzado <strong>${resumo.fogo_ocorrencias}</strong> em ${resumo.fogo_periodo_dias} dias`;
 
-  camada.clearLayers();
+  camadaFogo.clearLayers();
   camadaOtt.clearLayers();
-  marcadores.clear();
+  marcadoresFogo.clear();
   marcadoresOtt.clear();
   for (const o of fogo.ocorrencias) {
     if (o.lat == null || o.lng == null) continue;
-    const marcador = L.circleMarker([o.lat, o.lng], {
-      radius: 7, weight: 2, color: "#fff", fillColor: "#f0402e", fillOpacity: .92,
-    })
-      .bindTooltip(`<strong>${escapeHtml(o.tipo || "")}</strong><br>${escapeHtml([o.bairro, o.cidade].filter(Boolean).join(" — "))}`, { direction: "top", offset: [0, -8] })
-      .bindPopup(`<strong>${escapeHtml(o.tipo || "Não identificado")}</strong><br>${escapeHtml([o.bairro, o.cidade, o.uf].filter(Boolean).join(" — "))}<br>${o.endereco ? escapeHtml(o.endereco) + "<br>" : ""}${fmtData(o.data)} · ${rel(o.data)}`)
-      .addTo(camada);
-    marcadores.set(chaveItem(o), marcador);
+    marcadoresFogo.set(chaveItem(o), { item: o, marcador: criarPin(o, false), grupo: camadaFogo });
   }
-  // OTT: centroide aproximado do bairro (geo_aproximada) — pino laranja tracejado
   for (const o of ott.alertas) {
     if (o.lat == null || o.lng == null) continue;
-    const marcador = L.circleMarker([o.lat, o.lng], {
-      radius: 6, weight: 2, dashArray: "3 3", color: "#fff", fillColor: "#f5a50a", fillOpacity: .8,
-    })
-      .bindTooltip(`<strong>OTT · ${escapeHtml(o.tipo || "")}</strong><br>${escapeHtml(o.bairro || "")} (centro aproximado)`, { direction: "top", offset: [0, -8] })
-      .bindPopup(`<strong>OTT · ${escapeHtml(o.tipo || "Não identificado")}</strong><br>${escapeHtml([o.bairro, o.cidade, o.uf].filter(Boolean).join(" — "))} (centro aproximado)<br>${fmtData(o.data)} · ${rel(o.data)}${o.mais_info ? "<br>" + escapeHtml(o.mais_info).slice(0, 220) : ""}`)
-      .addTo(camadaOtt);
-    marcadoresOtt.set(chaveItem(o), marcador);
+    marcadoresOtt.set(chaveItem(o), { item: o, marcador: criarPin(o, true), grupo: camadaOtt });
   }
+  aplicarVisibilidadeMarcadores();
   if (enquadrarInicio) enquadrar();
   renderizar();
 }
@@ -230,6 +279,28 @@ function alternarPainel(recolher?: boolean): void {
 document.querySelector<HTMLButtonElement>("#alternar-painel")!.addEventListener("click", () => alternarPainel());
 if (ehMobile()) alternarPainel(true);
 
+document.querySelectorAll<HTMLButtonElement>(".periodo button").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".periodo button").forEach((x) => x.classList.remove("ativo"));
+    b.classList.add("ativo");
+    periodo = (b.dataset.periodo || "hoje") as Periodo;
+    document.querySelector<HTMLElement>("#periodo-custom")!.classList.toggle("visivel", periodo === "custom");
+    renderizar();
+    enquadrar();
+  });
+});
+{
+  const hojeISO = new Date().toLocaleDateString("en-CA");
+  customDe = hojeISO;
+  customAte = hojeISO;
+  const de = document.querySelector<HTMLInputElement>("#data-de")!;
+  const ate = document.querySelector<HTMLInputElement>("#data-ate")!;
+  de.value = hojeISO;
+  ate.value = hojeISO;
+  de.addEventListener("change", () => { customDe = de.value; renderizar(); enquadrar(); });
+  ate.addEventListener("change", () => { customAte = ate.value; renderizar(); enquadrar(); });
+}
+
 document.querySelectorAll<HTMLButtonElement>(".filtros button").forEach((b) => {
   b.addEventListener("click", () => {
     document.querySelectorAll(".filtros button").forEach((x) => x.classList.remove("ativo"));
@@ -244,10 +315,11 @@ document.querySelector<HTMLInputElement>("#busca")!.addEventListener("input", re
 document.querySelector<HTMLButtonElement>("#zoom-in")!.addEventListener("click", () => mapa.zoomIn());
 document.querySelector<HTMLButtonElement>("#zoom-out")!.addEventListener("click", () => mapa.zoomOut());
 document.querySelector<HTMLButtonElement>("#btn-recentrar")!.addEventListener("click", enquadrar);
+let escuro = false;
 document.querySelector<HTMLButtonElement>("#btn-tema")!.addEventListener("click", (e) => {
-  temaEscuro = !temaEscuro;
-  document.body.classList.toggle("mapa-claro", !temaEscuro);
-  (e.currentTarget as HTMLButtonElement).textContent = temaEscuro ? "Mapa claro" : "Mapa escuro";
+  escuro = !escuro;
+  document.body.classList.toggle("mapa-escuro", escuro);
+  (e.currentTarget as HTMLButtonElement).textContent = escuro ? "Claro" : "Escuro";
 });
 document.querySelector<HTMLButtonElement>("#btn-locate")!.addEventListener("click", () => {
   navigator.geolocation?.getCurrentPosition(
