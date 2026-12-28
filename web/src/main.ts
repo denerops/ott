@@ -11,20 +11,60 @@ const ehMobile = () => window.matchMedia("(max-width: 760px)").matches;
 const iconeBusca = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>`;
 const iconeLocate = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>`;
 const iconeRecentrar = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
+const iconeChevron = `<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>`;
+const iconeCheck = `<svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>`;
+
+function itemMenu(attr: string, valor: string, rotulo: string, ativo: boolean, contaId = ""): string {
+  return `<button data-${attr}="${valor}" class="${ativo ? "ativo" : ""}" role="menuitemradio" aria-checked="${ativo}">${iconeCheck}<span>${rotulo}</span>${contaId ? `<span class="conta" id="${contaId}"></span>` : ""}</button>`;
+}
 
 app.innerHTML = `
   <section id="mapa" aria-label="Mapa de ocorrências"></section>
+
+  <div class="barra-busca">
+    <label class="busca-pill">
+      ${iconeBusca}
+      <input id="busca" type="search" placeholder="Pesquisar nesta área" aria-label="Pesquisar">
+    </label>
+  </div>
+
+  <nav class="barra-chips" aria-label="Filtros">
+    <div class="seletor" id="sel-periodo">
+      <button class="pill-select" id="chip-periodo" aria-haspopup="menu"><span id="chip-periodo-rotulo">Hoje</span>${iconeChevron}</button>
+      <div class="menu-select" id="menu-periodo" role="menu">
+        ${itemMenu("periodo", "hoje", "Hoje", true)}
+        ${itemMenu("periodo", "24h", "Últimas 24h", false)}
+        ${itemMenu("periodo", "3d", "Últimos 3 dias", false)}
+        ${itemMenu("periodo", "7d", "Últimos 7 dias", false)}
+        ${itemMenu("periodo", "tudo", "Tudo", false)}
+        ${itemMenu("periodo", "custom", "Período personalizado…", false)}
+      </div>
+    </div>
+    <div class="seletor" id="sel-fonte">
+      <button class="pill-select" id="chip-fonte" aria-haspopup="menu"><span id="chip-fonte-rotulo">Fonte: tudo</span>${iconeChevron}</button>
+      <div class="menu-select" id="menu-fonte" role="menu">
+        ${itemMenu("fonte", "todos", "Tudo", true, "conta-todos")}
+        ${itemMenu("fonte", "OTT360", "OTT (tempo real)", false, "conta-ott")}
+        ${itemMenu("fonte", "FogoCruzado", "Fogo Cruzado", false, "conta-fogo")}
+      </div>
+    </div>
+    <div class="seletor" id="sel-tipo">
+      <button class="pill-select" id="chip-tipo" aria-haspopup="menu"><span id="chip-tipo-rotulo">Tipo: todos</span>${iconeChevron}</button>
+      <div class="menu-select" id="menu-tipo" role="menu">
+        ${itemMenu("tipo", "todos", "Todos os tipos", true)}
+      </div>
+    </div>
+  </nav>
+
+  <div class="periodo-custom" id="periodo-custom">
+    <label>De <input type="date" id="data-de"></label>
+    <label>Até <input type="date" id="data-ate"></label>
+  </div>
 
   <aside class="painel${ehMobile() ? " recolhido" : ""}" id="painel" aria-label="Alertas recentes">
     <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
       <i class="puxador"></i><span id="peek">carregando…</span>
     </button>
-    <div class="barra-busca">
-      <label class="busca-pill">
-        ${iconeBusca}
-        <input id="busca" type="search" placeholder="Pesquisar nesta área" aria-label="Pesquisar">
-      </label>
-    </div>
     <div class="painel-cab">
       <div class="titulo-linha">
         <h1>Onde tem tiroteio? RJ</h1>
@@ -33,23 +73,6 @@ app.innerHTML = `
       <p id="atualizado" class="atualizado">carregando dados…</p>
     </div>
     <section id="stats" class="stats" aria-label="Resumo"></section>
-    <nav class="periodo" aria-label="Período">
-      <button data-periodo="hoje" class="ativo">Hoje</button>
-      <button data-periodo="24h">24h</button>
-      <button data-periodo="3d">3 dias</button>
-      <button data-periodo="7d">7 dias</button>
-      <button data-periodo="tudo">Tudo</button>
-      <button data-periodo="custom">Período</button>
-    </nav>
-    <div class="periodo-custom" id="periodo-custom">
-      <label>De <input type="date" id="data-de"></label>
-      <label>Até <input type="date" id="data-ate"></label>
-    </div>
-    <nav class="filtros" aria-label="Fonte">
-      <button data-fonte="todos" class="ativo">Todos <span class="conta" id="conta-todos"></span></button>
-      <button data-fonte="OTT360">OTT <span class="conta" id="conta-ott"></span></button>
-      <button data-fonte="FogoCruzado">Fogo Cruzado <span class="conta" id="conta-fogo"></span></button>
-    </nav>
     <ol id="lista" class="lista" aria-live="polite"><li class="item">Carregando alertas…</li></ol>
     <p id="vazio" class="vazio" hidden>Nenhum item com estes filtros.</p>
     <footer class="painel-rodape">
@@ -95,18 +118,17 @@ function pinSvg(cor: string, aproximado: boolean): string {
 
 function criarPin(item: Alerta, aproximado: boolean): any {
   const cor = aproximado ? "#e37400" : "#ea4335";
-  const svg = pinSvg(cor, aproximado);
-  const icone = L.divIcon({ className: "pin", html: svg, iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -32], tooltipAnchor: [0, -30] });
+  const icone = L.divIcon({ className: "pin", html: pinSvg(cor, aproximado), iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -32], tooltipAnchor: [0, -30] });
   const local = escapeHtml([item.bairro, item.cidade, item.uf].filter(Boolean).join(" — "));
-  const marcador = L.marker([item.lat!, item.lng!], { icon: icone, title: `${item.tipo || ""} — ${item.bairro || ""}` })
+  return L.marker([item.lat!, item.lng!], { icon: icone, title: `${item.tipo || ""} — ${item.bairro || ""}` })
     .bindTooltip(`<strong>${escapeHtml(item.tipo || "")}</strong><br>${local}${aproximado ? "<br>centro aproximado" : ""}`, { direction: "top", offset: [0, -8] })
     .bindPopup(`<strong>${escapeHtml(item.tipo || "Não identificado")}</strong><br>${local}${aproximado ? " (centro aproximado)" : ""}<br>${fmtData(item.data)} · ${rel(item.data)}${item.endereco ? "<br>" + escapeHtml(item.endereco) : ""}${item.mais_info ? "<br>" + escapeHtml(item.mais_info).slice(0, 220) : ""}`);
-  return marcador;
 }
 
-// ---------- helpers ----------
+// ---------- estado e helpers ----------
 let itens: Alerta[] = [];
 let filtroFonte = "todos";
+let filtroTipo = "todos";
 type Periodo = "hoje" | "24h" | "3d" | "7d" | "tudo" | "custom";
 let periodo: Periodo = "hoje";
 let customDe = "";
@@ -159,6 +181,7 @@ function dentroDoPeriodo(iso: string | null): boolean {
 
 function passaFiltros(i: Alerta, busca: string): boolean {
   return (filtroFonte === "todos" || i.fonte === filtroFonte) &&
+    (filtroTipo === "todos" || (i.tipo || "Não identificado") === filtroTipo) &&
     dentroDoPeriodo(i.data) &&
     (!busca || [i.tipo, i.bairro, i.cidade, i.mais_info, i.endereco].filter(Boolean).join(" ").toLowerCase().includes(busca));
 }
@@ -191,10 +214,18 @@ function atualizarContadores(): void {
   const noPeriodo = itens.filter((i) => dentroDoPeriodo(i.data));
   const ott = noPeriodo.filter((i) => i.fonte === "OTT360").length;
   const fogo = noPeriodo.filter((i) => i.fonte === "FogoCruzado").length;
-  const definir = (id: string, n: number) => { document.querySelector<HTMLElement>(id)!.textContent = n ? `(${n})` : ""; };
+  const definir = (id: string, n: number) => {
+    const el = document.querySelector<HTMLElement>(id);
+    if (el) el.textContent = n ? `(${n})` : "";
+  };
   definir("#conta-ott", ott);
   definir("#conta-fogo", fogo);
   definir("#conta-todos", noPeriodo.length);
+  document.querySelectorAll<HTMLElement>("[data-tipo-count]").forEach((el) => {
+    const t = el.dataset.tipoCount || "todos";
+    const n = t === "todos" ? noPeriodo.length : noPeriodo.filter((i) => (i.tipo || "Não identificado") === t).length;
+    el.textContent = n ? `(${n})` : "";
+  });
   const rotulo = periodo === "hoje" ? "alertas hoje" : periodo === "tudo" ? "alertas no total" : "alertas no período";
   document.querySelector<HTMLElement>("#peek")!.textContent = `${noPeriodo.length} ${rotulo} — toque para ver`;
 }
@@ -263,9 +294,118 @@ async function carregar(enquadrarInicio = false): Promise<void> {
     if (o.lat == null || o.lng == null) continue;
     marcadoresOtt.set(chaveItem(o), { item: o, marcador: criarPin(o, true), grupo: camadaOtt });
   }
+  montarMenuTipos();
   aplicarVisibilidadeMarcadores();
   if (enquadrarInicio) enquadrar();
   renderizar();
+}
+
+// ---------- menus select (balões) ----------
+function fecharMenus(exceto?: HTMLElement): void {
+  document.querySelectorAll<HTMLElement>(".seletor.aberto").forEach((s) => {
+    if (s !== exceto) s.classList.remove("aberto");
+  });
+}
+function alternarMenu(seletor: HTMLElement): void {
+  const abrir = !seletor.classList.contains("aberto");
+  fecharMenus();
+  seletor.classList.toggle("aberto", abrir);
+}
+function marcarAtivo(menu: HTMLElement, attr: string, valor: string): void {
+  menu.querySelectorAll<HTMLButtonElement>(`button[data-${attr}]`).forEach((b) => {
+    const ativo = b.dataset[attr] === valor;
+    b.classList.toggle("ativo", ativo);
+    b.setAttribute("aria-checked", String(ativo));
+  });
+}
+document.addEventListener("click", (e) => {
+  if (!(e.target as HTMLElement).closest(".seletor")) fecharMenus();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharMenus(); });
+
+["periodo", "fonte", "tipo"].forEach((nome) => {
+  const seletor = document.querySelector<HTMLElement>(`#sel-${nome}`)!;
+  const botao = seletor.querySelector<HTMLButtonElement>(".pill-select")!;
+  botao.addEventListener("click", () => alternarMenu(seletor));
+});
+
+const ROTULOS_PERIODO: Record<string, string> = {
+  hoje: "Hoje", "24h": "Últimas 24h", "3d": "3 dias", "7d": "7 dias", tudo: "Tudo",
+};
+function rotuloPeriodo(): string {
+  if (periodo !== "custom") return ROTULOS_PERIODO[periodo] || periodo;
+  const fmt = (iso: string) => { const [y, m, d] = iso.split("-"); return `${d}/${m}`; };
+  return customDe && customAte ? `${fmt(customDe)} → ${fmt(customAte)}` : "Período";
+}
+function atualizarRotulosChips(): void {
+  document.querySelector<HTMLElement>("#chip-periodo-rotulo")!.textContent = rotuloPeriodo();
+  const rotuloFonte = filtroFonte === "todos" ? "tudo" : filtroFonte === "OTT360" ? "OTT" : "Fogo Cruzado";
+  document.querySelector<HTMLElement>("#chip-fonte-rotulo")!.textContent = `Fonte: ${rotuloFonte}`;
+  document.querySelector<HTMLElement>("#chip-tipo-rotulo")!.textContent =
+    filtroTipo === "todos" ? "Tipo: todos" : `Tipo: ${filtroTipo}`;
+}
+
+document.querySelectorAll<HTMLButtonElement>("#menu-periodo button").forEach((b) => {
+  b.addEventListener("click", () => {
+    periodo = (b.dataset.periodo || "hoje") as Periodo;
+    marcarAtivo(document.querySelector<HTMLElement>("#menu-periodo")!, "periodo", periodo);
+    document.querySelector<HTMLElement>("#periodo-custom")!.classList.toggle("visivel", periodo === "custom");
+    atualizarRotulosChips();
+    fecharMenus();
+    renderizar();
+    enquadrar();
+  });
+});
+document.querySelectorAll<HTMLButtonElement>("#menu-fonte button").forEach((b) => {
+  b.addEventListener("click", () => {
+    filtroFonte = b.dataset.fonte || "todos";
+    marcarAtivo(document.querySelector<HTMLElement>("#menu-fonte")!, "fonte", filtroFonte);
+    atualizarRotulosChips();
+    fecharMenus();
+    renderizar();
+    enquadrar();
+  });
+});
+{
+  const hojeISO = new Date().toLocaleDateString("en-CA");
+  customDe = hojeISO;
+  customAte = hojeISO;
+  const de = document.querySelector<HTMLInputElement>("#data-de")!;
+  const ate = document.querySelector<HTMLInputElement>("#data-ate")!;
+  de.value = hojeISO;
+  ate.value = hojeISO;
+  const aoMudar = () => {
+    customDe = de.value;
+    customAte = ate.value;
+    atualizarRotulosChips();
+    renderizar();
+    enquadrar();
+  };
+  de.addEventListener("change", aoMudar);
+  ate.addEventListener("change", aoMudar);
+}
+
+function montarMenuTipos(): void {
+  const contagem = new Map<string, number>();
+  for (const i of itens) {
+    const t = i.tipo || "Não identificado";
+    contagem.set(t, (contagem.get(t) || 0) + 1);
+  }
+  const ordenados = [...contagem.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
+  const menu = document.querySelector<HTMLElement>("#menu-tipo")!;
+  const botaoTipo = (valor: string, rotulo: string) =>
+    `<button data-tipo="${escapeHtml(valor)}" class="${valor === filtroTipo ? "ativo" : ""}" role="menuitemradio" aria-checked="${valor === filtroTipo}">${iconeCheck}<span>${escapeHtml(rotulo)}</span><span class="conta" data-tipo-count="${escapeHtml(valor)}"></span></button>`;
+  menu.innerHTML = [botaoTipo("todos", "Todos os tipos"), ...ordenados.map(([t]) => botaoTipo(t, t))].join("");
+  menu.querySelectorAll<HTMLButtonElement>("button").forEach((b) => {
+    b.addEventListener("click", () => {
+      filtroTipo = b.dataset.tipo || "todos";
+      marcarAtivo(menu, "tipo", filtroTipo);
+      atualizarRotulosChips();
+      fecharMenus();
+      renderizar();
+      enquadrar();
+    });
+  });
 }
 
 // ---------- painel mobile / controles ----------
@@ -279,37 +419,6 @@ function alternarPainel(recolher?: boolean): void {
 document.querySelector<HTMLButtonElement>("#alternar-painel")!.addEventListener("click", () => alternarPainel());
 if (ehMobile()) alternarPainel(true);
 
-document.querySelectorAll<HTMLButtonElement>(".periodo button").forEach((b) => {
-  b.addEventListener("click", () => {
-    document.querySelectorAll(".periodo button").forEach((x) => x.classList.remove("ativo"));
-    b.classList.add("ativo");
-    periodo = (b.dataset.periodo || "hoje") as Periodo;
-    document.querySelector<HTMLElement>("#periodo-custom")!.classList.toggle("visivel", periodo === "custom");
-    renderizar();
-    enquadrar();
-  });
-});
-{
-  const hojeISO = new Date().toLocaleDateString("en-CA");
-  customDe = hojeISO;
-  customAte = hojeISO;
-  const de = document.querySelector<HTMLInputElement>("#data-de")!;
-  const ate = document.querySelector<HTMLInputElement>("#data-ate")!;
-  de.value = hojeISO;
-  ate.value = hojeISO;
-  de.addEventListener("change", () => { customDe = de.value; renderizar(); enquadrar(); });
-  ate.addEventListener("change", () => { customAte = ate.value; renderizar(); enquadrar(); });
-}
-
-document.querySelectorAll<HTMLButtonElement>(".filtros button").forEach((b) => {
-  b.addEventListener("click", () => {
-    document.querySelectorAll(".filtros button").forEach((x) => x.classList.remove("ativo"));
-    b.classList.add("ativo");
-    filtroFonte = b.dataset.fonte || "todos";
-    renderizar();
-    enquadrar();
-  });
-});
 document.querySelector<HTMLInputElement>("#busca")!.addEventListener("input", renderizar);
 
 document.querySelector<HTMLButtonElement>("#zoom-in")!.addEventListener("click", () => mapa.zoomIn());
@@ -333,6 +442,7 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
 }
 
+atualizarRotulosChips();
 carregar(true).catch((e: unknown) => {
   document.querySelector<HTMLElement>("#atualizado")!.textContent =
     "erro ao carregar dados: " + (e instanceof Error ? e.message : String(e));

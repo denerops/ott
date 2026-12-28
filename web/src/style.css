@@ -64,7 +64,8 @@ body.mapa-escuro .leaflet-control-attribution { background: rgba(23,23,23,.72) !
   overflow: hidden;
 }
 .alternar-painel { display: none; }
-.barra-busca { padding: 12px 12px 0; }
+.painel { padding-top: 72px; }
+.barra-busca { position: fixed; z-index: 1300; top: 12px; left: 12px; width: min(360px, calc(100vw - 24px)); }
 .busca-pill { display: flex; align-items: center; gap: 8px; background: var(--hover); border: 1px solid var(--painel-borda); border-radius: 999px; padding: 0 14px; height: 44px; }
 .busca-pill svg { color: var(--suave); flex: none; }
 .busca-pill input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--texto); font-size: 15px; outline: none; }
@@ -78,12 +79,46 @@ body.mapa-escuro .leaflet-control-attribution { background: rgba(23,23,23,.72) !
 .atualizado { margin: 3px 0 0; color: var(--suave); font-size: 12px; }
 .stats { padding: 6px 16px 0; color: var(--suave); font-size: 12.5px; }
 .stats strong { color: var(--texto); font-weight: 500; }
-.periodo, .filtros { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 16px 0; }
-.periodo button, .filtros button { background: var(--painel); color: var(--texto); border: 1px solid var(--painel-borda); border-radius: 999px; padding: 6px 13px; font-size: 13px; cursor: pointer; }
-.periodo button:hover, .filtros button:hover { background: var(--hover); }
-.periodo button.ativo, .filtros button.ativo { background: var(--chip-ativo-bg); border-color: var(--chip-ativo); color: var(--chip-ativo); font-weight: 500; }
-.filtros .conta { font-variant-numeric: tabular-nums; opacity: .8; }
-.periodo-custom { display: none; gap: 8px; align-items: center; padding: 10px 16px 0; font-size: 13px; color: var(--suave); }
+/* chips flutuantes estilo Google Maps (balões) com menu select */
+.barra-chips {
+  /* sem overflow:auto aqui: ele cliparia os menus dropdown dos pills */
+  position: fixed; z-index: 1250; top: 12px; left: 396px; right: 12px;
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 2px 6px;
+}
+.seletor { position: relative; flex: none; }
+.pill-select {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  background: var(--painel); color: var(--texto);
+  border: 1px solid var(--painel-borda); border-radius: 999px;
+  padding: 9px 14px; font-size: 13.5px; font-weight: 500; cursor: pointer;
+  box-shadow: 0 1px 6px rgba(32, 33, 36, .28);
+}
+.pill-select:hover { background: var(--hover); }
+.pill-select .chev { transition: transform .18s ease; color: var(--suave); }
+.seletor.aberto .pill-select .chev { transform: rotate(180deg); }
+.menu-select {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 200px;
+  background: var(--painel); border: 1px solid var(--painel-borda); border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(32, 33, 36, .32); padding: 6px; display: none;
+  max-height: 320px; overflow-y: auto;
+}
+.seletor.aberto .menu-select { display: block; }
+.menu-select button {
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+  background: none; border: 0; padding: 9px 10px; border-radius: 8px;
+  font-size: 13.5px; color: var(--texto); cursor: pointer; white-space: nowrap;
+}
+.menu-select button:hover { background: var(--hover); }
+.menu-select button .check { width: 18px; flex: none; opacity: 0; color: var(--chip-ativo); }
+.menu-select button.ativo { font-weight: 700; color: var(--chip-ativo); }
+.menu-select button.ativo .check { opacity: 1; }
+.menu-select button .conta { margin-left: auto; color: var(--suave); font-size: 12px; font-variant-numeric: tabular-nums; }
+.periodo-custom {
+  position: fixed; z-index: 1250; left: 396px; top: 60px; display: none;
+  gap: 8px; align-items: center; background: var(--painel); color: var(--texto);
+  border: 1px solid var(--painel-borda); border-radius: 12px; box-shadow: var(--sombra);
+  padding: 10px 12px; font-size: 13px;
+}
 .periodo-custom.visivel { display: flex; }
 .periodo-custom input { background: var(--hover); color: var(--texto); border: 1px solid var(--painel-borda); border-radius: 8px; padding: 6px 8px; font-size: 13px; }
 .lista { list-style: none; margin: 12px 0 0; padding: 0; overflow-y: auto; flex: 1; min-height: 0; border-top: 1px solid var(--item-borda); }
@@ -119,20 +154,23 @@ body.mapa-escuro .leaflet-control-attribution { background: rgba(23,23,23,.72) !
 
 /* ---------- mobile: bottom sheet ---------- */
 @media (max-width: 760px) {
+  .barra-busca { left: 12px; right: 12px; width: auto; }
+  .barra-chips { left: 12px; top: 64px; }
+  .periodo-custom { left: 12px; top: 112px; }
   .painel {
-    top: auto; right: 0; left: 0; bottom: 0; width: auto;
+    top: auto; right: 0; left: 0; bottom: 0; width: auto; padding-top: 0;
     border-right: 0; border-top: 1px solid var(--painel-borda); border-radius: 16px 16px 0 0;
     box-shadow: 0 -2px 12px rgba(32, 33, 36, .25);
     max-height: 56dvh; transition: max-height .25s ease;
   }
   .painel.recolhido { max-height: 64px; }
-  .painel.recolhido .barra-busca, .painel.recolhido .painel-cab, .painel.recolhido .stats, .painel.recolhido .periodo,
-  .painel.recolhido .periodo-custom, .painel.recolhido .filtros, .painel.recolhido .lista,
-  .painel.recolhido .vazio, .painel.recolhido .painel-rodape { visibility: hidden; }
+  .painel.recolhido .painel-cab, .painel.recolhido .stats,
+  .painel.recolhido .lista, .painel.recolhido .vazio,
+  .painel.recolhido .painel-rodape { visibility: hidden; }
   .alternar-painel { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 10px 16px 12px; background: transparent; border: 0; color: var(--texto); cursor: pointer; font-size: 13.5px; font-weight: 500; flex: none; }
   .alternar-painel i.puxador { width: 44px; height: 5px; border-radius: 999px; background: var(--painel-borda); display: block; position: absolute; top: 7px; left: 50%; transform: translateX(-50%); }
   .legenda { display: none; }
-  .controles { bottom: auto; top: 12px; }
+  .controles { bottom: 76px; top: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ao-vivo i { animation: none; }
