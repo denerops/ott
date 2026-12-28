@@ -18,6 +18,8 @@ const iconeCamadas = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none
 const iconeFunil = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8L4 5Z"/></svg>`;
 const iconeLogo = `<svg width="19" height="19" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 1C7.4 1 2 6.4 2 13c0 8.5 12 21 12 21s12-12.5 12-21C26 6.4 20.6 1 14 1z" fill="#ffffff"/><circle cx="14" cy="13" r="5" fill="#ea4335"/></svg>`;
 const iconeSobe = `<svg class="chev-sobe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>`;
+const iconeSol = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+const iconeLua = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>`;
 
 function itemMenu(attr: string, valor: string, rotulo: string, ativo: boolean, contaId = ""): string {
   return `<button data-${attr}="${valor}" class="${ativo ? "ativo" : ""}" role="menuitemradio" aria-checked="${ativo}">${iconeCheck}<span>${rotulo}</span>${contaId ? `<span class="conta" id="${contaId}"></span>` : ""}</button>`;
@@ -27,18 +29,14 @@ app.innerHTML = `
   <section id="mapa" aria-label="Mapa de ocorrências"></section>
   <div class="vinheta" aria-hidden="true"></div>
 
-  <div class="barra-busca">
-    <label class="busca-pill">
-      ${iconeBusca}
-      <input id="busca" type="search" placeholder="Pesquisar nesta área" aria-label="Pesquisar">
-    </label>
-  </div>
-
   <nav class="barra-chips" aria-label="Filtros">
     <div class="seletor" id="sel-periodo">
       <button class="pill-select" id="chip-periodo" aria-haspopup="menu"><span class="chip-icone">${iconeRelogio}</span><span id="chip-periodo-rotulo">Hoje</span>${iconeChevron}</button>
       <div class="menu-select" id="menu-periodo" role="menu">
         ${itemMenu("periodo", "hoje", "Hoje", true)}
+        ${itemMenu("periodo", "1h", "Última hora", false)}
+        ${itemMenu("periodo", "3h", "Últimas 3 horas", false)}
+        ${itemMenu("periodo", "6h", "Últimas 6 horas", false)}
         ${itemMenu("periodo", "24h", "Últimas 24h", false)}
         ${itemMenu("periodo", "3d", "Últimos 3 dias", false)}
         ${itemMenu("periodo", "7d", "Últimos 7 dias", false)}
@@ -62,6 +60,12 @@ app.innerHTML = `
     </div>
   </nav>
 
+  <div class="acoes-topo">
+    <button class="fab-icone" id="btn-tema" title="Mapa claro" aria-label="Alternar tema do mapa">${iconeSol}</button>
+    <button class="fab-icone" id="btn-legenda" title="Legenda dos símbolos" aria-label="Mostrar legenda" aria-expanded="false">?</button>
+  </div>
+  <div class="legenda-pop" id="legenda" hidden aria-label="Legenda dos símbolos"></div>
+
   <div class="periodo-custom" id="periodo-custom">
     <label>De <input type="date" id="data-de"></label>
     <label>Até <input type="date" id="data-ate"></label>
@@ -71,26 +75,30 @@ app.innerHTML = `
     <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
       <i class="puxador"></i><span id="peek">carregando…</span>${iconeSobe}
     </button>
-    <div class="painel-cab">
+    <div class="cartao cartao-cab">
       <div class="titulo-linha">
         <div class="logo" aria-hidden="true">${iconeLogo}</div>
         <h1>Onde tem<br>tiroteio? RJ</h1>
         <span class="ao-vivo"><i></i>ao vivo</span>
       </div>
       <p id="atualizado" class="atualizado">carregando dados…</p>
+      <section id="stats" class="stats" aria-label="Resumo"></section>
     </div>
-    <section id="stats" class="stats" aria-label="Resumo"></section>
+    <div class="barra-busca">
+      <label class="busca-pill">
+        ${iconeBusca}
+        <input id="busca" type="search" placeholder="Pesquisar bairro, tipo…" aria-label="Pesquisar">
+      </label>
+    </div>
     <ol id="lista" class="lista" aria-live="polite"><li class="item">Carregando alertas…</li></ol>
     <p id="vazio" class="vazio" hidden>Nenhum item com estes filtros.</p>
-    <footer class="painel-rodape">
+    <footer class="cartao painel-rodape">
       Fontes: OTT360 (validação comunitária) e Instituto Fogo Cruzado (curadoria jornalística).
       Sem valor oficial — em emergência, afaste-se e ligue 190.
     </footer>
   </aside>
 
   <div class="controles">
-    <div class="legenda" id="legenda" aria-label="Legenda dos símbolos"></div>
-    <button class="fab btn-tema" id="btn-tema" title="Alternar entre mapa escuro e claro">Claro</button>
     <button class="fab" id="btn-locate" title="Ir para minha localização" aria-label="Ir para minha localização">${iconeLocate}</button>
     <button class="fab" id="btn-recentrar" title="Enquadrar ocorrências visíveis" aria-label="Enquadrar ocorrências">${iconeRecentrar}</button>
     <div class="grupo-zoom">
@@ -168,7 +176,7 @@ function criarPin(item: Alerta, aproximado: boolean): any {
 let itens: Alerta[] = [];
 let filtroFonte = "todos";
 let filtroTipo = "todos";
-type Periodo = "hoje" | "24h" | "3d" | "7d" | "tudo" | "custom";
+type Periodo = "hoje" | "1h" | "3h" | "6h" | "24h" | "3d" | "7d" | "tudo" | "custom";
 let periodo: Periodo = "hoje";
 let customDe = "";
 let customAte = "";
@@ -207,6 +215,9 @@ function dentroDoPeriodo(iso: string | null): boolean {
       const d = new Date(iso); const n = new Date();
       return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
     }
+    case "1h": return t >= agora - 36e5 && t <= agora + 300000;
+    case "3h": return t >= agora - 3 * 36e5 && t <= agora + 300000;
+    case "6h": return t >= agora - 6 * 36e5 && t <= agora + 300000;
     case "24h": return t >= agora - 864e5 && t <= agora + 300000;
     case "3d": return t >= agora - 3 * 864e5 && t <= agora + 300000;
     case "7d": return t >= agora - 7 * 864e5 && t <= agora + 300000;
@@ -265,7 +276,9 @@ function atualizarContadores(): void {
     const n = t === "todos" ? noPeriodo.length : noPeriodo.filter((i) => (i.tipo || "Não identificado") === t).length;
     el.textContent = n ? `(${n})` : "";
   });
-  const rotulo = periodo === "hoje" ? "alertas hoje" : periodo === "tudo" ? "alertas no total" : "alertas no período";
+  const rotulo = periodo === "hoje" ? "alertas hoje"
+    : periodo === "1h" ? "alertas na última hora"
+    : periodo === "tudo" ? "alertas no total" : "alertas no período";
   document.querySelector<HTMLElement>("#peek")!.textContent = `${noPeriodo.length} ${rotulo} — toque para ver`;
 }
 
@@ -373,7 +386,8 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharMenu
 });
 
 const ROTULOS_PERIODO: Record<string, string> = {
-  hoje: "Hoje", "24h": "Últimas 24h", "3d": "3 dias", "7d": "7 dias", tudo: "Tudo",
+  hoje: "Hoje", "1h": "Última hora", "3h": "3 horas", "6h": "6 horas",
+  "24h": "Últimas 24h", "3d": "3 dias", "7d": "7 dias", tudo: "Tudo",
 };
 function rotuloPeriodo(): string {
   if (periodo !== "custom") return ROTULOS_PERIODO[periodo] || periodo;
@@ -482,11 +496,39 @@ document.querySelector<HTMLInputElement>("#busca")!.addEventListener("input", re
 document.querySelector<HTMLButtonElement>("#zoom-in")!.addEventListener("click", () => mapa.zoomIn());
 document.querySelector<HTMLButtonElement>("#zoom-out")!.addEventListener("click", () => mapa.zoomOut());
 document.querySelector<HTMLButtonElement>("#btn-recentrar")!.addEventListener("click", enquadrar);
-document.querySelector<HTMLButtonElement>("#btn-tema")!.addEventListener("click", (e) => {
-  escuro = !escuro;
-  document.body.classList.toggle("mapa-escuro", escuro);
-  (e.currentTarget as HTMLButtonElement).textContent = escuro ? "Claro" : "Escuro";
-});
+{
+  const btnTema = document.querySelector<HTMLButtonElement>("#btn-tema")!;
+  const sincronizarTema = () => {
+    btnTema.innerHTML = escuro ? iconeSol : iconeLua;
+    btnTema.title = escuro ? "Mapa claro" : "Mapa escuro";
+  };
+  sincronizarTema();
+  btnTema.addEventListener("click", () => {
+    escuro = !escuro;
+    document.body.classList.toggle("mapa-escuro", escuro);
+    sincronizarTema();
+  });
+  const btnLegenda = document.querySelector<HTMLButtonElement>("#btn-legenda")!;
+  const legenda = document.querySelector<HTMLElement>("#legenda")!;
+  btnLegenda.addEventListener("click", () => {
+    const abrir = legenda.hidden;
+    legenda.hidden = !abrir;
+    btnLegenda.setAttribute("aria-expanded", String(abrir));
+  });
+  document.addEventListener("click", (e) => {
+    const alvo = e.target as HTMLElement;
+    if (!legenda.hidden && !alvo.closest("#legenda") && !alvo.closest("#btn-legenda")) {
+      legenda.hidden = true;
+      btnLegenda.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !legenda.hidden) {
+      legenda.hidden = true;
+      btnLegenda.setAttribute("aria-expanded", "false");
+    }
+  });
+}
 document.querySelector<HTMLButtonElement>("#btn-locate")!.addEventListener("click", () => {
   navigator.geolocation?.getCurrentPosition(
     (pos) => mapa.flyTo([pos.coords.latitude, pos.coords.longitude], 14),
