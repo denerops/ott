@@ -13,6 +13,11 @@ const iconeLocate = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 const iconeRecentrar = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`;
 const iconeChevron = `<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>`;
 const iconeCheck = `<svg class="check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>`;
+const iconeRelogio = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>`;
+const iconeCamadas = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>`;
+const iconeFunil = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8L4 5Z"/></svg>`;
+const iconeLogo = `<svg width="19" height="19" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 1C7.4 1 2 6.4 2 13c0 8.5 12 21 12 21s12-12.5 12-21C26 6.4 20.6 1 14 1z" fill="#ffffff"/><circle cx="14" cy="13" r="5" fill="#ea4335"/></svg>`;
+const iconeSobe = `<svg class="chev-sobe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>`;
 
 function itemMenu(attr: string, valor: string, rotulo: string, ativo: boolean, contaId = ""): string {
   return `<button data-${attr}="${valor}" class="${ativo ? "ativo" : ""}" role="menuitemradio" aria-checked="${ativo}">${iconeCheck}<span>${rotulo}</span>${contaId ? `<span class="conta" id="${contaId}"></span>` : ""}</button>`;
@@ -30,7 +35,7 @@ app.innerHTML = `
 
   <nav class="barra-chips" aria-label="Filtros">
     <div class="seletor" id="sel-periodo">
-      <button class="pill-select" id="chip-periodo" aria-haspopup="menu"><span id="chip-periodo-rotulo">Hoje</span>${iconeChevron}</button>
+      <button class="pill-select" id="chip-periodo" aria-haspopup="menu"><span class="chip-icone">${iconeRelogio}</span><span id="chip-periodo-rotulo">Hoje</span>${iconeChevron}</button>
       <div class="menu-select" id="menu-periodo" role="menu">
         ${itemMenu("periodo", "hoje", "Hoje", true)}
         ${itemMenu("periodo", "24h", "Últimas 24h", false)}
@@ -41,7 +46,7 @@ app.innerHTML = `
       </div>
     </div>
     <div class="seletor" id="sel-fonte">
-      <button class="pill-select" id="chip-fonte" aria-haspopup="menu"><span id="chip-fonte-rotulo">Fonte: tudo</span>${iconeChevron}</button>
+      <button class="pill-select" id="chip-fonte" aria-haspopup="menu"><span class="chip-icone">${iconeCamadas}</span><span id="chip-fonte-rotulo">Fonte: tudo</span>${iconeChevron}</button>
       <div class="menu-select" id="menu-fonte" role="menu">
         ${itemMenu("fonte", "todos", "Tudo", true, "conta-todos")}
         ${itemMenu("fonte", "OTT360", "OTT (tempo real)", false, "conta-ott")}
@@ -49,7 +54,7 @@ app.innerHTML = `
       </div>
     </div>
     <div class="seletor" id="sel-tipo">
-      <button class="pill-select" id="chip-tipo" aria-haspopup="menu"><span id="chip-tipo-rotulo">Tipo: todos</span>${iconeChevron}</button>
+      <button class="pill-select" id="chip-tipo" aria-haspopup="menu"><span class="chip-icone">${iconeFunil}</span><span id="chip-tipo-rotulo">Tipo: todos</span>${iconeChevron}</button>
       <div class="menu-select" id="menu-tipo" role="menu">
         ${itemMenu("tipo", "todos", "Todos os tipos", true)}
       </div>
@@ -63,11 +68,12 @@ app.innerHTML = `
 
   <aside class="painel${ehMobile() ? " recolhido" : ""}" id="painel" aria-label="Alertas recentes">
     <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
-      <i class="puxador"></i><span id="peek">carregando…</span>
+      <i class="puxador"></i><span id="peek">carregando…</span>${iconeSobe}
     </button>
     <div class="painel-cab">
       <div class="titulo-linha">
-        <h1>Onde tem tiroteio? RJ</h1>
+        <div class="logo" aria-hidden="true">${iconeLogo}</div>
+        <h1>Onde tem<br>tiroteio? RJ</h1>
         <span class="ao-vivo"><i></i>ao vivo</span>
       </div>
       <p id="atualizado" class="atualizado">carregando dados…</p>
@@ -95,12 +101,17 @@ app.innerHTML = `
     </div>
   </div>`;
 
-// ---------- mapa OSM claro (escuro = filtro invertido no tile pane) ----------
-const mapa = L.map("mapa", { zoomControl: false, attributionControl: true }).setView([-22.9, -43.2], 10);
+// ---------- mapa claro minimalista (Esri Light Gray Canvas, sem chave) ----------
+// Modo escuro = filtro CSS invertendo o tile pane (canvas claro -> cinza escuro).
+const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, maxZoom: 18 }).setView([-22.9, -43.2], 10);
 mapa.attributionControl.setPrefix(false);
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-  maxZoom: 19,
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+  attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+  maxZoom: 18,
+}).addTo(mapa);
+// camada de rotulos da Esri por cima da base (nomes de ruas/bairros/cidades)
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 18,
 }).addTo(mapa);
 const camadaFogo = L.layerGroup().addTo(mapa);
 const camadaOtt = L.layerGroup().addTo(mapa);
@@ -120,9 +131,10 @@ function criarPin(item: Alerta, aproximado: boolean): any {
   const cor = aproximado ? "#e37400" : "#ea4335";
   const icone = L.divIcon({ className: "pin", html: pinSvg(cor, aproximado), iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -32], tooltipAnchor: [0, -30] });
   const local = escapeHtml([item.bairro, item.cidade, item.uf].filter(Boolean).join(" — "));
+  const badge = `<span class="badge ${aproximado ? "ott" : "fogo"}">${aproximado ? "OTT" : "Fogo Cruzado"}</span>`;
   return L.marker([item.lat!, item.lng!], { icon: icone, title: `${item.tipo || ""} — ${item.bairro || ""}` })
     .bindTooltip(`<strong>${escapeHtml(item.tipo || "")}</strong><br>${local}${aproximado ? "<br>centro aproximado" : ""}`, { direction: "top", offset: [0, -8] })
-    .bindPopup(`<strong>${escapeHtml(item.tipo || "Não identificado")}</strong><br>${local}${aproximado ? " (centro aproximado)" : ""}<br>${fmtData(item.data)} · ${rel(item.data)}${item.endereco ? "<br>" + escapeHtml(item.endereco) : ""}${item.mais_info ? "<br>" + escapeHtml(item.mais_info).slice(0, 220) : ""}`);
+    .bindPopup(`<div class="pop-tipo">${escapeHtml(item.tipo || "Não identificado")} ${badge}</div><div class="pop-local">${local}${aproximado ? " · centro aproximado" : ""}</div><div class="pop-quando">${rel(item.data)} · ${fmtData(item.data)}</div>${item.endereco ? `<div class="pop-detalhe">${escapeHtml(item.endereco)}</div>` : ""}${item.mais_info ? `<div class="pop-detalhe">${escapeHtml(item.mais_info).slice(0, 220)}</div>` : ""}`);
 }
 
 // ---------- estado e helpers ----------
@@ -278,9 +290,11 @@ async function carregar(enquadrarInicio = false): Promise<void> {
 
   document.querySelector<HTMLElement>("#atualizado")!.textContent =
     "dados de " + new Date(resumo.gerado_em).toLocaleString("pt-BR") + " · atualiza sozinho";
+  const stat = (valor: number | null | undefined, rotulo: string) =>
+    `<div class="stat"><strong>${valor ?? "—"}</strong><span>${rotulo}</span></div>`;
   document.querySelector<HTMLElement>("#stats")!.innerHTML =
-    `OTT <strong>${resumo.ott_semana ?? "—"}</strong> esta semana · <strong>${resumo.ott_mes ?? "—"}</strong> este mês · ` +
-    `<strong>${resumo.ott_ano ?? "—"}</strong> este ano &nbsp;·&nbsp; Fogo Cruzado <strong>${resumo.fogo_ocorrencias}</strong> em ${resumo.fogo_periodo_dias} dias`;
+    stat(resumo.ott_semana, "OTT semana") + stat(resumo.ott_mes, "OTT mês") +
+    stat(resumo.ott_ano, "OTT ano") + stat(resumo.fogo_ocorrencias, `Fogo ${resumo.fogo_periodo_dias}d`);
 
   camadaFogo.clearLayers();
   camadaOtt.clearLayers();
