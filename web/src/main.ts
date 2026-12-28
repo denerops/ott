@@ -18,6 +18,7 @@ const iconeRelogio = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none
 const iconeCamadas = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>`;
 const iconeFunil = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8L4 5Z"/></svg>`;
 const iconeSobe = `<svg class="chev-sobe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>`;
+const iconeLista = `<svg class="icone-lista" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>`;
 const iconeSol = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
 const iconeLua = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>`;
 
@@ -59,6 +60,9 @@ app.innerHTML = `
       </div>
     </div>
     </nav>
+    <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
+      ${iconeLista}<span id="peek">carregando…</span>${iconeSobe}
+    </button>
     <div class="acoes-topo">
       <button class="fab-icone" id="btn-tema" title="Mapa escuro" aria-label="Alternar tema do mapa">${iconeLua}</button>
       <button class="fab-icone botao-legenda" id="btn-legenda" title="Legenda dos símbolos" aria-label="Mostrar legenda" aria-expanded="false">?</button>
@@ -81,9 +85,6 @@ app.innerHTML = `
 
   <aside class="painel${ehMobile() ? " recolhido" : ""}" id="painel" aria-label="Alertas recentes">
     <h1 class="visually-hidden">Radar RJ — alertas recentes no Rio de Janeiro</h1>
-    <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
-      <i class="puxador"></i><span id="peek">carregando…</span>${iconeSobe}
-    </button>
     <div class="painel-corpo">
       <p id="atualizado" class="atualizado"><i></i>Sincronizando dados…</p>
       <ol id="lista" class="lista" aria-live="polite"><li class="item">Carregando alertas…</li></ol>
@@ -101,9 +102,12 @@ app.innerHTML = `
   </div>`;
 
 // ---------- mapa desenhado LIMPO (Esri Light Gray: sem icones de pico/POI) ----------
-// Tema claro por padrão, lembrando a escolha do usuário entre visitas.
+// Sem escolha salva, segue o tema do sistema; depois, vale a escolha do usuário.
 let escuro = false;
-try { escuro = localStorage.getItem("ott-tema") === "escuro"; } catch { /* contexto sem storage */ }
+try {
+  const salvo = localStorage.getItem("ott-tema");
+  escuro = salvo === "escuro" || (salvo === null && window.matchMedia("(prefers-color-scheme: dark)").matches);
+} catch { escuro = window.matchMedia("(prefers-color-scheme: dark)").matches; }
 document.body.classList.toggle("mapa-escuro", escuro);
 const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, maxZoom: 18 }).setView([-22.9, -43.2], 10);
 mapa.attributionControl.setPrefix(false);
@@ -280,13 +284,8 @@ function atualizarContadores(): void {
     const n = t === "todos" ? noPeriodo.length : noPeriodo.filter((i) => (i.tipo || "Não identificado") === t).length;
     el.textContent = n ? `(${n})` : "";
   });
-  const rotulo = periodo === "hoje" ? "alertas hoje"
-    : periodo === "1h" ? "alertas na última hora"
-    : periodo === "tudo" ? "alertas no total" : "alertas no período";
-  const recolhido = document.querySelector<HTMLElement>("#painel")?.classList.contains("recolhido");
   const qtd = noPeriodo.length;
-  const texto = `${qtd} ${qtd === 1 ? "alerta" : "alertas"} ${rotulo.replace("alertas ", "")}`;
-  document.querySelector<HTMLElement>("#peek")!.textContent = recolhido ? `${texto} · ver feed` : texto;
+  document.querySelector<HTMLElement>("#peek")!.textContent = `${qtd} ${qtd === 1 ? "alerta" : "alertas"}`;
 }
 
 function renderizar(): void {
@@ -412,10 +411,11 @@ function atualizarRotulosChips(): void {
   document.querySelector<HTMLElement>("#chip-periodo-rotulo")!.textContent = rotuloPeriodo();
   const rotuloFonte = filtroFonte === "todos" ? "tudo" : filtroFonte === "OTT360" ? "OTT" : "Fogo Cruzado";
   const movel = ehMobile();
-  document.querySelector<HTMLElement>("#chip-fonte-rotulo")!.textContent =
-    movel && filtroFonte === "FogoCruzado" ? "Fogo Cruzado" : `Fonte: ${rotuloFonte}`;
+  document.querySelector<HTMLElement>("#chip-fonte-rotulo")!.textContent = movel
+    ? (filtroFonte === "todos" ? "Fonte" : filtroFonte === "OTT360" ? "OTT" : "Fogo")
+    : `Fonte: ${rotuloFonte}`;
   document.querySelector<HTMLElement>("#chip-tipo-rotulo")!.textContent =
-    filtroTipo === "todos" ? "Tipo: todos" : movel ? filtroTipo : `Tipo: ${filtroTipo}`;
+    filtroTipo === "todos" ? (movel ? "Tipo" : "Tipo: todos") : movel ? filtroTipo : `Tipo: ${filtroTipo}`;
   document.querySelector("#chip-periodo")?.classList.toggle("chip-ativa", periodo !== "hoje");
   document.querySelector("#chip-fonte")?.classList.toggle("chip-ativa", filtroFonte !== "todos");
   document.querySelector("#chip-tipo")?.classList.toggle("chip-ativa", filtroTipo !== "todos");
@@ -540,6 +540,14 @@ document.querySelector<HTMLButtonElement>("#btn-recentrar")!.addEventListener("c
     escuro = !escuro;
     document.body.classList.toggle("mapa-escuro", escuro);
     try { localStorage.setItem("ott-tema", escuro ? "escuro" : "claro"); } catch { /* sem storage */ }
+    sincronizarTema();
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", (evento) => {
+    let salvo: string | null = null;
+    try { salvo = localStorage.getItem("ott-tema"); } catch { /* sem storage */ }
+    if (salvo !== null) return;
+    escuro = evento.matches;
+    document.body.classList.toggle("mapa-escuro", escuro);
     sincronizarTema();
   });
   const btnLegenda = document.querySelector<HTMLButtonElement>("#btn-legenda")!;
