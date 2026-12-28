@@ -16,7 +16,6 @@ const iconeCheck = `<svg class="check" width="16" height="16" viewBox="0 0 24 24
 const iconeRelogio = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>`;
 const iconeCamadas = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>`;
 const iconeFunil = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8L4 5Z"/></svg>`;
-const iconeLogo = `<svg width="19" height="19" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 1C7.4 1 2 6.4 2 13c0 8.5 12 21 12 21s12-12.5 12-21C26 6.4 20.6 1 14 1z" fill="#ffffff"/><circle cx="14" cy="13" r="5" fill="#ea4335"/></svg>`;
 const iconeSobe = `<svg class="chev-sobe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>`;
 const iconeSol = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
 const iconeLua = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>`;
@@ -27,7 +26,6 @@ function itemMenu(attr: string, valor: string, rotulo: string, ativo: boolean, c
 
 app.innerHTML = `
   <section id="mapa" aria-label="Mapa de ocorrências"></section>
-  <div class="vinheta" aria-hidden="true"></div>
 
   <nav class="barra-chips" aria-label="Filtros">
     <div class="seletor" id="sel-periodo">
@@ -75,27 +73,15 @@ app.innerHTML = `
     <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
       <i class="puxador"></i><span id="peek">carregando…</span>${iconeSobe}
     </button>
-    <div class="cartao cartao-cab">
-      <div class="titulo-linha">
-        <div class="logo" aria-hidden="true">${iconeLogo}</div>
-        <h1>Onde tem<br>tiroteio? RJ</h1>
-        <span class="ao-vivo"><i></i>ao vivo</span>
-      </div>
-      <p id="atualizado" class="atualizado">carregando dados…</p>
-      <section id="stats" class="stats" aria-label="Resumo"></section>
-    </div>
-    <div class="barra-busca">
+    <div class="painel-corpo">
       <label class="busca-pill">
         ${iconeBusca}
         <input id="busca" type="search" placeholder="Pesquisar bairro, tipo…" aria-label="Pesquisar">
       </label>
+      <p id="atualizado" class="atualizado">carregando dados…</p>
+      <ol id="lista" class="lista" aria-live="polite"><li class="item">Carregando alertas…</li></ol>
+      <p id="vazio" class="vazio" hidden>Nenhum item com estes filtros.</p>
     </div>
-    <ol id="lista" class="lista" aria-live="polite"><li class="item">Carregando alertas…</li></ol>
-    <p id="vazio" class="vazio" hidden>Nenhum item com estes filtros.</p>
-    <footer class="cartao painel-rodape">
-      Fontes: OTT360 (validação comunitária) e Instituto Fogo Cruzado (curadoria jornalística).
-      Sem valor oficial — em emergência, afaste-se e ligue 190.
-    </footer>
   </aside>
 
   <div class="controles">
@@ -254,8 +240,8 @@ function enquadrar(): void {
   const limites = L.latLngBounds(pontos).pad(0.04);
   mapa.fitBounds(limites, {
     animate: false,
-    paddingTopLeft: ehMobile() ? [24, 24] : [404, 24],
-    paddingBottomRight: [24, 96],
+    paddingTopLeft: ehMobile() ? [16, 66] : [420, 24],
+    paddingBottomRight: ehMobile() ? [16, 112] : [24, 96],
   });
   if (mapa.getZoom() < 11) mapa.setZoom(11, { animate: false });
 }
@@ -279,7 +265,8 @@ function atualizarContadores(): void {
   const rotulo = periodo === "hoje" ? "alertas hoje"
     : periodo === "1h" ? "alertas na última hora"
     : periodo === "tudo" ? "alertas no total" : "alertas no período";
-  document.querySelector<HTMLElement>("#peek")!.textContent = `${noPeriodo.length} ${rotulo} — toque para ver`;
+  const recolhido = document.querySelector<HTMLElement>("#painel")?.classList.contains("recolhido");
+  document.querySelector<HTMLElement>("#peek")!.textContent = `${noPeriodo.length} ${rotulo}${recolhido ? " — toque para ver" : ""}`;
 }
 
 function renderizar(): void {
@@ -330,12 +317,7 @@ async function carregar(enquadrarInicio = false): Promise<void> {
     .sort((a, b) => String(b.data || "").localeCompare(String(a.data || "")));
 
   document.querySelector<HTMLElement>("#atualizado")!.textContent =
-    "dados de " + new Date(resumo.gerado_em).toLocaleString("pt-BR") + " · atualiza sozinho";
-  const stat = (valor: number | null | undefined, rotulo: string) =>
-    `<div class="stat"><strong>${valor ?? "—"}</strong><span>${rotulo}</span></div>`;
-  document.querySelector<HTMLElement>("#stats")!.innerHTML =
-    stat(resumo.ott_semana, "OTT semana") + stat(resumo.ott_mes, "OTT mês") +
-    stat(resumo.ott_ano, "OTT ano") + stat(resumo.fogo_ocorrencias, `Fogo ${resumo.fogo_periodo_dias}d`);
+    "atualizado " + new Date(resumo.gerado_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
   camadaFogo.clearLayers();
   camadaOtt.clearLayers();
@@ -389,17 +371,24 @@ const ROTULOS_PERIODO: Record<string, string> = {
   hoje: "Hoje", "1h": "Última hora", "3h": "3 horas", "6h": "6 horas",
   "24h": "Últimas 24h", "3d": "3 dias", "7d": "7 dias", tudo: "Tudo",
 };
+const ROTULOS_CURTOS: Record<string, string> = {
+  hoje: "Hoje", "1h": "1 hora", "3h": "3 horas", "6h": "6 horas",
+  "24h": "24 horas", "3d": "3 dias", "7d": "7 dias", tudo: "Tudo",
+};
 function rotuloPeriodo(): string {
-  if (periodo !== "custom") return ROTULOS_PERIODO[periodo] || periodo;
   const fmt = (iso: string) => { const [y, m, d] = iso.split("-"); return `${d}/${m}`; };
-  return customDe && customAte ? `${fmt(customDe)} → ${fmt(customAte)}` : "Período";
+  if (periodo !== "custom") return (ehMobile() ? ROTULOS_CURTOS[periodo] : ROTULOS_PERIODO[periodo]) || periodo;
+  if (!customDe || !customAte) return "Período";
+  return ehMobile() && customDe === customAte ? fmt(customDe) : `${fmt(customDe)} → ${fmt(customAte)}`;
 }
 function atualizarRotulosChips(): void {
   document.querySelector<HTMLElement>("#chip-periodo-rotulo")!.textContent = rotuloPeriodo();
   const rotuloFonte = filtroFonte === "todos" ? "tudo" : filtroFonte === "OTT360" ? "OTT" : "Fogo Cruzado";
-  document.querySelector<HTMLElement>("#chip-fonte-rotulo")!.textContent = `Fonte: ${rotuloFonte}`;
+  const movel = ehMobile();
+  document.querySelector<HTMLElement>("#chip-fonte-rotulo")!.textContent =
+    movel && filtroFonte === "FogoCruzado" ? "Fogo Cruzado" : `Fonte: ${rotuloFonte}`;
   document.querySelector<HTMLElement>("#chip-tipo-rotulo")!.textContent =
-    filtroTipo === "todos" ? "Tipo: todos" : `Tipo: ${filtroTipo}`;
+    filtroTipo === "todos" ? "Tipo: todos" : movel ? filtroTipo : `Tipo: ${filtroTipo}`;
 }
 
 document.querySelectorAll<HTMLButtonElement>("#menu-periodo button").forEach((b) => {
@@ -487,6 +476,7 @@ function alternarPainel(recolher?: boolean): void {
   const vaiRecolher = recolher ?? !painel.classList.contains("recolhido");
   painel.classList.toggle("recolhido", vaiRecolher);
   botao.setAttribute("aria-expanded", String(!vaiRecolher));
+  atualizarContadores();
 }
 document.querySelector<HTMLButtonElement>("#alternar-painel")!.addEventListener("click", () => alternarPainel());
 if (ehMobile()) alternarPainel(true);
