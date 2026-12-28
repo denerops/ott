@@ -27,7 +27,6 @@ function itemMenu(attr: string, valor: string, rotulo: string, ativo: boolean, c
 
 app.innerHTML = `
   <section id="mapa" aria-label="Mapa de ocorrências"></section>
-  <svg class="lg-defs" aria-hidden="true"><filter id="lg-displace" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
   <header class="map-toolbar" aria-label="Controles do mapa">
     <nav class="barra-chips" aria-label="Filtros">
