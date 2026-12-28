@@ -28,9 +28,6 @@ app.innerHTML = `
   <section id="mapa" aria-label="Mapa de ocorrências"></section>
 
   <header class="map-toolbar" aria-label="Controles do mapa">
-    <div class="toolbar-head">
-      <div class="toolbar-loc"><span class="loc-mark">${iconeLocate}</span><span class="loc-copy"><strong>Rio de Janeiro</strong><small>Mapa de ocorrências</small></span></div>
-    </div>
     <nav class="barra-chips" aria-label="Filtros">
     <div class="seletor" id="sel-periodo">
       <button class="pill-select" id="chip-periodo" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-periodo"><span class="chip-icone">${iconeRelogio}</span><span id="chip-periodo-rotulo">Hoje</span>${iconeChevron}</button>
@@ -74,20 +71,7 @@ app.innerHTML = `
   </div>
 
   <aside class="painel${ehMobile() ? " recolhido" : ""}" id="painel" aria-label="Alertas recentes">
-    <div class="painel-intro">
-      <div class="painel-identidade">
-        <span class="marca-radar">${iconeLocate}</span>
-        <span class="marca-copy"><strong>Radar RJ</strong><small>Central de monitoramento</small></span>
-        <span class="status-badge"><i></i>Ativo</span>
-      </div>
-      <h1>Alertas recentes</h1>
-      <p>Ocorrências reportadas no Rio de Janeiro</p>
-      <div class="resumo-cards" aria-label="Resumo de ocorrências no período">
-        <div class="resumo-card resumo-total"><span>NO PERÍODO</span><strong id="stat-total">—</strong><small>ocorrências</small></div>
-        <div class="resumo-card resumo-ott"><span>OTT360</span><strong id="stat-ott">—</strong><small>alertas</small></div>
-        <div class="resumo-card resumo-fogo"><span>FOGO CRUZADO</span><strong id="stat-fogo">—</strong><small>registros</small></div>
-      </div>
-    </div>
+    <h1 class="visually-hidden">Radar RJ — alertas recentes no Rio de Janeiro</h1>
     <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
       <i class="puxador"></i><span id="peek">carregando…</span>${iconeSobe}
     </button>
@@ -96,7 +80,6 @@ app.innerHTML = `
         ${iconeBusca}
         <input id="busca" type="search" placeholder="Pesquisar bairro, tipo…" aria-label="Pesquisar">
       </label>
-      <div class="feed-cabecalho"><h2>Atividade recente</h2><span id="resultados" class="resultados">—</span></div>
       <p id="atualizado" class="atualizado"><i></i>Sincronizando dados…</p>
       <ol id="lista" class="lista" aria-live="polite"><li class="item">Carregando alertas…</li></ol>
       <div id="vazio" class="vazio" hidden><span class="vazio-icon">${iconeBusca}</span><strong>Nenhuma ocorrência por aqui</strong><span>Ajuste os filtros ou o período para ver mais resultados.</span></div>
@@ -270,7 +253,7 @@ function enquadrar(): void {
   const limites = L.latLngBounds(pontos).pad(0.04);
   mapa.fitBounds(limites, {
     animate: false,
-    paddingTopLeft: ehMobile() ? [16, 76] : [444, 90],
+    paddingTopLeft: ehMobile() ? [16, 70] : [400, 76],
     paddingBottomRight: ehMobile() ? [16, 84] : [24, 90],
   });
   if (mapa.getZoom() < 11) mapa.setZoom(11, { animate: false });
@@ -287,9 +270,6 @@ function atualizarContadores(): void {
   definir("#conta-ott", ott);
   definir("#conta-fogo", fogo);
   definir("#conta-todos", noPeriodo.length);
-  document.querySelector<HTMLElement>("#stat-total")!.textContent = String(noPeriodo.length);
-  document.querySelector<HTMLElement>("#stat-ott")!.textContent = String(ott);
-  document.querySelector<HTMLElement>("#stat-fogo")!.textContent = String(fogo);
   document.querySelectorAll<HTMLElement>("[data-tipo-count]").forEach((el) => {
     const t = el.dataset.tipoCount || "todos";
     const n = t === "todos" ? noPeriodo.length : noPeriodo.filter((i) => (i.tipo || "Não identificado") === t).length;
@@ -311,7 +291,6 @@ function renderizar(): void {
   const visiveis = itens.filter((i) => passaFiltros(i, busca));
 
   document.querySelector<HTMLElement>("#vazio")!.hidden = visiveis.length > 0;
-  document.querySelector<HTMLElement>("#resultados")!.textContent = `${visiveis.length} ${visiveis.length === 1 ? "resultado" : "resultados"}`;
   document.querySelector<HTMLElement>("#lista")!.innerHTML = visiveis.map((i) => `
     <li class="item${i.lat != null ? " com-geo" : ""}" tabindex="0" data-chave="${escapeHtml(chaveItem(i))}"
         data-lat="${i.lat ?? ""}" data-lng="${i.lng ?? ""}">
@@ -321,7 +300,7 @@ function renderizar(): void {
         <span class="quando" title="${fmtData(i.data)}">${rel(i.data)}</span>
       </div>
       <div class="local"><i></i>${escapeHtml([i.bairro, i.cidade, i.uf].filter(Boolean).join(" · ") || "Local não informado")}</div>
-      ${i.mais_info ? `<div class="detalhe">${escapeHtml(i.mais_info).slice(0, 260)}</div>` : ""}
+      ${i.mais_info ? `<div class="detalhe">${escapeHtml(i.mais_info).slice(0, 120)}</div>` : ""}
       ${i.endereco ? `<div class="detalhe">${escapeHtml(i.endereco)}</div>` : ""}
       <div class="item-rodape"><span class="badge ${i.fonte === "FogoCruzado" ? "fogo" : "ott"}">${i.fonte === "FogoCruzado" ? "Fogo Cruzado" : "OTT360"}</span>${i.geo_aproximada ? `<span class="geo-aprox">Localização aproximada</span>` : ""}</div>
     </li>`).join("");
