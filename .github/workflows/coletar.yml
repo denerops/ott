@@ -54,7 +54,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # ref main (nao o SHA do disparo): inclui o commit de dados que o job
+      # anterior acabou de pushar; GITHUB_TOKEN nao dispara novo workflow.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
