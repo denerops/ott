@@ -46,7 +46,7 @@
       "fonte": "OTT360",
       "geo_aproximada": true,
       "id": 236852,
-      "lat": -23.025481621778834,
+      "lat": -23.02548162177883,
       "lng": -43.484056944774785,
       "mais_info": "Muita troca de tiro e correria na esquina da Rua do Arquiteto com Rua Clementina de Jesus.\n\nReferência: Perto academia SKYFIT",
       "postid": "post-1798489354118",
@@ -722,5 +722,5 @@
     }
   ],
   "fonte": "OTT360 via area_report.php (API do app)",
-  "gerado_em": "2026-12-28T21:46:34.397563475+00:00"
+  "gerado_em": "2026-12-28T21:52:10.759761361+00:00"
 }
