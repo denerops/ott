@@ -1,8 +1,8 @@
-/* Radar RJ · interface de mapa com superfícies de vidro em camadas. */
+/* Radar RJ · UI limpa: superfícies sólidas, sombras suaves, mapa em foco. */
 :root {
   color-scheme: light;
-  --surface: rgba(250, 252, 255, 0.80);
-  --surface-strong: rgba(251, 253, 255, 0.92);
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
   --surface-well: rgba(42, 61, 86, 0.045);
   --surface-row: rgba(255, 255, 255, 0.50);
   --stroke: rgba(27, 42, 63, 0.10);
@@ -20,16 +20,8 @@
   --fogo-bg: rgba(223, 77, 71, 0.10);
   --fogo-text: #a63835;
   --live: #18966b;
-  --glass: blur(20px) saturate(170%) brightness(1.03);
-  --sheen: rgba(255, 255, 255, 0.16);
-  --spec: rgba(255, 255, 255, 0.28);
-  --rim-hi: rgba(255, 255, 255, 0.55);
-  --rim-mid: rgba(255, 255, 255, 0.18);
-  --rim-lo: rgba(255, 255, 255, 0.04);
-  --chrom-a: rgba(125, 211, 252, 0.12);
-  --chrom-b: rgba(249, 168, 212, 0.10);
-  --shadow: 0 6px 24px rgba(31, 48, 71, 0.12), 0 1px 5px rgba(31, 48, 71, 0.06);
-  --shadow-menu: 0 14px 40px rgba(23, 37, 57, 0.18), 0 2px 8px rgba(23, 37, 57, 0.08);
+  --shadow: 0 1px 2px rgba(60, 64, 67, 0.12), 0 4px 16px rgba(60, 64, 67, 0.10);
+  --shadow-menu: 0 2px 6px rgba(60, 64, 67, 0.14), 0 10px 32px rgba(60, 64, 67, 0.16);
   --panel-width: 356px;
   --kit-bar: #171a1f;
   --chip-ativa-bg: #171a1f;
@@ -38,8 +30,8 @@
 
 body.mapa-escuro {
   color-scheme: dark;
-  --surface: rgba(17, 25, 37, 0.74);
-  --surface-strong: rgba(19, 28, 41, 0.88);
+  --surface: #20262e;
+  --surface-strong: #262d36;
   --surface-well: rgba(255, 255, 255, 0.055);
   --surface-row: rgba(255, 255, 255, 0.045);
   --stroke: rgba(228, 237, 249, 0.10);
@@ -57,15 +49,8 @@ body.mapa-escuro {
   --fogo-bg: rgba(255, 111, 105, 0.15);
   --fogo-text: #ffaaa5;
   --live: #4bdb9e;
-  --sheen: rgba(255, 255, 255, 0.08);
-  --spec: rgba(255, 255, 255, 0.12);
-  --rim-hi: rgba(255, 255, 255, 0.32);
-  --rim-mid: rgba(255, 255, 255, 0.12);
-  --rim-lo: rgba(255, 255, 255, 0.03);
-  --chrom-a: rgba(125, 211, 252, 0.10);
-  --chrom-b: rgba(249, 168, 212, 0.08);
-  --shadow: 0 8px 28px rgba(0, 0, 0, 0.32), 0 1px 5px rgba(0, 0, 0, 0.18);
-  --shadow-menu: 0 16px 44px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.40), 0 6px 20px rgba(0, 0, 0, 0.32);
+  --shadow-menu: 0 2px 8px rgba(0, 0, 0, 0.45), 0 14px 36px rgba(0, 0, 0, 0.40);
   --kit-bar: #0c1016;
   --chip-ativa-bg: #eef2f8;
   --chip-ativa-txt: #171a1f;
@@ -90,44 +75,7 @@ button:focus-visible, input:focus-visible, .item:focus-visible {
   outline-offset: 3px;
 }
 
-.pill-select, .menu-select, .fab, .fab-icone, .grupo-zoom,
-.legenda-pop, .periodo-custom, .leaflet-popup-content-wrapper, .leaflet-tooltip,
-.busca-pill, .item, .alternar-painel, .atualizado {
-  -webkit-backdrop-filter: var(--glass);
-  backdrop-filter: var(--glass);
-}
 
-/* Rim fresnel + franja cromatica (como as camadas do shader): anel em
-   gradiente mascarado, sem sombra interna. */
-.item::after, .pill-select::after, .menu-select::after, .fab::after,
-.fab-icone::after, .grupo-zoom::after, .legenda-pop::after,
-.periodo-custom::after, .busca-pill::after, .alternar-painel::after,
-.atualizado::after, .leaflet-popup-content-wrapper::after,
-.leaflet-tooltip::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background: linear-gradient(135deg, var(--rim-hi), var(--rim-mid) 30%, var(--chrom-a) 48%, var(--rim-lo) 62%, var(--chrom-b) 82%, var(--rim-mid));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-/* Brilho especular no canto superior esquerdo (luz do shader). */
-.item::before, .pill-select::before, .menu-select::before, .fab::before,
-.fab-icone::before, .grupo-zoom::before, .legenda-pop::before,
-.periodo-custom::before, .busca-pill::before, .alternar-painel::before,
-.atualizado::before, .leaflet-popup-content-wrapper::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(90% 42% at 12% -12%, var(--spec), transparent 48%);
-}
 
 /* Mapa */
 #mapa { position: fixed; inset: 0; z-index: 0; height: 100dvh; }
@@ -682,13 +630,6 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
   .resumo-card { padding-right: 7px; padding-left: 7px; }
   .resumo-card span { font-size: 7.2px; }
   .menu-select { min-width: min(205px, calc(100vw - 24px)); }
-}
-
-/* Liquid glass: reflexo especular diagonal sobre todas as superficies de vidro */
-.item, .pill-select, .menu-select, .fab, .fab-icone, .grupo-zoom, .legenda-pop,
-.periodo-custom, .busca-pill, .alternar-painel, .atualizado,
-.leaflet-popup-content-wrapper, .leaflet-tooltip {
-  background-image: linear-gradient(135deg, var(--sheen), transparent 55%);
 }
 
 @media (prefers-reduced-motion: reduce) {
