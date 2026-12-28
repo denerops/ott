@@ -1,0 +1,85 @@
+name: Coletar e publicar (Pages)
+
+# A cada 5 min (limite do cron do GitHub; pode atrasar em horarios de pico):
+# coleta Rust -> commita docs/data/ -> build Vite/TS -> deploy GitHub Pages.
+# Push em web/** tambem dispara (publica mudancas de UI). Commits feitos com
+# GITHUB_TOKEN nao disparam outros workflows — por isso coleta+deploy ficam
+# no mesmo workflow, em jobs sequenciais.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - "docs/data/**"
+      - "src/**"
+      - "Cargo.toml"
+      - ".github/workflows/coletar.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: coleta-publicacao
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Coletar OTT + Fogo Cruzado (Rust)
+        run: cargo run --release
+      - name: Commitar dados atualizados
+        run: |
+          git config user.name "ott-coletor[bot]"
+          git config user.email "ott-coletor@users.noreply.github.com"
+          git add docs/data/
+          if git diff --cached --quiet; then
+            echo "sem mudancas nos dados"
+          else
+            git commit -m "dados: atualização automática $(date -u +%Y-%m-%dT%H:%M)Z"
+            git push
+          fi
+
+  publicar:
+    needs: coletar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: web/dist
+      - name: Wait for Pages artifact to become visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '[.artifacts[] | select(.name == "github-pages")] | length' 2>/dev/null || true)
+            if [ -n "$count" ] && [ "$count" != "0" ]; then
+              echo "github-pages artifact is visible"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::github-pages artifact never became visible to the API"
+          exit 1
+      - id: deployment
+        uses: actions/deploy-pages@v4

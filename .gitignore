@@ -1,0 +1,8 @@
+/target/
+__pycache__/
+dados/*.json
+dados/*.jsonl
+cookies.txt
+.env
+node_modules/
+web/dist/

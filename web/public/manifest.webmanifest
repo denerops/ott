@@ -1,0 +1,11 @@
+{
+  "name": "Onde tem tiroteio? RJ",
+  "short_name": "OTT RJ",
+  "lang": "pt-BR",
+  "id": ".",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "theme_color": "#111418",
+  "background_color": "#111418"
+}
