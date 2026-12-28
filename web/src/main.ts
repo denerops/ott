@@ -93,7 +93,7 @@ app.innerHTML = `
       <span><i class="ponto-fogo"></i>Fogo Cruzado (coordenadas precisas)</span>
       <span><i class="ponto-ott"></i>OTT (centro aproximado do bairro)</span>
     </div>
-    <button class="fab btn-tema" id="btn-tema" title="Alternar entre mapa vivo (satélite) e claro">Claro</button>
+    <button class="fab btn-tema" id="btn-tema" title="Alternar entre mapa escuro e claro">Claro</button>
     <button class="fab" id="btn-locate" title="Ir para minha localização" aria-label="Ir para minha localização">${iconeLocate}</button>
     <button class="fab" id="btn-recentrar" title="Enquadrar ocorrências visíveis" aria-label="Enquadrar ocorrências">${iconeRecentrar}</button>
     <div class="grupo-zoom">
@@ -102,25 +102,15 @@ app.innerHTML = `
     </div>
   </div>`;
 
-// ---------- mapa: padrao "vivo" (satelite + vidro escuro) x claro (canvas + vidro branco) ----------
+// ---------- mapa desenhado (OSM): escuro = tiles invertidos via CSS; claro = tiles naturais ----------
 document.body.classList.add("mapa-escuro");
 let escuro = true;
-const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, maxZoom: 18 }).setView([-22.9, -43.2], 10);
+const mapa = L.map("mapa", { zoomControl: false, attributionControl: true, maxZoom: 19 }).setView([-22.9, -43.2], 10);
 mapa.attributionControl.setPrefix(false);
-const baseViva = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-  attribution: 'Imagery &copy; Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, GIS User Community',
-  maxZoom: 18,
-});
-const baseClara = L.layerGroup([
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
-    maxZoom: 18,
-  }),
-  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom: 18,
-  }),
-]);
-baseViva.addTo(mapa);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  maxZoom: 19,
+}).addTo(mapa);
 const camadaFogo = L.layerGroup().addTo(mapa);
 const camadaOtt = L.layerGroup().addTo(mapa);
 
@@ -137,7 +127,7 @@ function pinSvg(cor: string, aproximado: boolean): string {
 
 function criarPin(item: Alerta, aproximado: boolean): any {
   const cor = aproximado ? "#e37400" : "#ea4335";
-  const icone = L.divIcon({ className: "pin", html: pinSvg(cor, aproximado), iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -32], tooltipAnchor: [0, -30] });
+  const icone = L.divIcon({ className: `pin ${aproximado ? "pin-ott" : "pin-fogo"}`, html: pinSvg(cor, aproximado), iconSize: [28, 36], iconAnchor: [14, 34], popupAnchor: [0, -32], tooltipAnchor: [0, -30] });
   const local = escapeHtml([item.bairro, item.cidade, item.uf].filter(Boolean).join(" — "));
   const badge = `<span class="badge ${aproximado ? "ott" : "fogo"}">${aproximado ? "OTT" : "Fogo Cruzado"}</span>`;
   return L.marker([item.lat!, item.lng!], { icon: icone, title: `${item.tipo || ""} — ${item.bairro || ""}` })
@@ -449,9 +439,7 @@ document.querySelector<HTMLButtonElement>("#btn-recentrar")!.addEventListener("c
 document.querySelector<HTMLButtonElement>("#btn-tema")!.addEventListener("click", (e) => {
   escuro = !escuro;
   document.body.classList.toggle("mapa-escuro", escuro);
-  if (escuro) { mapa.removeLayer(baseClara); baseViva.addTo(mapa); }
-  else { mapa.removeLayer(baseViva); baseClara.addTo(mapa); }
-  (e.currentTarget as HTMLButtonElement).textContent = escuro ? "Claro" : "Vivo";
+  (e.currentTarget as HTMLButtonElement).textContent = escuro ? "Claro" : "Escuro";
 });
 document.querySelector<HTMLButtonElement>("#btn-locate")!.addEventListener("click", () => {
   navigator.geolocation?.getCurrentPosition(

@@ -1,40 +1,42 @@
 /* Glassmorphism premium (padrao das referencias 2026):
-   blur(18px) saturate(170%) + fill translucido + borda clara 1px +
+   blur(20px) saturate(165-180%) + fill translucido + borda clara 1px +
    rim highlight inset no topo + sombra difusa em camadas.
-   Padrao = vidro escuro sobre imagem de satelite (mapa vivo como backdrop);
-   body.mapa-escuro desligado = vidro branco sobre canvas claro. */
+   Mapa SEMPRE desenhado (OSM): padrao escuro = tiles invertidos + vidro escuro;
+   claro = tiles naturais coloridos + vidro branco (frost visivel no contraste). */
 :root {
-  --painel: rgba(255, 255, 255, 0.74);
-  --painel-borda: rgba(255, 255, 255, 0.65);
+  /* vidro branco sobre mapa desenhado colorido: frost legivel pelo contraste */
+  --painel: rgba(255, 255, 255, 0.80);
+  --painel-borda: rgba(255, 255, 255, 0.75);
   --texto: #202124;
   --suave: #4d545c;
   --hover: rgba(32, 33, 36, 0.07);
   --chip-ativo-bg: rgba(26, 115, 232, 0.16);
   --chip-ativo: #1a73e8;
-  --item-borda: rgba(32, 33, 36, 0.10);
-  --ott-bg: rgba(245, 165, 10, 0.22); --ott-txt: #9a5b00;
-  --fogo-bg: rgba(234, 67, 53, 0.14); --fogo-txt: #b3261e;
-  --vidro: blur(18px) saturate(165%);
-  --sombra: 0 10px 36px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.70), inset 0 -1px 0 rgba(255, 255, 255, 0.18);
-  --sombra-menu: 0 18px 48px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.70);
-  --vinheta: inset 0 0 160px rgba(15, 23, 42, 0.10);
+  --item-borda: rgba(32, 33, 36, 0.12);
+  --ott-bg: rgba(245, 165, 10, 0.24); --ott-txt: #9a5b00;
+  --fogo-bg: rgba(234, 67, 53, 0.16); --fogo-txt: #b3261e;
+  --vidro: blur(20px) saturate(180%);
+  --sombra: 0 12px 40px rgba(15, 23, 42, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.80), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  --sombra-menu: 0 20px 52px rgba(15, 23, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.80);
+  --vinheta: inset 0 0 160px rgba(15, 23, 42, 0.12);
   color-scheme: light;
 }
 body.mapa-escuro {
-  --painel: rgba(12, 17, 24, 0.60);
-  --painel-borda: rgba(255, 255, 255, 0.18);
+  /* vidro escuro sobre mapa desenhado invertido (cartografia escura) */
+  --painel: rgba(12, 17, 24, 0.66);
+  --painel-borda: rgba(255, 255, 255, 0.20);
   --texto: #f2f5f9;
   --suave: #b3c0cf;
   --hover: rgba(255, 255, 255, 0.09);
   --chip-ativo-bg: rgba(138, 180, 248, 0.24);
   --chip-ativo: #a8c7fa;
-  --item-borda: rgba(255, 255, 255, 0.11);
-  --ott-bg: rgba(245, 165, 10, 0.24); --ott-txt: #ffc44d;
-  --fogo-bg: rgba(234, 67, 53, 0.26); --fogo-txt: #ff9d94;
-  --vidro: blur(18px) saturate(175%);
-  --sombra: 0 14px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  --sombra-menu: 0 22px 56px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.30);
-  --vinheta: inset 0 0 200px rgba(2, 6, 12, 0.42);
+  --item-borda: rgba(255, 255, 255, 0.12);
+  --ott-bg: rgba(245, 165, 10, 0.26); --ott-txt: #ffc44d;
+  --fogo-bg: rgba(234, 67, 53, 0.28); --fogo-txt: #ff9d94;
+  --vidro: blur(20px) saturate(165%);
+  --sombra: 0 14px 44px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+  --sombra-menu: 0 22px 56px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --vinheta: inset 0 0 200px rgba(2, 6, 12, 0.45);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -55,8 +57,9 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 2px so
 .vinheta { position: fixed; inset: 0; z-index: 1; pointer-events: none; box-shadow: var(--vinheta); }
 .leaflet-container { font: inherit; background: #10151b; }
 .leaflet-tile-pane { transition: filter .3s ease; }
-body.mapa-escuro .leaflet-tile-pane { filter: saturate(1.18) brightness(0.97) contrast(1.03); }
-.leaflet-control-attribution { background: rgba(10, 14, 18, .55) !important; color: #c3cedb !important; font-size: 10px !important; padding: 1px 6px; backdrop-filter: blur(8px); }
+/* mapa DESENHADO escuro: tiles OSM invertidos (vias claras sobre fundo escuro) */
+body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.5) brightness(0.92) contrast(0.96); }
+.leaflet-control-attribution { background: rgba(10, 14, 18, .55) !important; color: #c3cedb !important; font-size: 10px !important; padding: 2px 8px; border-radius: 10px 0 0 0; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .leaflet-control-attribution a { color: #c3cedb !important; }
 body:not(.mapa-escuro) .leaflet-control-attribution { background: rgba(255,255,255,.66) !important; color: #5f6368 !important; }
 body:not(.mapa-escuro) .leaflet-control-attribution a { color: #5f6368 !important; }
@@ -70,8 +73,9 @@ body:not(.mapa-escuro) .leaflet-control-attribution a { color: #5f6368 !importan
 .pop-detalhe { margin-top: 6px; }
 .leaflet-tooltip { background: var(--painel); border: 1px solid var(--painel-borda); color: var(--texto); border-radius: 9px; box-shadow: var(--sombra); font-size: 12px; }
 .leaflet-tooltip-top:before { border-top-color: var(--painel-borda); }
-.pin { filter: drop-shadow(0 3px 6px rgba(0,0,0,.5)); transition: transform .15s ease; }
 .pin svg { display: block; }
+.pin-fogo { filter: drop-shadow(0 2px 6px rgba(234, 67, 53, .55)) drop-shadow(0 1px 2px rgba(0,0,0,.45)); transition: transform .15s ease; }
+.pin-ott { filter: drop-shadow(0 2px 6px rgba(245, 165, 10, .5)) drop-shadow(0 1px 2px rgba(0,0,0,.45)); transition: transform .15s ease; }
 .pin:hover { transform: translateY(-2px); }
 
 /* ---------- painel flutuante de vidro (sidebar) ---------- */
@@ -87,7 +91,7 @@ body:not(.mapa-escuro) .leaflet-control-attribution a { color: #5f6368 !importan
 .alternar-painel { display: none; }
 .barra-busca { position: fixed; z-index: 1300; top: 24px; left: 24px; width: min(336px, calc(100vw - 48px)); }
 .busca-pill {
-  display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px;
+  display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 19px;
   background: var(--painel); border: 1px solid var(--painel-borda); border-radius: 999px;
   box-shadow: var(--sombra); transition: box-shadow .15s ease, background .2s ease;
 }
@@ -99,7 +103,7 @@ body:not(.mapa-escuro) .leaflet-control-attribution a { color: #5f6368 !importan
 .titulo-linha { display: flex; align-items: center; gap: 11px; }
 .logo { width: 40px; height: 40px; flex: none; border-radius: 12px; background: #ea4335; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(234, 67, 53, .5), inset 0 1px 0 rgba(255,255,255,.45); }
 .painel h1 { margin: 0; font-size: 18.5px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
-.ao-vivo { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 10.5px; font-weight: 700; color: #ff6d5e; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.ao-vivo { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 10.5px; font-weight: 700; color: #ff6d5e; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; background: var(--hover); border: 1px solid var(--item-borda); border-radius: 999px; padding: 4px 10px; }
 body:not(.mapa-escuro) .ao-vivo { color: #d93025; }
 .ao-vivo i { width: 8px; height: 8px; border-radius: 50%; background: #ff5347; box-shadow: 0 0 10px rgba(255, 83, 71, .9); animation: pulso 1.8s infinite; }
 @keyframes pulso { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
@@ -115,7 +119,7 @@ body:not(.mapa-escuro) .ao-vivo { color: #d93025; }
 .item.com-geo:hover { background: var(--hover); }
 .item.selecionado { background: var(--chip-ativo-bg); }
 .meta { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-.badge { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 5px; padding: 2px 7px; border: 1px solid var(--painel-borda); }
+.badge { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 3px 9px; border: 1px solid var(--painel-borda); }
 .badge.ott { background: var(--ott-bg); color: var(--ott-txt); }
 .badge.fogo { background: var(--fogo-bg); color: var(--fogo-txt); }
 .tipo { font-weight: 500; font-size: 15px; }
