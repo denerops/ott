@@ -37,7 +37,7 @@ body.mapa-escuro {
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body, #app { height: 100%; }
+html, body, #app { height: 100%; height: 100dvh; }
 body { margin: 0; overflow: hidden; font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif; background: #10151b; color: var(--texto); -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; }
 button:focus-visible, input:focus-visible, .item:focus-visible { outline: 2px solid #8ab4f8; outline-offset: 2px; }
@@ -50,7 +50,7 @@ button:focus-visible, input:focus-visible, .item:focus-visible { outline: 2px so
 }
 
 /* ---------- mapa ---------- */
-#mapa { position: fixed; inset: 0; z-index: 0; }
+#mapa { position: fixed; inset: 0; height: 100dvh; z-index: 0; }
 .leaflet-container { font: inherit; background: #10151b; }
 .leaflet-tile-pane { transition: filter .3s ease; }
 /* mapa DESENHADO escuro: tiles OSM invertidos (vias claras sobre fundo escuro) */
@@ -234,11 +234,23 @@ body:not(.mapa-escuro) .leaflet-control-attribution a { color: #5f6368 !importan
   #sel-fonte .menu-select { left: -24px; }
   .periodo-custom { left: 12px; top: 58px; }
   .legenda-pop { width: min(248px, calc(100vw - 24px)); }
+  .barra-chips { top: max(12px, env(safe-area-inset-top)); }
+  .acoes-topo { top: max(12px, env(safe-area-inset-top)); }
+  .periodo-custom { top: calc(58px + env(safe-area-inset-top, 0px)); }
   .painel {
-    top: auto; left: 12px; right: 12px; bottom: 12px; width: auto;
+    top: auto; left: 12px; right: 12px; width: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
     max-height: 64dvh;
   }
+  /* recolhido: pilula discreta centrada (nao a barra larga inferior) */
+  .painel.recolhido {
+    left: 50%; right: auto; transform: translateX(-50%);
+    width: auto; max-width: calc(100vw - 24px); border-radius: 999px;
+  }
   .painel.recolhido .painel-corpo { display: none; }
+  .painel.recolhido .alternar-painel { width: auto; padding: 11px 18px; }
+  .painel.recolhido .puxador { display: none; }
+  .alternar-painel span { white-space: nowrap; }
   .alternar-painel {
     display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
     padding: 20px 16px 12px; color: var(--texto); cursor: pointer;
@@ -250,9 +262,9 @@ body:not(.mapa-escuro) .leaflet-control-attribution a { color: #5f6368 !importan
   .alternar-painel .chev-sobe { color: var(--suave); transition: transform .2s ease; }
   .painel:not(.recolhido) .alternar-painel .chev-sobe { transform: rotate(180deg); }
   .busca-pill input { font-size: 16px; }
-  .controles { bottom: 92px; right: 12px; }
-  body:has(.painel:not(.recolhido)) .controles { bottom: calc(64dvh + 22px); }
-  body:has(.painel.recolhido) .leaflet-control-attribution { transform: translateY(-64px); }
+  /* zoom/localizacao: no mobile o gesto de pinca cobre; controles fora da tela */
+  .controles { display: none; }
+  body:has(.painel.recolhido) .leaflet-control-attribution { transform: translateY(-56px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .menu-select, .legenda-pop, .item, .painel, .leaflet-tile-pane, .pin, .pill-select, .fab, .fab-icone { animation: none; transition: none; }

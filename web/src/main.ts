@@ -111,6 +111,15 @@ L.layerGroup([
 const camadaFogo = L.layerGroup().addTo(mapa);
 const camadaOtt = L.layerGroup().addTo(mapa);
 
+// Barras do navegador (endereco/status) mudam a viewport depois do load no
+// mobile; sem recalcular, os tiles param antes da borda da tela.
+const ajustarMapa = (): void => { mapa.invalidateSize({ pan: false }); };
+window.addEventListener("resize", ajustarMapa);
+window.addEventListener("orientationchange", ajustarMapa);
+window.visualViewport?.addEventListener("resize", ajustarMapa);
+setTimeout(ajustarMapa, 350);
+setTimeout(ajustarMapa, 1200);
+
 interface MarcadorInfo { item: Alerta; marcador: any; grupo: any }
 const marcadoresFogo = new Map<string, MarcadorInfo>();
 const marcadoresOtt = new Map<string, MarcadorInfo>();
@@ -232,6 +241,7 @@ function aplicarVisibilidadeMarcadores(): void {
 }
 
 function enquadrar(): void {
+  mapa.invalidateSize({ pan: false });
   const pontos: any[] = [];
   for (const { item, marcador } of [...marcadoresFogo.values(), ...marcadoresOtt.values()]) {
     if (passaFiltros(item, "")) pontos.push(marcador.getLatLng());
