@@ -1,6 +1,6 @@
 {
   "fonte": "Fogo Cruzado (api-service.fogocruzado.org.br)",
-  "gerado_em": "2026-12-28T19:18:36.099482110+00:00",
+  "gerado_em": "2026-12-28T19:28:35.497611865+00:00",
   "ocorrencias": [
     {
       "acao_policial": false,
@@ -1015,16 +1015,16 @@
       "bairro": "TANQUE",
       "cidade": "Rio de Janeiro",
       "data": "2026-12-21T09:00:00.000Z",
-      "endereco": "Favelinha da Renascer (Ou Chacara do Tanque) - Tanque, Rio de Janeiro - RJ, 22733-240, Brasil",
+      "endereco": "Estrada do Cafundá - Tanque, Rio de Janeiro - RJ, 22730-541, Brasil",
       "evento": null,
       "fonte": "FogoCruzado",
       "geo_aproximada": null,
       "id": "72022f45-10eb-4989-9e06-a53c64f24efa",
-      "lat": -22.915556,
-      "lng": -43.3625,
+      "lat": -22.918234026258357,
+      "lng": -43.365750837326054,
       "mais_info": null,
       "postid": null,
-      "tipo": "Não identificado",
+      "tipo": "Homicidio/Tentativa",
       "tipo_codigo": null,
       "uf": "RJ"
     },
