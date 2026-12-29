@@ -45,6 +45,11 @@
       "lat": -22.685739679174677,
       "lng": -43.63457797580493
     },
+    "marica|centro": {
+      "fonte": "fogo-centroide",
+      "lat": -22.9381197,
+      "lng": -42.8292211
+    },
     "marica|inoa": {
       "fonte": "fogo-centroide",
       "lat": -22.90442030326384,
@@ -150,6 +155,11 @@
       "lat": -22.88555202,
       "lng": -43.28747901
     },
+    "rio de janeiro|gardenia azul": {
+      "fonte": "fogo-centroide",
+      "lat": -22.9582037,
+      "lng": -43.3529536
+    },
     "rio de janeiro|guadalupe": {
       "fonte": "fogo-centroide",
       "lat": -22.84999622,
@@ -251,6 +261,6 @@
       "lng": -43.3152778
     }
   },
-  "gerado_em": "2026-12-29T13:15:03.960431832+00:00",
+  "gerado_em": "2026-12-29T20:52:52.374679935+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }
