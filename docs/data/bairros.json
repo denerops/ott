@@ -20,6 +20,11 @@
       "lat": -22.633353433435705,
       "lng": -43.26103430950199
     },
+    "duque de caxias|olavo bilac": {
+      "fonte": "fogo-centroide",
+      "lat": -22.761236,
+      "lng": -43.3222553
+    },
     "duque de caxias|santa cruz da serra": {
       "fonte": "fogo-centroide",
       "lat": -22.64437658848786,
@@ -246,6 +251,6 @@
       "lng": -43.3152778
     }
   },
-  "gerado_em": "2026-12-29T01:08:58.216135707+00:00",
+  "gerado_em": "2026-12-29T13:15:03.960431832+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }
