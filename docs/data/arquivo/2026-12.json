@@ -2,6 +2,193 @@
   "fonte": "Arquivo Radar RJ (coleta continua, dedupe por fonte:id)",
   "itens": [
     {
+      "aprox": true,
+      "bairro": "Engenho de Dentro",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798582794208",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T22:19:54.208+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Copacabana",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798582616529",
+      "lat": null,
+      "lng": null,
+      "tipo": "Manifestação",
+      "ts": "2026-12-29T22:16:56.529+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Engenho de Dentro",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798581618362",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T22:00:18.362+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Engenho de Dentro",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798581516722",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-29T21:58:36.722+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Copacabana",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798580666873",
+      "lat": null,
+      "lng": null,
+      "tipo": "Manifestação",
+      "ts": "2026-12-29T21:44:26.873+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Pilares",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798580553675",
+      "lat": null,
+      "lng": null,
+      "tipo": "Manifestação",
+      "ts": "2026-12-29T21:42:33.675+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Cordovil",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798578133299",
+      "lat": -22.82650326,
+      "lng": -43.29951507,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T21:02:13.299+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Brás de Pina",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798578062599",
+      "lat": -22.835,
+      "lng": -43.300278,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T21:01:02.599+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798575779971",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Toque de recolher",
+      "ts": "2026-12-29T20:22:59.971+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Recreio dos Bandeirantes",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798573532028",
+      "lat": -23.02548162177883,
+      "lng": -43.484056944774785,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T19:45:32.028+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Tanque",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798572996713",
+      "lat": -22.9142357,
+      "lng": -43.3625,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T19:36:36.713+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Taquara",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798572464270",
+      "lat": -22.9229954,
+      "lng": -43.3742313,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T19:27:44.270+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Brás de Pina",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798567721187",
+      "lat": -22.835,
+      "lng": -43.300278,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T18:08:41.187+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Cordovil",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798567671857",
+      "lat": -22.82650326,
+      "lng": -43.29951507,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T18:07:51.857+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "BRAS DE PINA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"6e1eeb02-7049-4088-8c76-5d5abb467af0\"",
+      "lat": -22.835,
+      "lng": -43.300278,
+      "tipo": "Não identificado",
+      "ts": "2026-12-29T17:50:00.000Z"
+    },
+    {
+      "aprox": true,
+      "bairro": "Leme",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798565289947",
+      "lat": -22.960443,
+      "lng": -43.16815060750853,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-29T17:28:09.947+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Engenho de Dentro",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798563202886",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Carros na contramão",
+      "ts": "2026-12-29T16:53:22.886+00:00"
+    },
+    {
       "aprox": false,
       "bairro": "Botafogo",
       "cidade": "Rio de Janeiro",
@@ -11,6 +198,17 @@
       "lng": null,
       "tipo": "Operação Policial",
       "ts": "2026-12-29T16:16:52.751+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "BRAS DE PINA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"4ff8bd7e-1815-4ef2-94ce-6ca55c0115cd\"",
+      "lat": -22.835,
+      "lng": -43.300278,
+      "tipo": "Não identificado",
+      "ts": "2026-12-29T16:00:00.000Z"
     },
     {
       "aprox": true,
@@ -90,6 +288,17 @@
       "ts": "2026-12-29T15:05:10.664+00:00"
     },
     {
+      "aprox": false,
+      "bairro": "BRAS DE PINA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"6f89aac5-0de3-43d7-ba01-8d2e880e0896\"",
+      "lat": -22.835,
+      "lng": -43.300278,
+      "tipo": "Não identificado",
+      "ts": "2026-12-29T15:00:00.000Z"
+    },
+    {
       "aprox": true,
       "bairro": "Del Castilho",
       "cidade": "Rio de Janeiro",
@@ -167,6 +376,17 @@
       "ts": "2026-12-29T12:38:20.833+00:00"
     },
     {
+      "aprox": false,
+      "bairro": "LEME",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"8758cc37-49f2-4cb6-afe6-5d45f3931cb8\"",
+      "lat": -22.95851046,
+      "lng": -43.1704813,
+      "tipo": "Ação policial",
+      "ts": "2026-12-29T12:30:00.000Z"
+    },
+    {
       "aprox": true,
       "bairro": "Engenho de Dentro",
       "cidade": "Rio de Janeiro",
@@ -187,6 +407,17 @@
       "lng": -43.28747901,
       "tipo": "Tiroteio",
       "ts": "2026-12-29T11:59:02.621+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "INHAUMA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"15871b42-649a-44df-bf90-6c5bd55c763b\"",
+      "lat": -22.87972706,
+      "lng": -43.28136988,
+      "tipo": "Disputa",
+      "ts": "2026-12-29T11:30:00.000Z"
     },
     {
       "aprox": true,
@@ -374,6 +605,17 @@
       "lng": null,
       "tipo": "Tiroteio",
       "ts": "2026-12-29T03:03:43.053+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "CENTRO",
+      "cidade": "Maricá",
+      "fonte": "FogoCruzado",
+      "id": "\"fbfdfbcf-6f84-468c-9134-cbea5db98d5c\"",
+      "lat": -22.9381197,
+      "lng": -42.8292211,
+      "tipo": "Tentativa/Roubo",
+      "ts": "2026-12-29T03:00:00.000Z"
     },
     {
       "aprox": true,
