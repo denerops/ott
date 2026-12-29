@@ -1,6 +1,6 @@
 {
   "fonte": "Fogo Cruzado (api-service.fogocruzado.org.br)",
-  "gerado_em": "2026-12-29T01:08:58.216434505+00:00",
+  "gerado_em": "2026-12-29T08:19:07.819229610+00:00",
   "ocorrencias": [
     {
       "acao_policial": false,
@@ -35,6 +35,24 @@
       "mais_info": null,
       "postid": null,
       "tipo": "Não identificado",
+      "tipo_codigo": null,
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": true,
+      "bairro": "ENGENHO DE DENTRO",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-28T18:00:00.000Z",
+      "endereco": "Favela Fernão Cardim - Engenho de Dentro, Rio de Janeiro - RJ, 20771-020, Brasil",
+      "evento": null,
+      "fonte": "FogoCruzado",
+      "geo_aproximada": null,
+      "id": "28fad7a8-971a-4fa7-9d91-34877f55cb53",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "mais_info": null,
+      "postid": null,
+      "tipo": "Ação policial",
       "tipo_codigo": null,
       "uf": "RJ"
     },
