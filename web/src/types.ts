@@ -41,3 +41,49 @@ export interface ArquivoOcorrencias {
   fonte: string;
   ocorrencias: Alerta[];
 }
+
+/** Ponto do arquivo mensal do coletor (docs/data/arquivo/AAAA-MM.json). */
+export interface ArquivoItem {
+  id: string;
+  fonte: string;
+  tipo: string | null;
+  ts: string | null;
+  bairro: string | null;
+  cidade: string | null;
+  lat: number | null;
+  lng: number | null;
+  aprox: boolean;
+}
+
+export interface ArquivoMensal {
+  fonte: string;
+  itens: ArquivoItem[];
+}
+
+/** Estatisticas mensais ISP-RJ agregadas por bairro (chave "municipio|bairro" dobrados). */
+export interface IspDados {
+  gerado_em: string;
+  fonte: string;
+  referencia: string;
+  indicadores: { codigo: string; nome: string }[];
+  bairros: Record<string, { meses: { ano: number; mes: number; valores: number[] }[] }>;
+}
+
+export interface UtilidadeAlerta {
+  id: string;
+  titulo: string | null;
+  severidade: string | null;
+  cor: string | null;
+  detalhes: string | null;
+  inicio: string | null;
+  fim: string | null;
+  municipios: string[];
+  lat: number | null;
+  lng: number | null;
+}
+
+export interface ArquivoUtilidade {
+  gerado_em: string;
+  fonte: string;
+  alertas: UtilidadeAlerta[];
+}

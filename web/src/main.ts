@@ -1,5 +1,5 @@
 import "./style.css";
-import type { Alerta, ArquivoAlertas, ArquivoOcorrencias, Resumo } from "./types";
+import type { Alerta, ArquivoAlertas, ArquivoItem, ArquivoMensal, ArquivoOcorrencias, ArquivoUtilidade, IspDados, Resumo } from "./types";
 
 // Leaflet vem do CDN (script classico no index.html); sem dependencia de runtime.
 declare const L: any;
@@ -21,6 +21,8 @@ const iconeSobe = `<svg class="chev-sobe" width="16" height="16" viewBox="0 0 24
 const iconeLista = `<svg class="icone-lista" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg>`;
 const iconeSol = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
 const iconeLua = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/></svg>`;
+const iconeWhatsapp = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.2c.5 2.3 4.7 6.5 7 7l1.8-1.8 2.6 1.3c-.3 1.2-1.3 1.9-2.5 1.7-3-.5-7.4-4.9-7.9-7.9-.2-1.2.5-2.2 1.7-2.5l1.3 2.6-1.8 1.8"/></svg>`;
+const iconeLink = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.5 5.4"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7.1 7.1l1.3-1.3"/></svg>`;
 
 function itemMenu(attr: string, valor: string, rotulo: string, ativo: boolean, contaId = ""): string {
   return `<button data-${attr}="${valor}" class="${ativo ? "ativo" : ""}" role="menuitemradio" aria-checked="${ativo}">${iconeCheck}<span>${rotulo}</span>${contaId ? `<span class="conta" id="${contaId}"></span>` : ""}</button>`;
@@ -59,6 +61,7 @@ app.innerHTML = `
         ${itemMenu("tipo", "todos", "Todos os tipos", true)}
       </div>
     </div>
+    <button class="pill-select chip-raio" id="chip-raio" hidden><span class="chip-icone">${iconeLocate}</span><span>5 km</span></button>
     </nav>
     <button class="alternar-painel" id="alternar-painel" aria-expanded="false" aria-label="Mostrar ou ocultar alertas">
       ${iconeLista}<span id="peek">carregando…</span>${iconeSobe}
@@ -79,6 +82,7 @@ app.innerHTML = `
     <label class="busca-pill">
       ${iconeBusca}
       <input id="busca" type="search" placeholder="Pesquisar bairro, tipo…" aria-label="Pesquisar">
+      <button type="button" class="busca-localizar" id="busca-localizar" title="Usar minha localização" aria-label="Usar minha localização">${iconeLocate}</button>
       <button type="button" class="busca-limpar" id="busca-limpar" aria-label="Limpar busca">${iconeX}</button>
     </label>
   </div>
@@ -91,6 +95,13 @@ app.innerHTML = `
       <div id="vazio" class="vazio" hidden><span class="vazio-icon">${iconeBusca}</span><strong>Nenhuma ocorrência por aqui</strong><span>Ajuste os filtros ou o período para ver mais resultados.</span></div>
     </div>
   </aside>
+
+  <div class="ficha-overlay" id="ficha-overlay" hidden>
+    <section class="ficha-card" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo">
+      <button class="ficha-fechar" id="ficha-fechar" aria-label="Fechar ficha do bairro">${iconeX}</button>
+      <div id="ficha-conteudo"></div>
+    </section>
+  </div>
 
   <div class="controles">
     <button class="fab" id="btn-locate" title="Ir para minha localização" aria-label="Ir para minha localização">${iconeLocate}</button>
@@ -135,6 +146,19 @@ setTimeout(ajustarMapa, 1200);
 interface MarcadorInfo { item: Alerta; marcador: any; grupo: any }
 const marcadoresFogo = new Map<string, MarcadorInfo>();
 const marcadoresOtt = new Map<string, MarcadorInfo>();
+const marcadoresUtil = new Map<string, MarcadorInfo>();
+let arquivoItens: ArquivoItem[] = [];
+let ispDados: IspDados | null = null;
+let ispBuscado = false;
+let arquivoMeses = "";
+let minhaLocalizacao: { lat: number; lng: number } | null = null;
+let raio5km = false;
+let marcadorUsuario: any = null;
+let circuloUsuario: any = null;
+let circuloRaio: any = null;
+let camadaCalor: any = null;
+let calorLigado = false;
+let deepLinkAplicado = false;
 
 // ---------- simbolo por tipo de ocorrencia ----------
 // Cor + icone (traco branco) por categoria; anel tracejado = centro aproximado (OTT).
@@ -150,9 +174,11 @@ const TRACO = {
   lua: `<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z"/>`,
   info: `<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor"/>`,
   ajuda: `<circle cx="12" cy="12" r="9"/><path d="M9.4 9.2A2.7 2.7 0 0 1 12 7.5c1.5 0 2.7 1.1 2.7 2.4 0 1.8-2.3 2.1-2.7 3.4"/><circle cx="12" cy="16.8" r=".7" fill="currentColor"/>`,
+  chuva: `<path d="M7 15.5a4.3 4.3 0 1 1 .9-8.4A5.3 5.3 0 0 1 18.3 8.4 3.7 3.7 0 0 1 17.4 15.5H7Z"/><path d="M8.2 18.2l-.7 2M12.4 18.2l-.7 2M16.6 18.2l-.7 2"/>`,
 };
 function categoriaDoTipo(tipo: string | null): Categoria {
   const t = (tipo || "").toLowerCase();
+  if (/meteorol|tempestade|onda de calor|chuva|vento|granizo|baixa umidade/.test(t)) return { rotulo: "Alerta meteorológico", cor: "#0284c7", traco: TRACO.chuva };
   if (/inc[eê]ndio/.test(t)) return { rotulo: "Incêndio", cor: "#e8590c", traco: TRACO.chama };
   if (/alagamento|enchente/.test(t)) return { rotulo: "Alagamento", cor: "#0288d1", traco: TRACO.gota };
   if (/manifesta/.test(t)) return { rotulo: "Manifestação", cor: "#00897b", traco: TRACO.megafone };
@@ -173,10 +199,12 @@ function criarPin(item: Alerta, aproximado: boolean): any {
   const html = `<div class="marcador${aproximado ? " aprox" : ""}" style="--cor:${cat.cor}">${iconeCategoria(cat, "marc-icone")}</div>`;
   const icone = L.divIcon({ className: "pin", html, iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -18], tooltipAnchor: [0, -16] });
   const local = escapeHtml([item.bairro, item.cidade, item.uf].filter(Boolean).join(" — "));
-  const badge = `<span class="badge ${aproximado ? "ott" : "fogo"}">${aproximado ? "OTT" : "Fogo Cruzado"}</span>`;
+  const url = urlAlerta(item);
+  const acoes = (item.bairro ? `<button type="button" data-ficha="${escapeHtml(item.cidade || "")}|${escapeHtml(item.bairro)}">Ficha do bairro</button>` : "") +
+    (url ? `<a href="https://wa.me/?text=${encodeURIComponent(textoCompartilhar(item, url))}" target="_blank" rel="noopener">WhatsApp</a>` : "");
   return L.marker([item.lat!, item.lng!], { icon: icone, title: `${item.tipo || ""} — ${item.bairro || ""}` })
     .bindTooltip(`<strong>${escapeHtml(item.tipo || "")}</strong><br>${local}${aproximado ? "<br>centro aproximado" : ""}`, { direction: "top", offset: [0, -8] })
-    .bindPopup(`<div class="pop-tipo">${escapeHtml(item.tipo || "Não identificado")} ${badge}</div><div class="pop-local">${local}${aproximado ? " · centro aproximado" : ""}</div><div class="pop-quando">${rel(item.data)} · ${fmtData(item.data)}</div>${item.endereco ? `<div class="pop-detalhe">${escapeHtml(item.endereco)}</div>` : ""}${item.mais_info ? `<div class="pop-detalhe">${escapeHtml(item.mais_info).slice(0, 220)}</div>` : ""}`);
+    .bindPopup(`<div class="pop-tipo">${escapeHtml(item.tipo || "Não identificado")} ${badgeHtml(item)}</div><div class="pop-local">${local}${aproximado ? " · centro aproximado" : ""}</div><div class="pop-quando">${rel(item.data)} · ${fmtData(item.data)}</div>${item.endereco ? `<div class="pop-detalhe">${escapeHtml(item.endereco)}</div>` : ""}${item.mais_info ? `<div class="pop-detalhe">${escapeHtml(item.mais_info).slice(0, 220)}</div>` : ""}${acoes ? `<div class="pop-acoes">${acoes}</div>` : ""}`);
 }
 
 // ---------- estado e helpers ----------
@@ -212,6 +240,52 @@ function chaveItem(i: Alerta): string {
   return String(i.postid ?? i.id ?? `${i.data}|${i.bairro}|${i.tipo}`);
 }
 
+function dobrar(s: string): string {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function badgeHtml(i: Alerta): string {
+  if (i.fonte === "INMET") return `<span class="badge inmet">INMET</span>`;
+  return i.fonte === "FogoCruzado" ? `<span class="badge fogo">Fogo Cruzado</span>` : `<span class="badge ott">OTT360</span>`;
+}
+
+function urlAlerta(i: Alerta): string | null {
+  const idk = i.postid ?? i.id;
+  if (idk == null || String(idk) === "") return null;
+  return `${location.origin}${location.pathname}?alerta=${encodeURIComponent(String(idk))}&fonte=${encodeURIComponent(i.fonte)}`;
+}
+
+function textoCompartilhar(i: Alerta, url: string): string {
+  const local = [i.bairro, i.cidade].filter(Boolean).join(", ");
+  return `${i.tipo || "Ocorrência"}${local ? ` — ${local}` : ""} (${rel(i.data)}): ${url}`;
+}
+
+function distanciaAte(i: Alerta): number | null {
+  if (!minhaLocalizacao || i.lat == null || i.lng == null) return null;
+  const rad = Math.PI / 180;
+  const dLat = (i.lat - minhaLocalizacao.lat) * rad;
+  const dLng = (i.lng - minhaLocalizacao.lng) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(minhaLocalizacao.lat * rad) * Math.cos(i.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function textoDistancia(d: number): string {
+  return d >= 1000 ? `a ${(d / 1000).toFixed(1).replace(".", ",")} km` : `a ${Math.round(d)} m`;
+}
+
+function raioDoTipo(tipo: string | null): number {
+  const t = (tipo || "").toLowerCase();
+  if (/opera|policial/.test(t)) return 1500;
+  if (/meteorol|tempestade|onda de calor/.test(t)) return 2500;
+  if (/tiroteio|disparo/.test(t)) return 1000;
+  return 700;
+}
+
+function arquivo30d(): ArquivoItem[] {
+  const limite = Date.now() - 30 * 864e5;
+  return arquivoItens.filter((p) => p.ts != null && new Date(p.ts).getTime() >= limite);
+}
+
 function dentroDoPeriodo(iso: string | null): boolean {
   if (periodo === "tudo") return true;
   if (!iso) return false;
@@ -237,6 +311,10 @@ function dentroDoPeriodo(iso: string | null): boolean {
 }
 
 function passaFiltros(i: Alerta, busca: string): boolean {
+  if (raio5km) {
+    const d = distanciaAte(i);
+    if (d == null || d > 5000) return false;
+  }
   return (filtroFonte === "todos" || i.fonte === filtroFonte) &&
     (filtroTipo === "todos" || (i.tipo || "Não identificado") === filtroTipo) &&
     dentroDoPeriodo(i.data) &&
@@ -244,7 +322,7 @@ function passaFiltros(i: Alerta, busca: string): boolean {
 }
 
 function aplicarVisibilidadeMarcadores(): void {
-  for (const { item, marcador, grupo } of [...marcadoresFogo.values(), ...marcadoresOtt.values()]) {
+  for (const { item, marcador, grupo } of [...marcadoresFogo.values(), ...marcadoresOtt.values(), ...marcadoresUtil.values()]) {
     const visivel = passaFiltros(item, "");
     const tem = grupo.hasLayer(marcador);
     if (visivel && !tem) marcador.addTo(grupo);
@@ -255,7 +333,7 @@ function aplicarVisibilidadeMarcadores(): void {
 function enquadrar(): void {
   mapa.invalidateSize({ pan: false });
   const pontos: any[] = [];
-  for (const { item, marcador } of [...marcadoresFogo.values(), ...marcadoresOtt.values()]) {
+  for (const { item, marcador } of [...marcadoresFogo.values(), ...marcadoresOtt.values(), ...marcadoresUtil.values()]) {
     if (passaFiltros(item, "")) pontos.push(marcador.getLatLng());
   }
   if (!pontos.length) return;
@@ -293,9 +371,18 @@ function renderizar(): void {
   atualizarContadores();
   const busca = (document.querySelector<HTMLInputElement>("#busca")!.value || "").trim().toLowerCase();
   const visiveis = itens.filter((i) => passaFiltros(i, busca));
+  const ordenados = minhaLocalizacao
+    ? [...visiveis].sort((a, b) => (distanciaAte(a) ?? Infinity) - (distanciaAte(b) ?? Infinity) || String(b.data || "").localeCompare(String(a.data || "")))
+    : visiveis;
 
   document.querySelector<HTMLElement>("#vazio")!.hidden = visiveis.length > 0;
-  document.querySelector<HTMLElement>("#lista")!.innerHTML = visiveis.map((i) => `
+  document.querySelector<HTMLElement>("#lista")!.innerHTML = ordenados.map((i) => {
+    const dist = distanciaAte(i);
+    const url = urlAlerta(i);
+    const localHtml = i.bairro && i.cidade
+      ? `<button type="button" class="local-bairro" data-ficha="${escapeHtml(i.cidade)}|${escapeHtml(i.bairro)}" title="Ver ficha do bairro">${escapeHtml(i.bairro)}</button> · ${escapeHtml(i.cidade)}${i.uf ? ` · ${escapeHtml(i.uf)}` : ""}`
+      : escapeHtml([i.bairro, i.cidade, i.uf].filter(Boolean).join(" · ") || "Local não informado");
+    return `
     <li class="item${i.lat != null ? " com-geo" : ""}" tabindex="0" data-chave="${escapeHtml(chaveItem(i))}"
         data-lat="${i.lat ?? ""}" data-lng="${i.lng ?? ""}">
       <div class="item-head">
@@ -303,36 +390,93 @@ function renderizar(): void {
         <span class="tipo">${escapeHtml(i.tipo || "Não identificado")}</span>
         <span class="quando" title="${fmtData(i.data)}">${rel(i.data)}</span>
       </div>
-      <div class="local"><i></i>${escapeHtml([i.bairro, i.cidade, i.uf].filter(Boolean).join(" · ") || "Local não informado")}</div>
+      <div class="local"><i></i>${localHtml}</div>
       ${i.mais_info ? `<div class="detalhe">${escapeHtml(i.mais_info).slice(0, 120)}</div>` : ""}
       ${i.endereco ? `<div class="detalhe">${escapeHtml(i.endereco)}</div>` : ""}
-      <div class="item-rodape"><span class="badge ${i.fonte === "FogoCruzado" ? "fogo" : "ott"}">${i.fonte === "FogoCruzado" ? "Fogo Cruzado" : "OTT360"}</span>${i.geo_aproximada ? `<span class="geo-aprox">Localização aproximada</span>` : ""}</div>
-    </li>`).join("");
+      <div class="item-rodape">${badgeHtml(i)}${i.geo_aproximada ? `<span class="geo-aprox">Localização aproximada</span>` : ""}${dist != null ? `<span class="distancia">${textoDistancia(dist)}</span>` : ""}<span class="item-acoes">${url ? `<a class="acao-icone" href="https://wa.me/?text=${encodeURIComponent(textoCompartilhar(i, url))}" target="_blank" rel="noopener" title="Compartilhar no WhatsApp" aria-label="Compartilhar no WhatsApp">${iconeWhatsapp}</a><button type="button" class="acao-icone" data-copiar="${escapeHtml(url)}" title="Copiar link" aria-label="Copiar link do alerta">${iconeLink}</button>` : ""}</span></div>
+    </li>`;
+  }).join("");
 
   document.querySelectorAll<HTMLElement>(".item.com-geo").forEach((el) => {
-    const abrir = () => {
-      const lat = parseFloat(el.dataset.lat || "0");
-      const lng = parseFloat(el.dataset.lng || "0");
-      mapa.flyTo([lat, lng], Math.max(mapa.getZoom(), 13));
-      const info = marcadoresFogo.get(el.dataset.chave || "") ?? marcadoresOtt.get(el.dataset.chave || "");
-      if (info) setTimeout(() => info.marcador.openPopup(), 450);
-      document.querySelectorAll(".item.selecionado").forEach((x) => x.classList.remove("selecionado"));
-      el.classList.add("selecionado");
-      if (ehMobile()) alternarPainel(true);
+    const abrir = (e?: Event) => {
+      if (e && (e.target as HTMLElement).closest("[data-copiar],[data-ficha],a")) return;
+      const item = itens.find((x) => chaveItem(x) === el.dataset.chave);
+      if (item) selecionarItem(item);
     };
     el.addEventListener("click", abrir);
     el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
   });
 }
 
+function selecionarItem(item: Alerta, rolarParaCard = false): void {
+  document.querySelectorAll(".item.selecionado").forEach((x) => x.classList.remove("selecionado"));
+  const el = document.querySelector<HTMLElement>(`.item[data-chave="${chaveItem(item)}"]`);
+  el?.classList.add("selecionado");
+  if (rolarParaCard) el?.scrollIntoView({ block: "center" });
+  circuloRaio?.remove();
+  circuloRaio = null;
+  if (item.lat == null || item.lng == null) return;
+  circuloRaio = L.circle([item.lat, item.lng], { radius: raioDoTipo(item.tipo), color: categoriaDoTipo(item.tipo).cor, weight: 1.5, fillOpacity: 0.06 }).addTo(mapa);
+  mapa.flyTo([item.lat, item.lng], Math.max(mapa.getZoom(), 13));
+  const info = marcadoresFogo.get(chaveItem(item)) ?? marcadoresOtt.get(chaveItem(item)) ?? marcadoresUtil.get(chaveItem(item));
+  if (info) setTimeout(() => info.marcador.openPopup(), 450);
+  if (ehMobile()) alternarPainel(true);
+}
+
 async function carregar(enquadrarInicio = false): Promise<void> {
   const v = `?v=${Date.now()}`;
+  const buscarJson = async <T>(caminho: string): Promise<T | null> => {
+    try {
+      const r = await fetch(`${base}${caminho}${v}`);
+      return r.ok ? (await r.json()) as T : null;
+    } catch { return null; }
+  };
+  const mesChave = (desloc: number): string => {
+    const d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + desloc);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  };
+  const utilP = buscarJson<ArquivoUtilidade>("data/utilidade.json");
+  if (!ispBuscado) {
+    ispBuscado = true;
+    ispDados = await buscarJson<IspDados>("data/isp_bairros.json");
+  }
+  const chaveMeses = `${mesChave(0)}|${mesChave(-1)}`;
+  if (arquivoMeses !== chaveMeses) {
+    arquivoMeses = chaveMeses;
+    const [a1, a2] = await Promise.all([
+      buscarJson<ArquivoMensal>(`data/arquivo/${mesChave(0)}.json`),
+      buscarJson<ArquivoMensal>(`data/arquivo/${mesChave(-1)}.json`),
+    ]);
+    arquivoItens = [...(a1?.itens ?? []), ...(a2?.itens ?? [])]
+      .sort((x, y) => String(y.ts || "").localeCompare(String(x.ts || "")));
+  }
+  const util = await utilP;
   const [resumo, ott, fogo] = await Promise.all([
     fetch(`${base}data/resumo.json${v}`).then((r) => r.json()) as Promise<Resumo>,
     fetch(`${base}data/alertas_ott.json${v}`).then((r) => r.json()).catch(() => ({ gerado_em: "", fonte: "", alertas: [] }) as ArquivoAlertas),
     fetch(`${base}data/ocorrencias_fogo.json${v}`).then((r) => r.json()).catch(() => ({ gerado_em: "", fonte: "", ocorrencias: [] }) as ArquivoOcorrencias),
   ]);
-  itens = [...ott.alertas, ...fogo.ocorrencias]
+  const itensUtil: Alerta[] = (util?.alertas ?? []).map((u) => ({
+    fonte: "INMET",
+    id: u.id,
+    postid: null,
+    tipo: "Alerta meteorológico",
+    tipo_codigo: null,
+    data: u.inicio,
+    cidade: "Rio de Janeiro",
+    bairro: u.municipios.length ? `${u.municipios[0]}${u.municipios.length > 1 ? ` e +${u.municipios.length - 1}` : ""}` : "Rio de Janeiro",
+    uf: "RJ",
+    endereco: null,
+    lat: u.lat,
+    lng: u.lng,
+    evento: u.titulo,
+    mais_info: [u.titulo, u.severidade ? `Severidade: ${u.severidade}` : "", u.detalhes].filter(Boolean).join(" — "),
+    acao_policial: false,
+    geo_aproximada: u.lat != null ? true : null,
+  }));
+  itens = [...ott.alertas, ...fogo.ocorrencias, ...itensUtil]
     .sort((a, b) => String(b.data || "").localeCompare(String(a.data || "")));
 
   const gerado = new Date(resumo.gerado_em);
@@ -345,6 +489,7 @@ async function carregar(enquadrarInicio = false): Promise<void> {
   camadaOtt.clearLayers();
   marcadoresFogo.clear();
   marcadoresOtt.clear();
+  marcadoresUtil.clear();
   for (const o of fogo.ocorrencias) {
     if (o.lat == null || o.lng == null) continue;
     marcadoresFogo.set(chaveItem(o), { item: o, marcador: criarPin(o, false), grupo: camadaFogo });
@@ -353,11 +498,16 @@ async function carregar(enquadrarInicio = false): Promise<void> {
     if (o.lat == null || o.lng == null) continue;
     marcadoresOtt.set(chaveItem(o), { item: o, marcador: criarPin(o, true), grupo: camadaOtt });
   }
+  for (const o of itensUtil) {
+    if (o.lat == null || o.lng == null) continue;
+    marcadoresUtil.set(chaveItem(o), { item: o, marcador: criarPin(o, true), grupo: camadaOtt });
+  }
   montarMenuTipos();
   montarLegenda();
   aplicarVisibilidadeMarcadores();
   if (enquadrarInicio) enquadrar();
   renderizar();
+  aplicarDeepLink();
 }
 
 // ---------- menus select (balões) ----------
@@ -473,7 +623,8 @@ function montarLegenda(): void {
   document.querySelector<HTMLElement>("#legenda")!.innerHTML =
     `<strong class="legenda-titulo">Tipos de ocorrência</strong>` + ordenadas.map(({ cat }) =>
       `<span><i class="leg-icone" style="--cor:${cat.cor}">${iconeCategoria(cat, "")}</i>${cat.rotulo}</span>`).join("") +
-    `<span class="nota-aprox"><i class="anel-aprox"></i>Centro aproximado do bairro (OTT)</span>`;
+    `<span class="nota-aprox"><i class="anel-aprox"></i>Centro aproximado do bairro (OTT)</span>` +
+    `<button type="button" class="btn-calor" id="btn-calor" aria-pressed="false">Mapa de calor · 30 dias</button>`;
 }
 
 function montarMenuTipos(): void {
@@ -575,11 +726,189 @@ document.querySelector<HTMLButtonElement>("#btn-recentrar")!.addEventListener("c
   });
 }
 document.querySelector<HTMLButtonElement>("#btn-locate")!.addEventListener("click", () => {
-  navigator.geolocation?.getCurrentPosition(
-    (pos) => mapa.flyTo([pos.coords.latitude, pos.coords.longitude], 14),
-    () => {},
-    { enableHighAccuracy: true, timeout: 8000 },
-  );
+  if (minhaLocalizacao) mapa.flyTo([minhaLocalizacao.lat, minhaLocalizacao.lng], 14);
+  else ativarLocalizacao();
+});
+
+// ---------- ficha do bairro, calor, compartilhar, geolocalização, deep link ----------
+function aplicarDeepLink(): void {
+  if (deepLinkAplicado) return;
+  deepLinkAplicado = true;
+  const params = new URLSearchParams(location.search);
+  const bairroParam = params.get("bairro");
+  if (bairroParam) {
+    const [c, b] = bairroParam.split("|");
+    if (b) { abrirFicha(c || null, b); return; }
+  }
+  const alerta = params.get("alerta");
+  if (!alerta) return;
+  const fonte = params.get("fonte");
+  const item = itens.find((i) => String(chaveItem(i)) === alerta && (!fonte || i.fonte === fonte));
+  if (!item) return;
+  periodo = "tudo";
+  filtroFonte = "todos";
+  filtroTipo = "todos";
+  marcarAtivo(document.querySelector<HTMLElement>("#menu-periodo")!, "periodo", "tudo");
+  marcarAtivo(document.querySelector<HTMLElement>("#menu-fonte")!, "fonte", "todos");
+  marcarAtivo(document.querySelector<HTMLElement>("#menu-tipo")!, "tipo", "todos");
+  document.querySelector<HTMLElement>("#periodo-custom")!.classList.remove("visivel");
+  atualizarRotulosChips();
+  renderizar();
+  if (ehMobile()) alternarPainel(false);
+  selecionarItem(item, true);
+  history.replaceState({}, "", location.pathname);
+}
+
+function alternarCalor(): void {
+  calorLigado = !calorLigado;
+  document.querySelector<HTMLButtonElement>("#btn-calor")?.setAttribute("aria-pressed", String(calorLigado));
+  if (calorLigado) {
+    if (!camadaCalor && (L as any).heatLayer) {
+      const pts = arquivo30d().filter((p) => p.lat != null && p.lng != null).map((p) => [p.lat, p.lng, p.aprox ? 0.35 : 0.8]);
+      camadaCalor = (L as any).heatLayer(pts, { radius: 26, blur: 18, maxZoom: 12, minOpacity: 0.3 });
+    }
+    camadaCalor?.addTo(mapa);
+  } else {
+    camadaCalor?.removeFrom(mapa);
+  }
+}
+
+async function copiarTexto(texto: string, botao?: HTMLElement): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch {
+    window.prompt("Copiar link:", texto);
+    return;
+  }
+  if (botao) {
+    const orig = botao.innerHTML;
+    botao.innerHTML = iconeCheck;
+    setTimeout(() => { botao.innerHTML = orig; }, 1200);
+  }
+}
+
+function fecharFicha(): void {
+  document.querySelector<HTMLElement>("#ficha-overlay")!.hidden = true;
+}
+
+function abrirFicha(cidade: string | null, bairro: string | null): void {
+  if (!bairro) return;
+  const mun = cidade || "";
+  const chave = `${dobrar(mun)}|${dobrar(bairro)}`;
+  const pontos = arquivo30d().filter((p) => `${dobrar(p.cidade || "")}|${dobrar(p.bairro || "")}` === chave);
+  const comGeo = pontos.filter((p) => p.lat != null && p.lng != null);
+  const ultimo = pontos[0];
+  const contagem = new Map<string, number>();
+  for (const p of pontos) contagem.set(p.tipo || "Não identificado", (contagem.get(p.tipo || "Não identificado") || 0) + 1);
+  const tipos = [...contagem.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const isp = ispDados?.bairros?.[chave];
+  const ispHtml = isp && ispDados ? `<div class="ficha-sec"><h3>Dados oficiais · ISP-RJ</h3><div class="isp-lista">${ispDados.indicadores.map((ind, ix) => {
+    const vals = isp.meses.map((m) => m.valores[ix] ?? 0);
+    const atual = vals[vals.length - 1] ?? 0;
+    const media = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 0;
+    const variacao = media > 0 ? Math.round((atual / media - 1) * 100) : 0;
+    const max = Math.max(...vals, 1);
+    return `<div class="isp-linha"><span class="isp-nome">${ind.nome}</span><strong>${atual}</strong><span class="isp-var">${media > 0 ? `${variacao > 0 ? "+" : ""}${variacao}% vs média` : "—"}</span><div class="isp-bars">${vals.map((vv) => `<i style="height:${Math.max(10, Math.round((vv / max) * 100))}%"></i>`).join("")}</div></div>`;
+  }).join("")}</div><p class="ficha-nota">Registros mensais por delegacia da área · ref. ${ispDados.referencia}</p></div>` : "";
+  const urlBairro = `${location.origin}${location.pathname}?bairro=${encodeURIComponent(`${mun}|${bairro}`)}`;
+  document.querySelector<HTMLElement>("#ficha-conteudo")!.innerHTML = `
+    <h2 id="ficha-titulo">${escapeHtml(bairro)}</h2>
+    <p class="ficha-sub">${escapeHtml([mun, "RJ"].filter(Boolean).join(" · "))}</p>
+    <div class="ficha-sec"><h3>Últimos 30 dias</h3>
+      ${pontos.length ? `<p class="ficha-total">${pontos.length} ${pontos.length === 1 ? "ocorrência registrada" : "ocorrências registradas"}</p>${tipos.map(([t, n]) => `<div class="ficha-tipo"><span>${escapeHtml(t)}</span><strong>${n}</strong></div>`).join("")}${ultimo ? `<p class="ficha-ultimo">Mais recente: ${escapeHtml(ultimo.tipo || "")} · ${rel(ultimo.ts)}</p>` : ""}` : `<p class="ficha-nota">Sem ocorrências registradas nos últimos 30 dias.</p>`}
+    </div>
+    ${ispHtml}
+    <div class="ficha-acoes">
+      <button type="button" data-copiar="${escapeHtml(urlBairro)}">Copiar link do bairro</button>
+      <button type="button" id="ficha-ver-alertas">Ver alertas</button>
+    </div>`;
+  document.querySelector<HTMLElement>("#ficha-overlay")!.hidden = false;
+  document.querySelector<HTMLButtonElement>("#ficha-ver-alertas")!.addEventListener("click", () => {
+    fecharFicha();
+    inputBusca.value = bairro;
+    pillBusca.classList.add("tem-texto");
+    renderizar();
+    if (ehMobile()) alternarPainel(false);
+  });
+  if (comGeo.length) {
+    const lat = comGeo.reduce((s, p) => s + (p.lat as number), 0) / comGeo.length;
+    const lng = comGeo.reduce((s, p) => s + (p.lng as number), 0) / comGeo.length;
+    mapa.flyTo([lat, lng], Math.max(mapa.getZoom(), 12));
+  }
+}
+
+const btnLocalizar = document.querySelector<HTMLButtonElement>("#busca-localizar")!;
+const chipRaio = document.querySelector<HTMLButtonElement>("#chip-raio")!;
+
+function desligarLocalizacao(): void {
+  minhaLocalizacao = null;
+  raio5km = false;
+  marcadorUsuario?.remove();
+  circuloUsuario?.remove();
+  marcadorUsuario = null;
+  circuloUsuario = null;
+  chipRaio.hidden = true;
+  chipRaio.classList.remove("chip-ativa");
+  btnLocalizar.classList.remove("ativa");
+  btnLocalizar.title = "Usar minha localização";
+  renderizar();
+}
+
+function ativarLocalizacao(): void {
+  if (!navigator.geolocation) {
+    btnLocalizar.title = "Geolocalização não suportada neste navegador";
+    return;
+  }
+  navigator.geolocation.getCurrentPosition((pos) => {
+    minhaLocalizacao = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    marcadorUsuario?.remove();
+    circuloUsuario?.remove();
+    circuloUsuario = L.circle([minhaLocalizacao.lat, minhaLocalizacao.lng], { radius: Math.min(pos.coords.accuracy || 0, 1000), color: "#1a73e8", weight: 1, fillOpacity: 0.05 }).addTo(mapa);
+    marcadorUsuario = L.circleMarker([minhaLocalizacao.lat, minhaLocalizacao.lng], { radius: 8, color: "#ffffff", weight: 2.5, fillColor: "#1a73e8", fillOpacity: 1 }).addTo(mapa);
+    chipRaio.hidden = false;
+    btnLocalizar.classList.add("ativa");
+    btnLocalizar.title = "Minha localização ativa — clique para desligar";
+    mapa.flyTo([minhaLocalizacao.lat, minhaLocalizacao.lng], 12);
+    renderizar();
+  }, () => {
+    btnLocalizar.title = "Não foi possível obter sua localização";
+  }, { enableHighAccuracy: true, timeout: 10000 });
+}
+
+btnLocalizar.addEventListener("click", () => {
+  if (minhaLocalizacao) desligarLocalizacao();
+  else ativarLocalizacao();
+});
+
+chipRaio.addEventListener("click", (e) => {
+  raio5km = !raio5km;
+  (e.currentTarget as HTMLElement).classList.toggle("chip-ativa", raio5km);
+  renderizar();
+  enquadrar();
+});
+
+document.addEventListener("click", (e) => {
+  const t = e.target as HTMLElement;
+  const fb = t.closest<HTMLElement>("[data-ficha]");
+  if (fb) {
+    const [c, b] = (fb.dataset.ficha || "").split("|");
+    abrirFicha(c || null, b || null);
+    return;
+  }
+  const cp = t.closest<HTMLElement>("[data-copiar]");
+  if (cp) {
+    void copiarTexto(cp.dataset.copiar || "", cp);
+    return;
+  }
+  if (t.closest("#btn-calor")) alternarCalor();
+});
+
+document.querySelector<HTMLButtonElement>("#ficha-fechar")!.addEventListener("click", fecharFicha);
+document.querySelector<HTMLElement>("#ficha-overlay")!.addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) fecharFicha();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !document.querySelector<HTMLElement>("#ficha-overlay")!.hidden) fecharFicha();
 });
 
 if ("serviceWorker" in navigator) {

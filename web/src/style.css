@@ -618,6 +618,50 @@ body.mapa-escuro .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) satur
   .menu-select { min-width: min(205px, calc(100vw - 24px)); }
 }
 
+/* distância, compartilhamento, calor e ficha do bairro */
+.badge.inmet { color: #0369a1; background: rgba(2, 132, 199, 0.14); }
+body.mapa-escuro .badge.inmet { color: #7dd3fc; background: rgba(56, 189, 248, 0.18); }
+.pill-select[hidden] { display: none; }
+.chip-raio .chip-icone svg { width: 15px; height: 15px; }
+.busca-localizar { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.busca-localizar svg { width: 16px; height: 16px; }
+.busca-pill.tem-texto .busca-localizar { display: none; }
+.busca-localizar.ativa { background: var(--accent); color: #ffffff; }
+.item-acoes { margin-left: auto; display: inline-flex; gap: 2px; }
+.acao-icone { display: grid; width: 28px; height: 28px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; text-decoration: none; }
+.acao-icone:hover { background: var(--well); color: var(--text); }
+.distancia { color: var(--accent-strong); font-weight: 650; }
+.local-bairro { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
+.pop-acoes { display: flex; gap: 6px; margin-top: 8px; }
+.pop-acoes button, .pop-acoes a { padding: 6px 10px; border: 0; border-radius: 999px; background: var(--well); color: var(--text); font-size: 11px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn-calor { width: 100%; margin-top: 10px; padding: 8px 12px; border: 0; border-radius: 999px; background: var(--well); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer; }
+.btn-calor[aria-pressed="true"] { background: var(--chip-ativa-bg); color: var(--chip-ativa-txt); }
+.ficha-overlay { position: fixed; inset: 0; z-index: 1400; background: rgba(15, 23, 42, 0.28); }
+.ficha-overlay[hidden] { display: none; }
+.ficha-card { position: absolute; top: 84px; right: 18px; width: min(360px, calc(100vw - 36px)); max-height: calc(100dvh - 110px); overflow-y: auto; padding: 20px 20px 16px; border-radius: 20px; background: var(--surface-strong); box-shadow: var(--shadow-menu); color: var(--text); }
+.ficha-fechar { position: absolute; top: 12px; right: 12px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.ficha-fechar:hover { background: var(--well); color: var(--text); }
+.ficha-card h2 { margin: 0 36px 0 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.ficha-sub { margin: 2px 0 14px; color: var(--muted); font-size: 12.5px; }
+.ficha-sec { margin-top: 16px; }
+.ficha-sec h3 { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.ficha-total { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.ficha-tipo { display: flex; justify-content: space-between; padding: 5px 0; border-top: 1px solid var(--stroke); font-size: 12.5px; }
+.ficha-ultimo, .ficha-nota { margin: 6px 0 0; color: var(--muted); font-size: 11.5px; }
+.isp-linha { display: grid; grid-template-columns: 1fr auto auto; align-items: baseline; gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--stroke); }
+.isp-nome { font-size: 12px; }
+.isp-linha strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+.isp-var { color: var(--muted); font-size: 10px; white-space: nowrap; }
+.isp-bars { display: flex; grid-column: 1 / -1; align-items: flex-end; gap: 2px; height: 24px; margin-top: 4px; }
+.isp-bars i { flex: 1; min-height: 3px; border-radius: 2px 2px 0 0; background: var(--accent); opacity: 0.45; }
+.isp-bars i:last-child { opacity: 1; }
+.ficha-acoes { display: flex; gap: 8px; margin-top: 18px; }
+.ficha-acoes button { flex: 1; padding: 10px 12px; border: 0; border-radius: 999px; background: var(--well); color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.ficha-acoes button:hover { background: var(--hover); }
+@media (max-width: 860px) {
+  .ficha-card { top: auto; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); left: 10px; width: auto; max-height: 72dvh; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

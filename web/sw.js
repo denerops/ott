@@ -55,6 +55,6 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith("/sw.js")) return;
   const isNavigation = request.mode === "navigate";
-  const isData = /\/data\/[^/]+\.json$/.test(url.pathname);
+  const isData = /\/data\/.+\.json$/.test(url.pathname);
   event.respondWith(isNavigation || isData ? networkFirst(request) : cacheFirst(request));
 });
