@@ -9,6 +9,7 @@
 //!   cargo run --release -- --intervalo 30   # polling continuo a cada 30s
 //!   cargo run --release -- --state SP --fogo-dias 2
 
+use chrono::Datelike;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::path::PathBuf;
@@ -341,6 +342,231 @@ fn adicionar_centroides_fogo(cache: &mut CacheBairros, fogo: &[Alerta]) {
     }
 }
 
+/// Arquivo mensal deduplicado (docs/data/arquivo/AAAA-MM.json): base do
+/// historico consultado pelo app (heatmap 30 dias, ficha do bairro).
+fn atualizar_arquivo(dir: &std::path::Path, alertas: &[Alerta]) {
+    let mut por_mes: std::collections::BTreeMap<String, std::collections::BTreeMap<String, serde_json::Value>> = Default::default();
+    for a in alertas {
+        let Some(data) = &a.data else { continue };
+        if data.len() < 7 || !data.is_ascii() || data.as_bytes().get(4) != Some(&b'-') { continue; }
+        if a.lat.is_none() && a.bairro.is_none() { continue; }
+        let idk = a.postid.clone().unwrap_or_else(|| a.id.as_ref().map(|v| v.to_string()).unwrap_or_default());
+        if idk.is_empty() { continue; }
+        por_mes.entry(data[..7].to_string()).or_default().insert(
+            format!("{}:{}", a.fonte, idk),
+            json!({
+                "id": idk, "fonte": a.fonte, "tipo": a.tipo, "ts": a.data,
+                "bairro": a.bairro, "cidade": a.cidade, "lat": a.lat, "lng": a.lng,
+                "aprox": a.geo_aproximada.unwrap_or(false),
+            }),
+        );
+    }
+    for (mes, novos) in por_mes {
+        let caminho = dir.join("arquivo").join(format!("{mes}.json"));
+        if let Some(pai) = caminho.parent() { let _ = std::fs::create_dir_all(pai); }
+        let mut mapa: std::collections::BTreeMap<String, serde_json::Value> = ler_json::<serde_json::Value>(&caminho)
+            .and_then(|v| v.get("itens").cloned())
+            .and_then(|v| serde_json::from_value::<Vec<serde_json::Value>>(v).ok())
+            .unwrap_or_default()
+            .into_iter()
+            .map(|it| (format!("{}:{}", it.get("fonte").and_then(|v| v.as_str()).unwrap_or(""), it.get("id").and_then(|v| v.as_str()).unwrap_or("")), it))
+            .collect();
+        for (k, v) in novos { mapa.insert(k, v); }
+        let mut itens: Vec<serde_json::Value> = mapa.into_values().collect();
+        itens.sort_by(|x, y| y.get("ts").and_then(|v| v.as_str()).unwrap_or("").cmp(x.get("ts").and_then(|v| v.as_str()).unwrap_or("")));
+        let novo = json!({ "fonte": "Arquivo Radar RJ (coleta continua, dedupe por fonte:id)", "itens": itens });
+        if ler_json::<serde_json::Value>(&caminho).as_ref() != Some(&novo) {
+            salvar_json(&caminho, &novo);
+        }
+    }
+}
+
+const ISP_INDICADORES: [(&str, &str); 6] = [
+    ("roubo_rua", "Roubos de rua"),
+    ("roubo_celular", "Roubo de celular"),
+    ("total_roubos", "Total de roubos"),
+    ("hom_doloso", "Homicídios dolosos"),
+    ("hom_por_interv_policial", "Mortes por intervenção policial"),
+    ("letalidade_violenta", "Letalidade violenta"),
+];
+
+fn csv_campos(linha: &str) -> Vec<String> {
+    linha.split(';').map(|f| f.trim().trim_start_matches('\u{feff}').trim().trim_matches('"').trim().to_string()).collect()
+}
+
+/// ISP-RJ: estatistica mensal oficial por area de delegacia (CISP), agregada
+/// por bairro via arquivo de mapeamento. Baixa os CSVs so quando o mes de
+/// referencia (mes anterior fechado) muda.
+fn atualizar_isp(client: &reqwest::blocking::Client, dir: &std::path::Path) {
+    let caminho = dir.join("isp_bairros.json");
+    let agora = chrono::Utc::now();
+    let (ea, em) = if agora.month() == 1 { (agora.year() - 1, 12) } else { (agora.year(), agora.month() - 1) };
+    let referencia = format!("{ea}-{em:02}");
+    if let Some(atual) = ler_json::<serde_json::Value>(&caminho) {
+        if atual.get("referencia").and_then(|v| v.as_str()) == Some(referencia.as_str()) {
+            println!("ISP em dia ({referencia})");
+            return;
+        }
+    }
+    let baixar = |url: &str, secs: u64| -> Option<String> {
+        match client.get(url).timeout(Duration::from_secs(secs)).send().and_then(|r| r.error_for_status()).and_then(|r| r.text()) {
+            Ok(t) => Some(t),
+            Err(e) => { eprintln!("ISP download {url}: {e}"); None }
+        }
+    };
+    let (Some(base_txt), Some(map_txt)) = (
+        baixar("https://www.ispdados.rj.gov.br/Arquivos/BaseDPEvolucaoMensalCisp.csv", 240),
+        baixar("https://www.ispdados.rj.gov.br/Arquivos/Relacao_RISPxAISPxCISP.csv", 120),
+    ) else { return };
+
+    let mut linhas = base_txt.lines();
+    let cab = csv_campos(linhas.next().unwrap_or(""));
+    let col = |nome: &str| cab.iter().position(|c| c == nome);
+    let (Some(i_cisp), Some(i_mes), Some(i_ano)) = (col("cisp"), col("mes"), col("ano")) else {
+        eprintln!("ISP base: colunas nao encontradas");
+        return;
+    };
+    let ind_idx: Vec<Option<usize>> = ISP_INDICADORES.iter().map(|(c, _)| col(c)).collect();
+
+    let mut por_cisp: std::collections::BTreeMap<String, std::collections::BTreeMap<i64, Vec<i64>>> = Default::default();
+    let mut max_mi = 0i64;
+    for linha in linhas {
+        if linha.trim().is_empty() { continue; }
+        let f = csv_campos(linha);
+        let Some(cisp) = f.get(i_cisp) else { continue };
+        let Some(mes) = f.get(i_mes).and_then(|v| v.parse::<i64>().ok()) else { continue };
+        let Some(ano) = f.get(i_ano).and_then(|v| v.parse::<i64>().ok()) else { continue };
+        let mi = ano * 12 + (mes - 1);
+        max_mi = max_mi.max(mi);
+        let valores: Vec<i64> = ind_idx.iter().map(|idx| idx.and_then(|i| f.get(i)).and_then(|v| v.parse::<f64>().ok()).map(|v| v.round() as i64).unwrap_or(0)).collect();
+        por_cisp.entry(cisp.clone()).or_default().insert(mi, valores);
+    }
+    let min_mi = max_mi - 11;
+
+    let mut linhas2 = map_txt.lines();
+    let cab2 = csv_campos(linhas2.next().unwrap_or(""));
+    let col2 = |nome: &str| cab2.iter().position(|c| c == nome);
+    let (Some(m_cisp), Some(m_unid), Some(m_mun)) = (col2("CISP"), col2("Unidade Territorial"), col2("Município")) else {
+        eprintln!("ISP mapeamento: colunas nao encontradas");
+        return;
+    };
+    let mut por_bairro: std::collections::BTreeMap<String, std::collections::BTreeMap<i64, Vec<i64>>> = Default::default();
+    for linha in linhas2 {
+        if linha.trim().is_empty() { continue; }
+        let f = csv_campos(linha);
+        let (Some(cisp), Some(unid), Some(mun)) = (f.get(m_cisp), f.get(m_unid), f.get(m_mun)) else { continue };
+        let Some(serie) = por_cisp.get(cisp) else { continue };
+        for bairro in unid.split(',') {
+            let bairro = bairro.trim().trim_end_matches(" (parte)").trim();
+            if bairro.is_empty() { continue; }
+            let chave = chave_bairro(mun, bairro);
+            let meses = por_bairro.entry(chave).or_default();
+            for (mi, valores) in serie {
+                if *mi < min_mi { continue; }
+                let e = meses.entry(*mi).or_insert_with(|| vec![0; ISP_INDICADORES.len()]);
+                for (i, v) in valores.iter().enumerate() { e[i] += v; }
+            }
+        }
+    }
+
+    let bairros = por_bairro.into_iter().map(|(chave, meses)| {
+        (chave, json!({ "meses": meses.into_iter().map(|(mi, valores)| json!({ "ano": mi / 12, "mes": mi % 12 + 1, "valores": valores })).collect::<Vec<_>>() }))
+    }).collect::<serde_json::Map<_, _>>();
+    salvar_json(&caminho, &json!({
+        "gerado_em": chrono::Utc::now().to_rfc3339(),
+        "fonte": "ISP-RJ (ispdados.rj.gov.br) — registros mensais por delegacia (CISP), agregados por bairro",
+        "referencia": referencia,
+        "indicadores": ISP_INDICADORES.iter().map(|(c, n)| json!({ "codigo": c, "nome": n })).collect::<Vec<_>>(),
+        "bairros": bairros,
+    }));
+}
+
+fn coletar_pares(v: &serde_json::Value, out: &mut Vec<(f64, f64)>) {
+    if let serde_json::Value::Array(arr) = v {
+        if arr.len() == 2 {
+            if let (Some(x), Some(y)) = (arr[0].as_f64(), arr[1].as_f64()) {
+                out.push((y, x));
+                return;
+            }
+        }
+        for item in arr { coletar_pares(item, out); }
+    }
+}
+
+/// Utilidade publica: alertas meteorologicos vigentes do INMET para o RJ.
+fn atualizar_utilidade(client: &reqwest::blocking::Client, dir: &std::path::Path, cache: &CacheBairros) {
+    let txt = match client.get("https://apiprevmet3.inmet.gov.br/avisos/ativos").send().and_then(|r| r.error_for_status()).and_then(|r| r.text()) {
+        Ok(t) => t,
+        Err(e) => { eprintln!("INMET: {e}"); return; }
+    };
+    let v: serde_json::Value = match serde_json::from_str(&txt) {
+        Ok(v) => v,
+        Err(e) => { eprintln!("INMET parse: {e}"); return; }
+    };
+    let mut alertas = Vec::new();
+    let mut vistos: Vec<String> = Vec::new();
+    for secao in ["hoje", "futuro"] {
+        for a in v.get(secao).and_then(|s| s.as_array()).cloned().unwrap_or_default() {
+            let estados = a.get("estados").and_then(|s| s.as_str()).unwrap_or("");
+            if !estados.split(',').any(|e| e.trim() == "Rio de Janeiro") { continue; }
+            let id = format!("inmet-{}", a.get("id").and_then(|i| i.as_i64()).unwrap_or(0));
+            if vistos.contains(&id) { continue; }
+            vistos.push(id.clone());
+            let municipios: Vec<String> = a.get("municipios").and_then(|m| m.as_str()).unwrap_or("")
+                .split(',')
+                .filter_map(|m| {
+                    let m = m.trim();
+                    let nome = m.split(" - RJ").next()?.trim();
+                    if nome.is_empty() || !m.contains(" - RJ") { None } else { Some(nome.to_string()) }
+                })
+                .collect();
+            // Centroide: media dos pontos do municipio no cache de bairros;
+            // sem cache, media dos vertices do poligono do alerta.
+            let centroide = municipios.iter().find_map(|mun| {
+                let prefixo = format!("{}|", dobrar(mun));
+                let pts: Vec<&BairroInfo> = cache.iter().filter(|(k, _)| k.starts_with(&prefixo)).map(|(_, v)| v).collect();
+                if pts.is_empty() { None } else {
+                    Some((pts.iter().map(|p| p.lat).sum::<f64>() / pts.len() as f64, pts.iter().map(|p| p.lng).sum::<f64>() / pts.len() as f64))
+                }
+            });
+            let poligono = a.get("poligono").and_then(|p| p.as_str()).and_then(|s| serde_json::from_str::<serde_json::Value>(s).ok());
+            let mut pares = Vec::new();
+            if let Some(p) = &poligono { coletar_pares(p, &mut pares); }
+            let centroide = centroide.or_else(|| {
+                if pares.is_empty() { None } else {
+                    Some((pares.iter().map(|p| p.0).sum::<f64>() / pares.len() as f64, pares.iter().map(|p| p.1).sum::<f64>() / pares.len() as f64))
+                }
+            });
+            let riscos = match a.get("riscos") {
+                Some(serde_json::Value::Array(arr)) => arr.iter().filter_map(|r| r.as_str()).collect::<Vec<_>>().join(" "),
+                Some(serde_json::Value::String(s)) => s.clone(),
+                _ => String::new(),
+            };
+            let inicio = a.get("inicio").and_then(|i| i.as_str()).filter(|s| !s.is_empty())
+                .map(|s| s.to_string())
+                .or_else(|| a.get("data_inicio").and_then(|d| d.as_str()).map(|s| s.to_string()));
+            alertas.push(json!({
+                "id": id,
+                "titulo": a.get("descricao").and_then(|d| d.as_str()),
+                "severidade": a.get("severidade").and_then(|s| s.as_str()),
+                "cor": a.get("aviso_cor").and_then(|c| c.as_str()),
+                "detalhes": riscos,
+                "inicio": inicio,
+                "fim": a.get("fim").and_then(|f| f.as_str()).or_else(|| a.get("data_fim").and_then(|d| d.as_str())),
+                "municipios": municipios,
+                "lat": centroide.map(|c| c.0),
+                "lng": centroide.map(|c| c.1),
+            }));
+        }
+    }
+    println!("INMET RJ: {} alertas vigentes", alertas.len());
+    salvar_json(&dir.join("utilidade.json"), &json!({
+        "gerado_em": chrono::Utc::now().to_rfc3339(),
+        "fonte": "INMET (apiprevmet3.inmet.gov.br/avisos/ativos)",
+        "alertas": alertas,
+    }));
+}
+
 fn uma_coleta(args: &Args) {
     let client = cliente();
     let dir = dados_dir();
@@ -372,6 +598,11 @@ fn uma_coleta(args: &Args) {
         "fogo_ocorrencias": fogo.len(),
         "fogo_periodo_dias": args.fogo_dias,
     }));
+    let mut todos_arquivo = fogo.clone();
+    todos_arquivo.extend(ott.iter().cloned());
+    atualizar_arquivo(&dir, &todos_arquivo);
+    atualizar_isp(&client, &dir);
+    atualizar_utilidade(&client, &dir, &cache);
 }
 
 fn main() {
