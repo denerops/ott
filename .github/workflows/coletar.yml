@@ -1,13 +1,13 @@
 name: Coletar e publicar (Pages)
 
-# A cada 5 min (limite do cron do GitHub; pode atrasar em horarios de pico):
+# A cada 20 min (o GitHub atrasa/descarta parte dos disparos em horarios de pico):
 # coleta Rust -> commita docs/data/ -> build Vite/TS -> deploy GitHub Pages.
 # Push em web/** tambem dispara (publica mudancas de UI). Commits feitos com
 # GITHUB_TOKEN nao disparam outros workflows — por isso coleta+deploy ficam
 # no mesmo workflow, em jobs sequenciais.
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/20 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
