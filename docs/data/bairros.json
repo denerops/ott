@@ -145,6 +145,11 @@
       "lat": -22.88555202,
       "lng": -43.28747901
     },
+    "rio de janeiro|guadalupe": {
+      "fonte": "fogo-centroide",
+      "lat": -22.84999622,
+      "lng": -43.37689349
+    },
     "rio de janeiro|imperial de sao cristovao": {
       "fonte": "nominatim",
       "lat": -22.899318,
@@ -241,6 +246,6 @@
       "lng": -43.3152778
     }
   },
-  "gerado_em": "2026-12-28T22:31:32.677556005+00:00",
+  "gerado_em": "2026-12-29T01:08:58.216135707+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }
