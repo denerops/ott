@@ -1,6 +1,6 @@
 {
   "fonte": "Fogo Cruzado (api-service.fogocruzado.org.br)",
-  "gerado_em": "2026-12-30T01:49:43.333713183+00:00",
+  "gerado_em": "2026-12-30T09:11:30.183752041+00:00",
   "ocorrencias": [
     {
       "acao_policial": true,
@@ -17,6 +17,24 @@
       "mais_info": null,
       "postid": null,
       "tipo": "Ação policial",
+      "tipo_codigo": null,
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": false,
+      "bairro": "BRAS DE PINA",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-29T19:00:00.000Z",
+      "endereco": "Quitungo-Guaporé - Brás de Pina, Rio de Janeiro - RJ, 21215-510, Brasil",
+      "evento": null,
+      "fonte": "FogoCruzado",
+      "geo_aproximada": null,
+      "id": "a732e6db-9ce4-48d6-8c68-56700fab72ff",
+      "lat": -22.835,
+      "lng": -43.300278,
+      "mais_info": null,
+      "postid": null,
+      "tipo": "Não identificado",
       "tipo_codigo": null,
       "uf": "RJ"
     },

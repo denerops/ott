@@ -2,6 +2,105 @@
   "fonte": "Arquivo Radar RJ (coleta continua, dedupe por fonte:id)",
   "itens": [
     {
+      "aprox": false,
+      "bairro": "Copacabana",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798610003120",
+      "lat": null,
+      "lng": null,
+      "tipo": "Incêndio",
+      "ts": "2026-12-30T05:53:23.120+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Bancários",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798607704473",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-30T05:15:04.473+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Copacabana",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798607678568",
+      "lat": null,
+      "lng": null,
+      "tipo": "Incêndio",
+      "ts": "2026-12-30T05:14:38.568+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Estácio",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798602653045",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-30T03:50:53.045+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Penha Circular",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798601572268",
+      "lat": -22.8226253,
+      "lng": -43.27368751,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-30T03:32:52.268+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Sepetiba",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798600368537",
+      "lat": null,
+      "lng": null,
+      "tipo": "Manifestação",
+      "ts": "2026-12-30T03:12:48.537+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798599508164",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-30T02:58:28.164+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Anchieta",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798599113017",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-30T02:51:53.017+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Centro",
+      "cidade": "Belford Roxo",
+      "fonte": "OTT360",
+      "id": "post-1798597073856",
+      "lat": -22.75569518,
+      "lng": -43.40391706,
+      "tipo": "Toque de recolher",
+      "ts": "2026-12-30T02:17:53.856+00:00"
+    },
+    {
       "aprox": true,
       "bairro": "Recreio dos Bandeirantes",
       "cidade": "Rio de Janeiro",
@@ -176,6 +275,17 @@
       "lng": -43.3742313,
       "tipo": "Tiroteio",
       "ts": "2026-12-29T19:27:44.270+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "BRAS DE PINA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"a732e6db-9ce4-48d6-8c68-56700fab72ff\"",
+      "lat": -22.835,
+      "lng": -43.300278,
+      "tipo": "Não identificado",
+      "ts": "2026-12-29T19:00:00.000Z"
     },
     {
       "aprox": true,
