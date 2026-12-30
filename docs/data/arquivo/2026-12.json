@@ -3,6 +3,105 @@
   "itens": [
     {
       "aprox": false,
+      "bairro": "Catete",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798670313733",
+      "lat": null,
+      "lng": null,
+      "tipo": "Manifestação",
+      "ts": "2026-12-30T22:38:33.733+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Cachambi",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798669190979",
+      "lat": -22.8897728,
+      "lng": -43.2743347,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-30T22:19:50.979+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Praça Seca",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798667316590",
+      "lat": -22.900063719826846,
+      "lng": -43.3538983674591,
+      "tipo": "Manifestação",
+      "ts": "2026-12-30T21:48:36.590+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798667293729",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-30T21:48:13.729+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798666618980",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-30T21:36:58.980+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Engenho de Dentro",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798664680383",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-30T21:04:40.383+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798664442013",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-30T21:00:42.013+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Penha Circular",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798662314849",
+      "lat": -22.8226253,
+      "lng": -43.27368751,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-30T20:25:14.849+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "ENGENHO DE DENTRO",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"5a9fb492-5d4d-44f7-8a78-4c18c67303c3\"",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Disputa",
+      "ts": "2026-12-30T18:00:00.000Z"
+    },
+    {
+      "aprox": false,
       "bairro": "Não informado",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -396,6 +495,17 @@
       "lng": -43.28747901,
       "tipo": "Carros na contramão",
       "ts": "2026-12-29T16:53:22.886+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "RECREIO DOS BANDEIRANTES",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"998412f3-e143-4acd-9bfb-0f96a3f9d6d0\"",
+      "lat": -23.025771869520675,
+      "lng": -43.477004245933834,
+      "tipo": "Homicidio/Tentativa",
+      "ts": "2026-12-29T16:45:00.000Z"
     },
     {
       "aprox": false,
@@ -1344,6 +1454,17 @@
       "ts": "2026-12-28T16:33:14.131+00:00"
     },
     {
+      "aprox": false,
+      "bairro": "BANGU",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"ea6b8b1f-59b3-45bf-a64b-700645432950\"",
+      "lat": -22.85319795,
+      "lng": -43.47059105,
+      "tipo": "Não identificado",
+      "ts": "2026-12-28T16:30:00.000Z"
+    },
+    {
       "aprox": true,
       "bairro": "Glaucia",
       "cidade": "Belford Roxo",
@@ -1681,6 +1802,17 @@
       "id": "\"0f64a186-608e-42c4-a113-a79f117c7f61\"",
       "lat": -22.8505389,
       "lng": -43.3800135,
+      "tipo": "Disputa",
+      "ts": "2026-12-27T21:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "BANGU",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"9a56a8ae-10b2-4ab9-88c5-06a5bc8d196b\"",
+      "lat": -22.85319795,
+      "lng": -43.47059105,
       "tipo": "Disputa",
       "ts": "2026-12-27T21:00:00.000Z"
     },
