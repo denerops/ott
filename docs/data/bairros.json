@@ -1,5 +1,10 @@
 {
   "bairros": {
+    "belford roxo|centro": {
+      "fonte": "fogo-centroide",
+      "lat": -22.75569518,
+      "lng": -43.40391706
+    },
     "belford roxo|glaucia": {
       "fonte": "nominatim",
       "lat": -22.7562895,
@@ -205,6 +210,11 @@
       "lat": -22.8112771,
       "lng": -43.36253320000001
     },
+    "rio de janeiro|penha": {
+      "fonte": "fogo-centroide",
+      "lat": -22.8450747,
+      "lng": -43.2777553
+    },
     "rio de janeiro|penha circular": {
       "fonte": "fogo-centroide",
       "lat": -22.8226253,
@@ -259,8 +269,13 @@
       "fonte": "fogo-centroide",
       "lat": -22.8627778,
       "lng": -43.3152778
+    },
+    "sao goncalo|bom retiro": {
+      "fonte": "fogo-centroide",
+      "lat": -22.799406822290873,
+      "lng": -42.95947525050964
     }
   },
-  "gerado_em": "2026-12-29T20:52:52.374679935+00:00",
+  "gerado_em": "2026-12-30T01:49:43.333478198+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }

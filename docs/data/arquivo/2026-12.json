@@ -3,6 +3,39 @@
   "itens": [
     {
       "aprox": true,
+      "bairro": "Recreio dos Bandeirantes",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798595103385",
+      "lat": -23.02548162177883,
+      "lng": -43.484056944774785,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-30T01:45:03.385+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Engenho de Dentro",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798594801189",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-30T01:40:01.189+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Pilares",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798587019922",
+      "lat": null,
+      "lng": null,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-29T23:30:19.922+00:00"
+    },
+    {
+      "aprox": true,
       "bairro": "Engenho de Dentro",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -101,6 +134,17 @@
       "ts": "2026-12-29T20:22:59.971+00:00"
     },
     {
+      "aprox": false,
+      "bairro": "PENHA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"1ae41487-e03b-4a61-a4c7-af8f11fe7d47\"",
+      "lat": -22.8450747,
+      "lng": -43.2777553,
+      "tipo": "Ação policial",
+      "ts": "2026-12-29T20:00:00.000Z"
+    },
+    {
       "aprox": true,
       "bairro": "Recreio dos Bandeirantes",
       "cidade": "Rio de Janeiro",
@@ -176,6 +220,17 @@
       "lng": -43.16815060750853,
       "tipo": "Tiroteio",
       "ts": "2026-12-29T17:28:09.947+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "CENTRO",
+      "cidade": "Belford Roxo",
+      "fonte": "FogoCruzado",
+      "id": "\"c558b129-c8dd-4d8a-8dec-a83d69185f63\"",
+      "lat": -22.75569518,
+      "lng": -43.40391706,
+      "tipo": "Ação policial",
+      "ts": "2026-12-29T17:00:00.000Z"
     },
     {
       "aprox": true,
@@ -352,6 +407,17 @@
       "lng": -43.3529536,
       "tipo": "Não identificado",
       "ts": "2026-12-29T13:15:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "BOM RETIRO",
+      "cidade": "São Gonçalo",
+      "fonte": "FogoCruzado",
+      "id": "\"04d09823-b185-41da-b523-44dd5c81f6e3\"",
+      "lat": -22.799406822290873,
+      "lng": -42.95947525050964,
+      "tipo": "Ação policial",
+      "ts": "2026-12-29T13:00:00.000Z"
     },
     {
       "aprox": true,
