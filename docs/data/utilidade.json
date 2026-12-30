@@ -3,8 +3,8 @@
     {
       "cor": "#F80703",
       "detalhes": "Risco à saúde. Temperatura 5ºC acima da média por período maior do que 5 dias. ",
-      "fim": "2026-12-30 23:59",
-      "id": "inmet-56912",
+      "fim": "2027-01-02 23:59",
+      "id": "inmet-56934",
       "inicio": "2026-12-27 08:45",
       "lat": -22.757325517580384,
       "lng": -43.372869539723006,
@@ -107,5 +107,5 @@
     }
   ],
   "fonte": "INMET (apiprevmet3.inmet.gov.br/avisos/ativos)",
-  "gerado_em": "2026-12-30T09:11:32.044338222+00:00"
+  "gerado_em": "2026-12-30T17:11:08.357808133+00:00"
 }

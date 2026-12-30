@@ -160,6 +160,11 @@
       "lat": -22.88555202,
       "lng": -43.28747901
     },
+    "rio de janeiro|freguesia (ilha)": {
+      "fonte": "fogo-centroide",
+      "lat": -22.7876813,
+      "lng": -43.1806226
+    },
     "rio de janeiro|gardenia azul": {
       "fonte": "fogo-centroide",
       "lat": -22.9582037,
@@ -276,6 +281,6 @@
       "lng": -42.95947525050964
     }
   },
-  "gerado_em": "2026-12-30T01:49:43.333478198+00:00",
+  "gerado_em": "2026-12-30T17:11:05.710596910+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }

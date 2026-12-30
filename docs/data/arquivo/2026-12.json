@@ -3,6 +3,28 @@
   "itens": [
     {
       "aprox": false,
+      "bairro": "Não informado",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798648169269",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-30T16:29:29.269+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Jacarepaguá",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798640844265",
+      "lat": -22.9531726,
+      "lng": -43.3715825,
+      "tipo": "Incêndio",
+      "ts": "2026-12-30T14:27:24.265+00:00"
+    },
+    {
+      "aprox": false,
       "bairro": "Copacabana",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -66,6 +88,28 @@
       "lng": null,
       "tipo": "Manifestação",
       "ts": "2026-12-30T03:12:48.537+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "FREGUESIA (ILHA)",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"1e0f2f07-56b7-4eb8-8816-493a37f05183\"",
+      "lat": -22.7876813,
+      "lng": -43.1806226,
+      "tipo": "Disputa",
+      "ts": "2026-12-30T03:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "CORDOVIL",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"c8603587-8ff2-4a46-ab0d-1413dcb0144c\"",
+      "lat": -22.82007088,
+      "lng": -43.29432515,
+      "tipo": "Não identificado",
+      "ts": "2026-12-30T03:00:00.000Z"
     },
     {
       "aprox": true,

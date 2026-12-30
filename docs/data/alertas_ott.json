@@ -2,6 +2,42 @@
   "alertas": [
     {
       "acao_policial": null,
+      "bairro": "Não informado",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-30T16:29:29.269+00:00",
+      "endereco": null,
+      "evento": "30/12/26 13:29",
+      "fonte": "OTT360",
+      "geo_aproximada": null,
+      "id": 237077,
+      "lat": null,
+      "lng": null,
+      "mais_info": "Ponto de recolher shopping nova América fechado\n\nReferência: Del Castilho",
+      "postid": "post-1798648169269",
+      "tipo": "Tiroteio",
+      "tipo_codigo": "0",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
+      "bairro": "Jacarepaguá",
+      "cidade": "Rio de Janeiro",
+      "data": "2026-12-30T14:27:24.265+00:00",
+      "endereco": null,
+      "evento": "30/12/26 11:27",
+      "fonte": "OTT360",
+      "geo_aproximada": true,
+      "id": 237076,
+      "lat": -22.9531726,
+      "lng": -43.3715825,
+      "mais_info": "Fumaça muito preta e densa próximo aos prédios na colônia\n\nReferência: Taquara colonia",
+      "postid": "post-1798640844265",
+      "tipo": "Incêndio",
+      "tipo_codigo": "5",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
       "bairro": "Copacabana",
       "cidade": "Rio de Janeiro",
       "data": "2026-12-30T05:53:23.120+00:00",
@@ -2198,5 +2234,5 @@
     }
   ],
   "fonte": "OTT360 via area_report.php (API do app)",
-  "gerado_em": "2026-12-30T09:11:30.182355823+00:00"
+  "gerado_em": "2026-12-30T17:11:05.708813136+00:00"
 }
