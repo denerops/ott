@@ -2,6 +2,204 @@
   "fonte": "Arquivo Radar RJ (coleta continua, dedupe por fonte:id)",
   "itens": [
     {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798714287905",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T10:51:27.905+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798714039737",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T10:47:19.737+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Cachambi",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798712212966",
+      "lat": -22.8897728,
+      "lng": -43.2743347,
+      "tipo": "Toque de recolher",
+      "ts": "2026-12-31T10:16:52.966+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Todos os Santos",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798712031971",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T10:13:51.971+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798711944348",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T10:12:24.348+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798711924301",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T10:12:04.301+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Parada de Lucas",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798704171514",
+      "lat": null,
+      "lng": null,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T08:02:51.514+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Penha Circular",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798704097091",
+      "lat": -22.8226253,
+      "lng": -43.27368751,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T08:01:37.091+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Glaucia",
+      "cidade": "Belford Roxo",
+      "fonte": "OTT360",
+      "id": "post-1798701183020",
+      "lat": -22.7562895,
+      "lng": -43.3503187,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T07:13:03.020+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Glaucia",
+      "cidade": "Belford Roxo",
+      "fonte": "OTT360",
+      "id": "post-1798699253063",
+      "lat": -22.7562895,
+      "lng": -43.3503187,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T06:40:53.063+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Redentor",
+      "cidade": "Belford Roxo",
+      "fonte": "OTT360",
+      "id": "post-1798696033630",
+      "lat": -22.75999187274115,
+      "lng": -43.36437285916901,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T05:47:13.630+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Penha Circular",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798694693734",
+      "lat": -22.8226253,
+      "lng": -43.27368751,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T05:24:53.734+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Realengo",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798694162787",
+      "lat": -22.86244519,
+      "lng": -43.42516286,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T05:16:02.787+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Realengo",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798693606804",
+      "lat": -22.86244519,
+      "lng": -43.42516286,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T05:06:46.804+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "DEL CASTILHO",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"0c3b5e0d-c8fa-4582-8eb1-64a92784aff9\"",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Não identificado",
+      "ts": "2026-12-31T05:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "Jardim América",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798692622423",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T04:50:22.423+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798690367751",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T04:12:47.751+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798687997982",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T03:33:17.982+00:00"
+    },
+    {
       "aprox": false,
       "bairro": "Freguesia (Jacarepaguá)",
       "cidade": "Rio de Janeiro",
@@ -154,6 +352,17 @@
       "lng": null,
       "tipo": "Toque de recolher",
       "ts": "2026-12-30T23:56:28.818+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "CIDADE DE DEUS",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"f05d26ba-6add-478a-b41c-cd65ca7f88af\"",
+      "lat": -22.9465337,
+      "lng": -43.3697151,
+      "tipo": "Não identificado",
+      "ts": "2026-12-30T23:00:00.000Z"
     },
     {
       "aprox": false,
