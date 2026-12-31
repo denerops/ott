@@ -3,6 +3,204 @@
   "itens": [
     {
       "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798740936903",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T18:15:36.903+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Pilares",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798740628709",
+      "lat": null,
+      "lng": null,
+      "tipo": "Disparos Ouvidos",
+      "ts": "2026-12-31T18:10:28.709+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Jardim América",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798734727228",
+      "lat": null,
+      "lng": null,
+      "tipo": "Carros na contramão",
+      "ts": "2026-12-31T16:32:07.228+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Vigário Geral",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798732823523",
+      "lat": -22.8057759,
+      "lng": -43.3161736,
+      "tipo": "Arrastão",
+      "ts": "2026-12-31T16:00:23.523+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798725939494",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T14:05:39.494+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Osvaldo Cruz",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798725620805",
+      "lat": -22.8753009,
+      "lng": -43.3512881,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T14:00:20.805+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798725617182",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T14:00:17.182+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Cachambi",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798725395664",
+      "lat": -22.8897728,
+      "lng": -43.2743347,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T13:56:35.664+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Engenho de Dentro",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798725390037",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T13:56:30.037+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798721302017",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T12:48:22.017+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798720895839",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T12:41:35.839+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Engenho de Dentro",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798720893056",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T12:41:33.056+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798720784707",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T12:39:44.707+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Jardim Nova Era",
+      "cidade": "Nova Iguaçu",
+      "fonte": "OTT360",
+      "id": "post-1798720721233",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T12:38:41.233+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "CURICICA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"62f83822-bbba-476e-8d51-839b68f085d1\"",
+      "lat": -22.952078593216534,
+      "lng": -43.38462974544325,
+      "tipo": "Homicidio/Tentativa",
+      "ts": "2026-12-31T12:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "CENTRO",
+      "cidade": "Nova Iguaçu",
+      "fonte": "FogoCruzado",
+      "id": "\"afd46564-5426-404c-b9bb-1e243289e8ff\"",
+      "lat": -22.769389992895416,
+      "lng": -43.44764435237188,
+      "tipo": "Tiros a esmo",
+      "ts": "2026-12-31T12:00:00.000Z"
+    },
+    {
+      "aprox": true,
+      "bairro": "Brás de Pina",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798718373876",
+      "lat": -22.835,
+      "lng": -43.300278,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T11:59:33.876+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "ENGENHO DE DENTRO",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"ef762672-f5a1-4261-8ce4-80d747e22307\"",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Disputa",
+      "ts": "2026-12-31T11:00:00.000Z"
+    },
+    {
+      "aprox": true,
       "bairro": "Del Castilho",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -69,6 +267,17 @@
     },
     {
       "aprox": false,
+      "bairro": "INHAUMA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"eef28b7f-159d-4930-8ca3-ab384e5d3b8f\"",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Disputa",
+      "ts": "2026-12-31T08:05:00.000Z"
+    },
+    {
+      "aprox": false,
       "bairro": "Parada de Lucas",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -88,6 +297,17 @@
       "lng": -43.27368751,
       "tipo": "Tiroteio",
       "ts": "2026-12-31T08:01:37.091+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "VIGARIO GERAL",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"1bd06833-f87a-4a63-9f82-5e5aba3fc8e1\"",
+      "lat": -22.8057759,
+      "lng": -43.3161736,
+      "tipo": "Ação policial",
+      "ts": "2026-12-31T08:00:00.000Z"
     },
     {
       "aprox": true,
@@ -110,6 +330,17 @@
       "lng": -43.3503187,
       "tipo": "Tiroteio",
       "ts": "2026-12-31T06:40:53.063+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "ENGENHO DE DENTRO",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"6a5b1d3a-4caa-451d-b400-1d72b6b53384\"",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Disputa",
+      "ts": "2026-12-31T06:00:00.000Z"
     },
     {
       "aprox": true,
@@ -163,7 +394,7 @@
       "id": "\"0c3b5e0d-c8fa-4582-8eb1-64a92784aff9\"",
       "lat": -22.8807534,
       "lng": -43.2786469,
-      "tipo": "Não identificado",
+      "tipo": "Disputa",
       "ts": "2026-12-31T05:00:00.000Z"
     },
     {
@@ -277,6 +508,17 @@
       "ts": "2026-12-31T02:50:40.262+00:00"
     },
     {
+      "aprox": false,
+      "bairro": "PENHA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"136fe780-e745-47a9-bf12-46158ae18e20\"",
+      "lat": -22.8440326,
+      "lng": -43.2894435,
+      "tipo": "Não identificado",
+      "ts": "2026-12-31T02:17:00.000Z"
+    },
+    {
       "aprox": true,
       "bairro": "Pavuna",
       "cidade": "Rio de Janeiro",
@@ -344,6 +586,17 @@
     },
     {
       "aprox": false,
+      "bairro": "CORDOVIL",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"d913a069-b92c-4975-80af-97b479087193\"",
+      "lat": -22.8242889,
+      "lng": -43.2967758,
+      "tipo": "Não identificado",
+      "ts": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "aprox": false,
       "bairro": "Engenho Novo",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -352,6 +605,17 @@
       "lng": null,
       "tipo": "Toque de recolher",
       "ts": "2026-12-30T23:56:28.818+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "GRAJAU",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"cd81ba69-f8f2-4f18-8878-edef5bc383ef\"",
+      "lat": -22.9237145,
+      "lng": -43.2584667,
+      "tipo": "Tentativa/Roubo",
+      "ts": "2026-12-30T23:00:00.000Z"
     },
     {
       "aprox": false,
@@ -1663,13 +1927,13 @@
       "ts": "2026-12-28T19:43:01.346+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Vigário Geral",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798486343308",
-      "lat": null,
-      "lng": null,
+      "lat": -22.8057759,
+      "lng": -43.3161736,
       "tipo": "Manifestação",
       "ts": "2026-12-28T19:32:23.308+00:00"
     },

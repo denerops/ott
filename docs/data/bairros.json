@@ -75,6 +75,11 @@
       "lat": -22.970861152010865,
       "lng": -43.04586707250184
     },
+    "nova iguacu|centro": {
+      "fonte": "fogo-centroide",
+      "lat": -22.769389992895416,
+      "lng": -43.44764435237188
+    },
     "nova iguacu|nova era": {
       "fonte": "fogo-centroide",
       "lat": -22.76800892116052,
@@ -169,6 +174,11 @@
       "fonte": "fogo-centroide",
       "lat": -22.9582037,
       "lng": -43.3529536
+    },
+    "rio de janeiro|grajau": {
+      "fonte": "fogo-centroide",
+      "lat": -22.9237145,
+      "lng": -43.2584667
     },
     "rio de janeiro|guadalupe": {
       "fonte": "fogo-centroide",
@@ -280,6 +290,11 @@
       "lat": -22.8627778,
       "lng": -43.3152778
     },
+    "rio de janeiro|vigario geral": {
+      "fonte": "fogo-centroide",
+      "lat": -22.8057759,
+      "lng": -43.3161736
+    },
     "sao goncalo|bom retiro": {
       "fonte": "fogo-centroide",
       "lat": -22.799406822290873,
@@ -291,6 +306,6 @@
       "lng": -43.02685063
     }
   },
-  "gerado_em": "2026-12-31T03:32:55.725130668+00:00",
+  "gerado_em": "2026-12-31T19:01:18.098833387+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }
