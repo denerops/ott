@@ -3,6 +3,160 @@
   "itens": [
     {
       "aprox": false,
+      "bairro": "Freguesia (Jacarepaguá)",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798687860433",
+      "lat": null,
+      "lng": null,
+      "tipo": "Carros na contramão",
+      "ts": "2026-12-31T03:31:00.433+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Vicente de Carvalho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798687712850",
+      "lat": -22.8627778,
+      "lng": -43.3152778,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T03:28:32.850+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Bangu",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798687343512",
+      "lat": -22.872247661317765,
+      "lng": -43.47332033194769,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T03:22:23.512+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Paciência",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798686377709",
+      "lat": null,
+      "lng": null,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T03:06:17.709+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Maré",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798685904151",
+      "lat": -22.868292,
+      "lng": -43.2376563,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T02:58:24.151+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Bangu",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798685542154",
+      "lat": -22.872247661317765,
+      "lng": -43.47332033194769,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T02:52:22.154+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Paciência",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798685440262",
+      "lat": null,
+      "lng": null,
+      "tipo": "Manifestação",
+      "ts": "2026-12-31T02:50:40.262+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Pavuna",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798683205063",
+      "lat": -22.8112771,
+      "lng": -43.36253320000001,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T02:13:25.063+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Benfica",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798683160003",
+      "lat": -22.8922965,
+      "lng": -43.240341,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T02:12:40.003+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Complexo do Alemão",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798681703659",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T01:48:23.659+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Cordovil",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798681246062",
+      "lat": -22.82650326,
+      "lng": -43.29951507,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T01:40:46.062+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Bangu",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798678152673",
+      "lat": -22.872247661317765,
+      "lng": -43.47332033194769,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T00:49:12.673+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Jacarepaguá",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798675592918",
+      "lat": -22.9531726,
+      "lng": -43.3715825,
+      "tipo": "Tiroteio",
+      "ts": "2026-12-31T00:06:32.918+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Engenho Novo",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798674988818",
+      "lat": null,
+      "lng": null,
+      "tipo": "Toque de recolher",
+      "ts": "2026-12-30T23:56:28.818+00:00"
+    },
+    {
+      "aprox": false,
       "bairro": "Catete",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -91,6 +245,17 @@
     },
     {
       "aprox": false,
+      "bairro": "OSVALDO CRUZ",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"021a39e9-f68a-4a8e-90dc-ea4c8be37fc5\"",
+      "lat": -22.8753009,
+      "lng": -43.3512881,
+      "tipo": "Homicidio/Tentativa",
+      "ts": "2026-12-30T20:00:00.000Z"
+    },
+    {
+      "aprox": false,
       "bairro": "ENGENHO DE DENTRO",
       "cidade": "Rio de Janeiro",
       "fonte": "FogoCruzado",
@@ -110,6 +275,17 @@
       "lng": null,
       "tipo": "Tiroteio",
       "ts": "2026-12-30T16:29:29.269+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "SALGUEIRO",
+      "cidade": "São Gonçalo",
+      "fonte": "FogoCruzado",
+      "id": "\"c5e17cca-d880-4859-b38d-f88ae506775f\"",
+      "lat": -22.78466913,
+      "lng": -43.02685063,
+      "tipo": "Não identificado",
+      "ts": "2026-12-30T16:20:00.000Z"
     },
     {
       "aprox": true,
@@ -615,6 +791,17 @@
       "lat": -22.835,
       "lng": -43.300278,
       "tipo": "Não identificado",
+      "ts": "2026-12-29T15:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "ENGENHO DE DENTRO",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"f2da1224-90ea-429f-9530-239a6774e8d1\"",
+      "lat": -22.8939154,
+      "lng": -43.2954699,
+      "tipo": "Tentativa/Roubo",
       "ts": "2026-12-29T15:00:00.000Z"
     },
     {
