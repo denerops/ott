@@ -62902,7 +62902,7 @@
     }
   },
   "fonte": "ISP-RJ (ispdados.rj.gov.br) — registros mensais por delegacia (CISP), agregados por bairro",
-  "gerado_em": "2026-12-29T16:01:54.345188+00:00",
+  "gerado_em": "2027-01-01T00:50:16.429063302+00:00",
   "indicadores": [
     {
       "codigo": "roubo_rua",
@@ -62929,5 +62929,5 @@
       "nome": "Letalidade violenta"
     }
   ],
-  "referencia": "2026-11"
+  "referencia": "2026-12"
 }

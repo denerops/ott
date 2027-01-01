@@ -15,6 +15,11 @@
       "lat": -22.75999187274115,
       "lng": -43.36437285916901
     },
+    "belford roxo|santa tereza": {
+      "fonte": "fogo-centroide",
+      "lat": -22.752913,
+      "lng": -43.3547544
+    },
     "duque de caxias|gramacho": {
       "fonte": "fogo-centroide",
       "lat": -22.7523096,
@@ -306,6 +311,6 @@
       "lng": -43.02685063
     }
   },
-  "gerado_em": "2026-12-31T19:01:18.098833387+00:00",
+  "gerado_em": "2027-01-01T00:50:09.031568172+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }

@@ -2,6 +2,61 @@
   "fonte": "Arquivo Radar RJ (coleta continua, dedupe por fonte:id)",
   "itens": [
     {
+      "aprox": false,
+      "bairro": "Santíssimo",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798760030063",
+      "lat": null,
+      "lng": null,
+      "tipo": "Manifestação",
+      "ts": "2026-12-31T23:33:50.063+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Méier",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798759225639",
+      "lat": null,
+      "lng": null,
+      "tipo": "Disparos ouvidos",
+      "ts": "2026-12-31T23:20:25.639+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Jardim Gláucia",
+      "cidade": "Belford Roxo",
+      "fonte": "OTT360",
+      "id": "post-1798755750345",
+      "lat": null,
+      "lng": null,
+      "tipo": "Manifestação",
+      "ts": "2026-12-31T22:22:30.345+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Irajá",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798752139623",
+      "lat": null,
+      "lng": null,
+      "tipo": "Incêndio",
+      "ts": "2026-12-31T21:22:19.623+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Colégio",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798751974141",
+      "lat": null,
+      "lng": null,
+      "tipo": "Incêndio",
+      "ts": "2026-12-31T21:19:34.141+00:00"
+    },
+    {
       "aprox": true,
       "bairro": "Inhaúma",
       "cidade": "Rio de Janeiro",
@@ -44,6 +99,17 @@
       "lng": -43.3161736,
       "tipo": "Arrastão",
       "ts": "2026-12-31T16:00:23.523+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "INHAUMA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"c8cbcfd9-4521-44e5-9770-3dfdb19cbe82\"",
+      "lat": -22.88066040973263,
+      "lng": -43.28347470901689,
+      "tipo": "Ação policial",
+      "ts": "2026-12-31T15:00:00.000Z"
     },
     {
       "aprox": true,
@@ -157,12 +223,12 @@
     },
     {
       "aprox": false,
-      "bairro": "CURICICA",
+      "bairro": "JACAREPAGUA",
       "cidade": "Rio de Janeiro",
       "fonte": "FogoCruzado",
       "id": "\"62f83822-bbba-476e-8d51-839b68f085d1\"",
-      "lat": -22.952078593216534,
-      "lng": -43.38462974544325,
+      "lat": -22.9337331,
+      "lng": -43.3927774,
       "tipo": "Homicidio/Tentativa",
       "ts": "2026-12-31T12:00:00.000Z"
     },
@@ -593,6 +659,17 @@
       "lat": -22.8242889,
       "lng": -43.2967758,
       "tipo": "Não identificado",
+      "ts": "2026-12-31T00:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "SANTA TEREZA",
+      "cidade": "Belford Roxo",
+      "fonte": "FogoCruzado",
+      "id": "\"e864bd45-5c50-48df-b184-63ed7eb71978\"",
+      "lat": -22.752913,
+      "lng": -43.3547544,
+      "tipo": "Disputa",
       "ts": "2026-12-31T00:00:00.000Z"
     },
     {
