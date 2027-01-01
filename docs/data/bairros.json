@@ -45,6 +45,11 @@
       "lat": -22.883551415347565,
       "lng": -43.818262905081816
     },
+    "itaguai|mazomba": {
+      "fonte": "fogo-centroide",
+      "lat": -22.834276891224377,
+      "lng": -43.84591780229665
+    },
     "itaguai|ni": {
       "fonte": "fogo-centroide",
       "lat": -22.8631923,
@@ -54,6 +59,11 @@
       "fonte": "fogo-centroide",
       "lat": -22.64346694615855,
       "lng": -43.63258527143305
+    },
+    "japeri|dos eucaliptos": {
+      "fonte": "fogo-centroide",
+      "lat": -22.6712043,
+      "lng": -43.6058736
     },
     "japeri|guandu": {
       "fonte": "fogo-centroide",
@@ -139,6 +149,11 @@
       "fonte": "fogo-centroide",
       "lat": -22.9465337,
       "lng": -43.3697151
+    },
+    "rio de janeiro|complexo do alemao": {
+      "fonte": "fogo-centroide",
+      "lat": -22.8600123,
+      "lng": -43.2797492
     },
     "rio de janeiro|cordovil": {
       "fonte": "fogo-centroide",
@@ -240,6 +255,11 @@
       "lat": -22.8753009,
       "lng": -43.3512881
     },
+    "rio de janeiro|parada de lucas": {
+      "fonte": "fogo-centroide",
+      "lat": -22.8171293,
+      "lng": -43.3034706
+    },
     "rio de janeiro|pavuna": {
       "fonte": "fogo-centroide",
       "lat": -22.8112771,
@@ -257,7 +277,7 @@
     },
     "rio de janeiro|pilares": {
       "fonte": "fogo-centroide",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567
     },
     "rio de janeiro|praca seca": {
@@ -331,6 +351,6 @@
       "lng": -43.33556557301636
     }
   },
-  "gerado_em": "2027-01-01T16:35:50.997283432+00:00",
+  "gerado_em": "2027-01-01T22:28:24.324070131+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }

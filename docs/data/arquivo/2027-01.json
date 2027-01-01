@@ -3,6 +3,127 @@
   "itens": [
     {
       "aprox": true,
+      "bairro": "Cachambi",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798839018856",
+      "lat": -22.8897728,
+      "lng": -43.2743347,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T21:30:18.856+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Parada de Lucas",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798838950034",
+      "lat": -22.8171293,
+      "lng": -43.3034706,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T21:29:10.034+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798834414712",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T20:13:34.712+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Vicente de Carvalho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798833660443",
+      "lat": -22.8627778,
+      "lng": -43.3152778,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T20:01:00.443+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Parada de Lucas",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798830520039",
+      "lat": -22.8171293,
+      "lng": -43.3034706,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T19:08:40.039+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Bonsucesso",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798828666790",
+      "lat": null,
+      "lng": null,
+      "tipo": "Operação Policial",
+      "ts": "2027-01-01T18:37:46.790+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Recreio dos Bandeirantes",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798828333916",
+      "lat": -23.02548162177883,
+      "lng": -43.484056944774785,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T18:32:13.916+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798826424268",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T18:00:24.268+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798825900141",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Operação Policial",
+      "ts": "2027-01-01T17:51:40.141+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798825426410",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T17:43:46.410+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Inhaúma",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798823277023",
+      "lat": -22.8806036,
+      "lng": -43.2818413,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T17:07:57.023+00:00"
+    },
+    {
+      "aprox": true,
       "bairro": "Taquara",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -25,6 +146,17 @@
     },
     {
       "aprox": false,
+      "bairro": "PARADA DE LUCAS",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"df3dcd0d-c059-4232-8831-175e0623399e\"",
+      "lat": -22.8171293,
+      "lng": -43.3034706,
+      "tipo": "Não identificado",
+      "ts": "2027-01-01T16:08:00.000Z"
+    },
+    {
+      "aprox": false,
       "bairro": "Engenho da Rainha",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -33,6 +165,17 @@
       "lng": null,
       "tipo": "Tiroteio",
       "ts": "2027-01-01T14:11:06.716+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "COMPLEXO DO ALEMAO",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"596213c2-8bfb-4317-a74e-db5d625ff741\"",
+      "lat": -22.8600123,
+      "lng": -43.2797492,
+      "tipo": "Ação policial",
+      "ts": "2027-01-01T14:00:00.000Z"
     },
     {
       "aprox": true,
@@ -55,6 +198,17 @@
       "lng": null,
       "tipo": "Disparos ouvidos",
       "ts": "2027-01-01T11:31:35.439+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "ENGENHO DE DENTRO",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"db0cc11e-dfa3-425b-9cc2-77106bf1c6f9\"",
+      "lat": -22.88555202,
+      "lng": -43.28747901,
+      "tipo": "Disputa",
+      "ts": "2027-01-01T10:40:00.000Z"
     },
     {
       "aprox": true,
@@ -123,12 +277,45 @@
       "ts": "2027-01-01T05:26:28.264+00:00"
     },
     {
+      "aprox": false,
+      "bairro": "GRAJAU",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"e39acd27-900e-4b5c-8d3f-d3b353641d90\"",
+      "lat": -22.922844106167407,
+      "lng": -43.26299875566382,
+      "tipo": "Não identificado",
+      "ts": "2027-01-01T05:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "PAVUNA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"3d72706b-a590-4d69-9e0a-574f06083f1c\"",
+      "lat": -22.811297409392175,
+      "lng": -43.3646724269195,
+      "tipo": "Não identificado",
+      "ts": "2027-01-01T04:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "PENHA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"808b707d-a1a5-4044-9be2-359a5027e1df\"",
+      "lat": -22.8462995,
+      "lng": -43.2798028,
+      "tipo": "Disputa",
+      "ts": "2027-01-01T03:00:00.000Z"
+    },
+    {
       "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798770992980",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567,
       "tipo": "Tiroteio",
       "ts": "2027-01-01T02:36:32.980+00:00"
@@ -157,6 +344,17 @@
     },
     {
       "aprox": false,
+      "bairro": "CURICICA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"9d4f29f7-74fb-45f1-9856-d7c39c6a5b4f\"",
+      "lat": -22.95199955761837,
+      "lng": -43.38535930603446,
+      "tipo": "Tiros a esmo",
+      "ts": "2027-01-01T00:05:00.000Z"
+    },
+    {
+      "aprox": false,
       "bairro": "PARQUE ARARUAMA",
       "cidade": "São João de Meriti",
       "fonte": "FogoCruzado",
@@ -165,6 +363,17 @@
       "lng": -43.33556557301636,
       "tipo": "Tiros a esmo",
       "ts": "2027-01-01T00:03:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "MAZOMBA",
+      "cidade": "Itaguaí",
+      "fonte": "FogoCruzado",
+      "id": "\"a912139c-502e-4670-b5b9-a7fc8722fec4\"",
+      "lat": -22.834276891224377,
+      "lng": -43.84591780229665,
+      "tipo": "Homicidio/Tentativa",
+      "ts": "2027-01-01T00:00:00.000Z"
     }
   ]
 }

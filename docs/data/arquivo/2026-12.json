@@ -47,6 +47,17 @@
     },
     {
       "aprox": false,
+      "bairro": "DOS EUCALIPTOS",
+      "cidade": "Japeri",
+      "fonte": "FogoCruzado",
+      "id": "\"b6ce3838-1d93-422e-8f56-e33a9b7c66ba\"",
+      "lat": -22.6712043,
+      "lng": -43.6058736,
+      "tipo": "Ação policial",
+      "ts": "2026-12-31T22:00:00.000Z"
+    },
+    {
+      "aprox": false,
       "bairro": "Irajá",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -84,7 +95,7 @@
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798740628709",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567,
       "tipo": "Disparos Ouvidos",
       "ts": "2026-12-31T18:10:28.709+00:00"
@@ -119,7 +130,7 @@
       "id": "\"c8cbcfd9-4521-44e5-9770-3dfdb19cbe82\"",
       "lat": -22.88066040973263,
       "lng": -43.28347470901689,
-      "tipo": "Ação policial",
+      "tipo": "Disputa",
       "ts": "2026-12-31T15:00:00.000Z"
     },
     {
@@ -354,13 +365,13 @@
       "ts": "2026-12-31T08:05:00.000Z"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Parada de Lucas",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798704171514",
-      "lat": null,
-      "lng": null,
+      "lat": -22.8171293,
+      "lng": -43.3034706,
       "tipo": "Disparos ouvidos",
       "ts": "2026-12-31T08:02:51.514+00:00"
     },
@@ -618,13 +629,13 @@
       "ts": "2026-12-31T02:12:40.003+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Complexo do Alemão",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798681703659",
-      "lat": null,
-      "lng": null,
+      "lat": -22.8600123,
+      "lng": -43.2797492,
       "tipo": "Tiroteio",
       "ts": "2026-12-31T01:48:23.659+00:00"
     },
@@ -1008,7 +1019,7 @@
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798587019922",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567,
       "tipo": "Disparos ouvidos",
       "ts": "2026-12-29T23:30:19.922+00:00"
@@ -1074,7 +1085,7 @@
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798580553675",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567,
       "tipo": "Manifestação",
       "ts": "2026-12-29T21:42:33.675+00:00"
@@ -1580,7 +1591,7 @@
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798521194785",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567,
       "tipo": "Disparos ouvidos",
       "ts": "2026-12-29T05:13:14.785+00:00"
@@ -1613,7 +1624,7 @@
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798520494268",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567,
       "tipo": "Tiroteio",
       "ts": "2026-12-29T05:01:34.268+00:00"
@@ -1624,7 +1635,7 @@
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798520179633",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567,
       "tipo": "Disparos Ouvidos",
       "ts": "2026-12-29T04:56:19.633+00:00"
@@ -2042,7 +2053,7 @@
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798485705720",
-      "lat": -22.876395968628522,
+      "lat": -22.87639596862852,
       "lng": -43.29773299940567,
       "tipo": "Tiroteio",
       "ts": "2026-12-28T19:21:45.720+00:00"
