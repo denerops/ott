@@ -1,0 +1,49 @@
+{
+  "fonte": "Arquivo Radar RJ (coleta continua, dedupe por fonte:id)",
+  "itens": [
+    {
+      "aprox": true,
+      "bairro": "Lins de Vasconcelos",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798781650630",
+      "lat": -22.9140512,
+      "lng": -43.2843528,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T05:34:10.630+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Taquara",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798781188264",
+      "lat": -22.9229954,
+      "lng": -43.3742313,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T05:26:28.264+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Pilares",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798770992980",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T02:36:32.980+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Irajá",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798764822282",
+      "lat": null,
+      "lng": null,
+      "tipo": "Perseguição Policial",
+      "ts": "2027-01-01T00:53:42.282+00:00"
+    }
+  ]
+}
