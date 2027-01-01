@@ -45,6 +45,11 @@
       "lat": -22.883551415347565,
       "lng": -43.818262905081816
     },
+    "itaguai|ni": {
+      "fonte": "fogo-centroide",
+      "lat": -22.8631923,
+      "lng": -43.7779091
+    },
     "japeri|centro de japeri": {
       "fonte": "fogo-centroide",
       "lat": -22.64346694615855,
@@ -220,6 +225,11 @@
       "lat": -22.86285092,
       "lng": -43.32736504288331
     },
+    "rio de janeiro|maracana": {
+      "fonte": "fogo-centroide",
+      "lat": -22.9123598,
+      "lng": -43.2265474
+    },
     "rio de janeiro|mare": {
       "fonte": "fogo-centroide",
       "lat": -22.868292,
@@ -244,6 +254,11 @@
       "fonte": "fogo-centroide",
       "lat": -22.8226253,
       "lng": -43.27368751
+    },
+    "rio de janeiro|pilares": {
+      "fonte": "fogo-centroide",
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567
     },
     "rio de janeiro|praca seca": {
       "fonte": "fogo-centroide",
@@ -309,8 +324,13 @@
       "fonte": "fogo-centroide",
       "lat": -22.78466913,
       "lng": -43.02685063
+    },
+    "sao joao de meriti|parque araruama": {
+      "fonte": "fogo-centroide",
+      "lat": -22.79963628659185,
+      "lng": -43.33556557301636
     }
   },
-  "gerado_em": "2027-01-01T00:50:09.031568172+00:00",
+  "gerado_em": "2027-01-01T16:35:50.997283432+00:00",
   "nota": "Centroide aproximado por bairro+municipio p/ plotar alertas OTT no mapa. Fontes: fogo-centroide (mediana das ocorrencias), nominatim (geocoder OSM)."
 }

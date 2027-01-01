@@ -3,6 +3,17 @@
   "itens": [
     {
       "aprox": false,
+      "bairro": "PILARES",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"559e41a0-31e0-4a34-a97f-e530727acb14\"",
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
+      "tipo": "Não identificado",
+      "ts": "2026-12-31T23:38:00.000Z"
+    },
+    {
+      "aprox": false,
       "bairro": "Santíssimo",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -68,13 +79,13 @@
       "ts": "2026-12-31T18:15:36.903+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798740628709",
-      "lat": null,
-      "lng": null,
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
       "tipo": "Disparos Ouvidos",
       "ts": "2026-12-31T18:10:28.709+00:00"
     },
@@ -685,17 +696,6 @@
     },
     {
       "aprox": false,
-      "bairro": "GRAJAU",
-      "cidade": "Rio de Janeiro",
-      "fonte": "FogoCruzado",
-      "id": "\"cd81ba69-f8f2-4f18-8878-edef5bc383ef\"",
-      "lat": -22.9237145,
-      "lng": -43.2584667,
-      "tipo": "Tentativa/Roubo",
-      "ts": "2026-12-30T23:00:00.000Z"
-    },
-    {
-      "aprox": false,
       "bairro": "CIDADE DE DEUS",
       "cidade": "Rio de Janeiro",
       "fonte": "FogoCruzado",
@@ -814,6 +814,17 @@
       "lng": -43.28747901,
       "tipo": "Disputa",
       "ts": "2026-12-30T18:00:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "GRAJAU",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"cd81ba69-f8f2-4f18-8878-edef5bc383ef\"",
+      "lat": -22.9182082,
+      "lng": -43.2665723,
+      "tipo": "Tentativa/Roubo",
+      "ts": "2026-12-30T17:44:00.000Z"
     },
     {
       "aprox": false,
@@ -992,13 +1003,13 @@
       "ts": "2026-12-30T01:40:01.189+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798587019922",
-      "lat": null,
-      "lng": null,
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
       "tipo": "Disparos ouvidos",
       "ts": "2026-12-29T23:30:19.922+00:00"
     },
@@ -1058,13 +1069,13 @@
       "ts": "2026-12-29T21:44:26.873+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798580553675",
-      "lat": null,
-      "lng": null,
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
       "tipo": "Manifestação",
       "ts": "2026-12-29T21:42:33.675+00:00"
     },
@@ -1311,13 +1322,13 @@
       "ts": "2026-12-29T15:22:32.656+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Maracanã",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798556754732",
-      "lat": null,
-      "lng": null,
+      "lat": -22.9123598,
+      "lng": -43.2265474,
       "tipo": "Disparos ouvidos",
       "ts": "2026-12-29T15:05:54.732+00:00"
     },
@@ -1564,13 +1575,13 @@
       "ts": "2026-12-29T05:15:35.048+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798521194785",
-      "lat": null,
-      "lng": null,
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
       "tipo": "Disparos ouvidos",
       "ts": "2026-12-29T05:13:14.785+00:00"
     },
@@ -1597,24 +1608,24 @@
       "ts": "2026-12-29T05:02:16.147+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798520494268",
-      "lat": null,
-      "lng": null,
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
       "tipo": "Tiroteio",
       "ts": "2026-12-29T05:01:34.268+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798520179633",
-      "lat": null,
-      "lng": null,
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
       "tipo": "Disparos Ouvidos",
       "ts": "2026-12-29T04:56:19.633+00:00"
     },
@@ -2026,13 +2037,13 @@
       "ts": "2026-12-28T19:25:04.654+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798485705720",
-      "lat": null,
-      "lng": null,
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
       "tipo": "Tiroteio",
       "ts": "2026-12-28T19:21:45.720+00:00"
     },

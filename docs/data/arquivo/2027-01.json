@@ -3,6 +3,105 @@
   "itens": [
     {
       "aprox": true,
+      "bairro": "Taquara",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798820924990",
+      "lat": -22.9229954,
+      "lng": -43.3742313,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T16:28:44.990+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Penha",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798819713375",
+      "lat": -22.8450747,
+      "lng": -43.2777553,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T16:08:33.375+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Engenho da Rainha",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798812666716",
+      "lat": null,
+      "lng": null,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T14:11:06.716+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798810646431",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T13:37:26.431+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Ramos",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798803095439",
+      "lat": null,
+      "lng": null,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T11:31:35.439+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Lins de Vasconcelos",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798799946759",
+      "lat": -22.9140512,
+      "lng": -43.2843528,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T10:39:06.759+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Taquara",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798798659061",
+      "lat": -22.9229954,
+      "lng": -43.3742313,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T10:17:39.061+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "MARACANA",
+      "cidade": "Rio de Janeiro",
+      "fonte": "FogoCruzado",
+      "id": "\"7058fd83-aa54-4838-b80c-c88e02f9b208\"",
+      "lat": -22.9123598,
+      "lng": -43.2265474,
+      "tipo": "Não identificado",
+      "ts": "2027-01-01T09:30:00.000Z"
+    },
+    {
+      "aprox": false,
+      "bairro": "Vila da Penha",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798793079279",
+      "lat": null,
+      "lng": null,
+      "tipo": "Toque de recolher",
+      "ts": "2027-01-01T08:44:39.279+00:00"
+    },
+    {
+      "aprox": true,
       "bairro": "Lins de Vasconcelos",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
@@ -24,15 +123,26 @@
       "ts": "2027-01-01T05:26:28.264+00:00"
     },
     {
-      "aprox": false,
+      "aprox": true,
       "bairro": "Pilares",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
       "id": "post-1798770992980",
-      "lat": null,
-      "lng": null,
+      "lat": -22.876395968628522,
+      "lng": -43.29773299940567,
       "tipo": "Tiroteio",
       "ts": "2027-01-01T02:36:32.980+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "NI",
+      "cidade": "Itaguaí",
+      "fonte": "FogoCruzado",
+      "id": "\"2200c73d-46a4-485a-b7d4-bc4de285b2ec\"",
+      "lat": -22.8631923,
+      "lng": -43.7779091,
+      "tipo": "Não identificado",
+      "ts": "2027-01-01T01:22:00.000Z"
     },
     {
       "aprox": false,
@@ -44,6 +154,17 @@
       "lng": null,
       "tipo": "Perseguição Policial",
       "ts": "2027-01-01T00:53:42.282+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "PARQUE ARARUAMA",
+      "cidade": "São João de Meriti",
+      "fonte": "FogoCruzado",
+      "id": "\"8bd047c6-81e7-465b-b48e-c0324d6f891d\"",
+      "lat": -22.79963628659185,
+      "lng": -43.33556557301636,
+      "tipo": "Tiros a esmo",
+      "ts": "2027-01-01T00:03:00.000Z"
     }
   ]
 }
