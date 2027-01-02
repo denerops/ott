@@ -3,6 +3,116 @@
   "itens": [
     {
       "aprox": true,
+      "bairro": "Bangu",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798857983536",
+      "lat": -22.872247661317765,
+      "lng": -43.47332033194769,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-02T02:46:23.536+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Rio Comprido",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798855840808",
+      "lat": null,
+      "lng": null,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-02T02:10:40.808+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Pilares",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798851029869",
+      "lat": -22.87639596862852,
+      "lng": -43.29773299940567,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-02T00:50:29.869+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Guadalupe",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798849201807",
+      "lat": -22.84999622,
+      "lng": -43.37689349,
+      "tipo": "Arrastão",
+      "ts": "2027-01-02T00:20:01.807+00:00"
+    },
+    {
+      "aprox": false,
+      "bairro": "Ramos",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798849067055",
+      "lat": null,
+      "lng": null,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-02T00:17:47.055+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Taquara",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798848859841",
+      "lat": -22.9229954,
+      "lng": -43.3742313,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-02T00:14:19.841+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Taquara",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798848698093",
+      "lat": -22.9229954,
+      "lng": -43.3742313,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-02T00:11:38.093+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798848017849",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Toque de recolher",
+      "ts": "2027-01-02T00:00:17.849+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Taquara",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798847004257",
+      "lat": -22.9229954,
+      "lng": -43.3742313,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-01T23:43:24.257+00:00"
+    },
+    {
+      "aprox": true,
+      "bairro": "Del Castilho",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798844982785",
+      "lat": -22.8807534,
+      "lng": -43.2786469,
+      "tipo": "Tiroteio",
+      "ts": "2027-01-01T23:09:42.785+00:00"
+    },
+    {
+      "aprox": true,
       "bairro": "Cachambi",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",
