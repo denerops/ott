@@ -3,6 +3,17 @@
   "itens": [
     {
       "aprox": true,
+      "bairro": "Pilares",
+      "cidade": "Rio de Janeiro",
+      "fonte": "OTT360",
+      "id": "post-1798863040975",
+      "lat": -22.87639596862852,
+      "lng": -43.29773299940567,
+      "tipo": "Disparos ouvidos",
+      "ts": "2027-01-02T04:10:40.975+00:00"
+    },
+    {
+      "aprox": true,
       "bairro": "Bangu",
       "cidade": "Rio de Janeiro",
       "fonte": "OTT360",

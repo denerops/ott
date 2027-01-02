@@ -2,6 +2,24 @@
   "alertas": [
     {
       "acao_policial": null,
+      "bairro": "Pilares",
+      "cidade": "Rio de Janeiro",
+      "data": "2027-01-02T04:10:40.975+00:00",
+      "endereco": null,
+      "evento": "02/01/27 01:10",
+      "fonte": "OTT360",
+      "geo_aproximada": true,
+      "id": 237369,
+      "lat": -22.87639596862852,
+      "lng": -43.29773299940567,
+      "mais_info": "acabei de ouvir rajadas de tiro\n\nReferência: na avenida João Ribeiro",
+      "postid": "post-1798863040975",
+      "tipo": "Disparos ouvidos",
+      "tipo_codigo": "6",
+      "uf": "RJ"
+    },
+    {
+      "acao_policial": null,
       "bairro": "Bangu",
       "cidade": "Rio de Janeiro",
       "data": "2027-01-02T02:46:23.536+00:00",
@@ -3890,5 +3908,5 @@
     }
   ],
   "fonte": "OTT360 via area_report.php (API do app)",
-  "gerado_em": "2027-01-02T02:57:05.091439400+00:00"
+  "gerado_em": "2027-01-02T10:10:13.683067311+00:00"
 }
